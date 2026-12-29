@@ -1,11 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import {
-  AnimatePresence,
-  MotionConfig,
-  motion,
-  useScroll,
-  useTransform,
-} from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import {
   ArrowDown,
   ArrowUpRight,
@@ -16,41 +10,34 @@ import {
   MapPin,
   MessageCircle,
   Palette,
-  Quote,
   Search,
-  Sparkles,
-  Terminal,
   TrendingUp,
 } from 'lucide-react';
 import { CaseStudyDrawer } from './components/CaseStudyDrawer';
 import { CommandPalette } from './components/CommandPalette';
 import { CompleteArchive } from './components/CompleteArchive';
-import { CustomCursor } from './components/CustomCursor';
-import { DotMatrixCanvas } from './components/DotMatrixCanvas';
 import { Footer } from './components/Footer';
 import { HeroShowcase } from './components/HeroShowcase';
 import { InteractiveScopeLab } from './components/InteractiveScopeLab';
-import { IconChip, Reveal } from './components/MotionPrimitives';
+import { Reveal } from './components/MotionPrimitives';
 import { Navbar } from './components/Navbar';
 import { OrbitalProcessDial } from './components/OrbitalProcessDial';
 import { ProjectBriefModal } from './components/ProjectBriefModal';
 import { GitHubIcon, InstagramIcon, LinkedInIcon } from './components/SocialIcons';
-import { StudioBadge } from './components/StudioLogo';
 import { WorkShowcase } from './components/WorkShowcase';
 import {
+  ARCHIVE_PROJECTS,
   FAQS,
+  FOUNDER_EXPERIENCE,
   GOOGLE_PROOF,
-  HERO_METRICS,
-  MARQUEE_ITEMS,
   PROJECTS,
   SERVICES,
   STUDIO_INFO,
-  TESTIMONIALS,
 } from './data/studioData';
 import type { ProjectItem, ServiceItem } from './types';
 
 function ServiceIcon({ name }: { name: ServiceItem['icon'] }) {
-  const cls = 'h-5 w-5';
+  const cls = 'h-4.5 w-4.5';
   switch (name) {
     case 'palette':
       return <Palette className={cls} />;
@@ -72,14 +59,6 @@ export function App() {
   const [briefTier, setBriefTier] = useState<string | undefined>(undefined);
   const [briefNote, setBriefNote] = useState<string | undefined>(undefined);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
-
-  const heroRef = useRef<HTMLElement | null>(null);
-  const { scrollYProgress: heroScroll } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start'],
-  });
-  const watermarkX = useTransform(heroScroll, [0, 1], ['0%', '-10%']);
-  const ringScale = useTransform(heroScroll, [0, 1], [1, 1.15]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -106,8 +85,7 @@ export function App() {
     const tierMap: Record<ProjectItem['category'], string> = {
       'Cafes & Hospitality': 'growth',
       'E-Commerce': 'ecommerce',
-      'SaaS & Dashboards': 'custom-app',
-      'WordPress & Web': 'growth',
+      'Dashboards & Portals': 'custom-app',
     };
     openBrief(
       tierMap[project.category],
@@ -118,8 +96,6 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div id="top" className="min-h-screen bg-[#F7F9FF] text-[#0B1A5B]">
-        <CustomCursor />
-
         <Navbar
           onOpenPalette={() => {
             setPaletteSeed((n) => n + 1);
@@ -129,126 +105,99 @@ export function App() {
         />
 
         <main>
-          {/* ─── COOL LIGHT BLUE & WHITE HERO ─── */}
-          <section
-            ref={heroRef}
-            className="relative overflow-hidden bg-gradient-to-b from-[#FEFEFE] via-[#F4F7FF] to-[#EBF1FF] pb-16 pt-28 text-[#0B1A5B] sm:pb-24 sm:pt-36 lg:pt-40"
-          >
-            {/* Interactive light cobalt dot matrix canvas */}
-            <DotMatrixCanvas variant="cobalt" />
-
-            {/* Subtle architectural grid fade */}
+          {/* ─── EDITORIAL HERO (Light Blue & Paper White, Restrained Craft) ─── */}
+          <section className="relative overflow-hidden border-b border-[#D3DFFA] bg-[#F7F9FF] pb-14 pt-28 sm:pb-20 sm:pt-36">
             <div
               aria-hidden="true"
               className="sa-grid-light sa-grid-fade pointer-events-none absolute inset-0"
             />
 
-            {/* Soft cool sky-blue radial highlights */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-28 right-[5%] h-[420px] w-[420px] rounded-full bg-[#2F5BFF]/12 blur-[100px]"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -left-24 bottom-0 h-[320px] w-[320px] rounded-full bg-[#0A26C7]/8 blur-[95px]"
-            />
-
-            {/* Concentric rotating circular motif echoing the Studio Aisehi logo */}
-            <motion.div
-              aria-hidden="true"
-              style={{ scale: ringScale }}
-              className="pointer-events-none absolute -right-40 top-1/2 hidden h-[620px] w-[620px] -translate-y-1/2 rounded-full border border-[#0A26C7]/10 lg:block"
-            >
-              <div className="absolute inset-16 rounded-full border border-dashed border-[#0A26C7]/12" />
-              <div className="absolute inset-36 rounded-full border border-[#0A26C7]/10" />
-            </motion.div>
-
-            {/* Giant scroll-linked light watermark */}
-            <motion.div
-              aria-hidden="true"
-              style={{ x: watermarkX }}
-              className="pointer-events-none absolute -bottom-8 left-0 select-none whitespace-nowrap font-display text-[17vw] font-extrabold leading-none tracking-[-0.06em] text-[#0A26C7]/[0.04]"
-            >
-              studi● Aisehi
-            </motion.div>
-
             <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-              <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-                <motion.div
-                  initial={{ opacity: 1, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
-                  className="lg:col-span-6"
-                >
-                  <div className="inline-flex items-center gap-2 rounded-full border border-[#C5D4F8] bg-[#FEFEFE] px-3.5 py-1.5 shadow-[0_6px_18px_-12px_rgba(10,38,199,0.28)]">
-                    <span className="relative flex h-2 w-2">
-                      <span className="sa-pulse-ring absolute inline-flex h-full w-full rounded-full bg-[#0A26C7]" />
-                      <span className="relative inline-flex h-2 w-2 rounded-full bg-[#0A26C7]" />
-                    </span>
-                    <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#0A26C7]">
-                      Built by Real Web Developers
-                    </span>
-                  </div>
-
-                  <h1 className="mt-6 text-[2.65rem] font-extrabold leading-[1.01] tracking-[-0.045em] text-[#0B1A5B] sm:text-[3.7rem] xl:text-[4.25rem]">
-                    Crafted code.
-                    <br />
-                    Modern sites for{' '}
-                    <span
-                      className="font-normal italic tracking-[-0.02em] text-[#0A26C7]"
-                      style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
-                    >
-                      brands
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="ml-1 inline-block h-[0.2em] w-[0.2em] rounded-full bg-[#0A26C7] align-baseline"
-                    />
-                  </h1>
-
-                  <p className="mt-5 max-w-[515px] text-[15.5px] leading-[1.68] text-[#3F5296] sm:text-[17.5px]">
-                    Studio Aisehi brings together 38+ live websites, Shopify stores, WordPress
-                    portals, and SaaS dashboards — hand-coded by experienced developers for speed,
-                    SEO, and real business results.
+              <div className="grid items-start gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
+                <div className="lg:col-span-6">
+                  <p className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.09em] text-[#0A26C7]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#0A26C7]" aria-hidden="true" />
+                    Nagpur Web Studio · Est. 2022
                   </p>
 
-                  <div className="mt-8 flex flex-wrap items-center gap-3">
-                    <motion.button
-                      type="button"
-                      whileHover={{ y: -2 }}
-                      whileTap={{ scale: 0.97 }}
-                      onClick={() => openBrief('growth')}
-                      data-cursor="START"
-                      className="sa-btn-shine group inline-flex cursor-pointer items-center gap-2 rounded-2xl bg-gradient-to-r from-[#0A26C7] to-[#2F5BFF] px-6 py-3.5 text-[15px] font-bold text-[#FEFEFE] shadow-[0_14px_32px_-12px_rgba(10,38,199,0.55)]"
+                  <h1 className="mt-5 text-[2.55rem] font-extrabold leading-[1.03] tracking-[-0.04em] text-[#0B1A5B] sm:text-[3.55rem] xl:text-[4rem]">
+                    Websites engineered
+                    <br />
+                    by developers who{' '}
+                    <span
+                      className="font-normal italic tracking-[-0.015em] text-[#0A26C7]"
+                      style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
                     >
-                      <span>Start Your Website</span>
-                      <ArrowUpRight className="h-4.5 w-4.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </motion.button>
+                      ship.
+                    </span>
+                  </h1>
 
-                    <motion.a
-                      href="#archive"
-                      whileHover={{ y: -2 }}
-                      whileTap={{ scale: 0.97 }}
-                      className="group inline-flex items-center gap-2 rounded-2xl border border-[#C5D4F8] bg-[#FEFEFE] px-5 py-3.5 text-[15px] font-semibold text-[#0B1A5B] shadow-[0_8px_22px_-14px_rgba(10,38,199,0.25)] transition-colors hover:border-[#0A26C7] hover:text-[#0A26C7]"
+                  <p className="mt-5 max-w-[500px] text-[16px] leading-[1.66] text-[#3F5296]">
+                    Studio Aisehi builds WordPress portals, Shopify stores, React ordering menus,
+                    and internal dashboards. Direct developer communication, full code ownership,
+                    and transparent 40 / 30 / 30 milestone billing.
+                  </p>
+
+                  <div className="mt-7 flex flex-wrap items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => openBrief('growth')}
+                      className="group inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#0A26C7] px-5 py-3 text-[14.5px] font-semibold text-[#FEFEFE] transition-colors hover:bg-[#081FA6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A26C7] focus-visible:ring-offset-2"
                     >
-                      <span>Browse All Projects</span>
-                      <ArrowDown className="h-4 w-4 text-[#0A26C7] transition-transform duration-200 group-hover:translate-y-0.5" />
-                    </motion.a>
+                      Start a project brief
+                      <ArrowUpRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </button>
+
+                    <a
+                      href="#work"
+                      className="inline-flex items-center gap-2 rounded-lg border border-[#C5D4F8] bg-[#FEFEFE] px-5 py-3 text-[14.5px] font-semibold text-[#0B1A5B] transition-colors hover:border-[#0A26C7] hover:text-[#0A26C7]"
+                    >
+                      View case studies
+                      <ArrowDown className="h-4 w-4 text-[#0A26C7]" />
+                    </a>
                   </div>
 
-                  <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-[#3F5296]">
+                  {/* Quiet inline spec ledger instead of uniform KPI card boxes */}
+                  <div className="mt-8 grid max-w-md grid-cols-3 gap-4 border-t border-[#D3DFFA] pt-5">
+                    <div>
+                      <div className="font-display text-2xl font-extrabold text-[#0B1A5B]">
+                        {ARCHIVE_PROJECTS.length}
+                      </div>
+                      <div className="font-mono text-[10.5px] text-[#3F5296]">
+                        Audited live sites
+                      </div>
+                    </div>
+                    <div className="border-l border-[#D3DFFA] pl-4">
+                      <div className="font-display text-2xl font-extrabold text-[#0B1A5B]">
+                        4+ yrs
+                      </div>
+                      <div className="font-mono text-[10.5px] text-[#3F5296]">
+                        Production dev
+                      </div>
+                    </div>
+                    <div className="border-l border-[#D3DFFA] pl-4">
+                      <div className="font-display text-2xl font-extrabold text-[#0B1A5B]">
+                        40/30/30
+                      </div>
+                      <div className="font-mono text-[10.5px] text-[#3F5296]">
+                        Milestone billing
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-[#3F5296]">
                     <a
                       href={STUDIO_INFO.instagram}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-semibold text-[#0A26C7] hover:underline"
+                      className="inline-flex items-center gap-1.5 font-medium text-[#0A26C7] hover:underline"
                     >
                       <InstagramIcon className="h-3.5 w-3.5" />
                       {STUDIO_INFO.handle}
                     </a>
                     <span className="inline-flex items-center gap-1.5">
                       <MapPin className="h-3.5 w-3.5 text-[#0A26C7]" />
-                      Nagpur, IN · Worldwide
+                      Nagpur, India · Remote worldwide
                     </span>
                     <button
                       type="button"
@@ -256,170 +205,130 @@ export function App() {
                         setPaletteSeed((n) => n + 1);
                         setPaletteOpen(true);
                       }}
-                      className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-[11px] font-semibold text-[#0A26C7] hover:underline"
+                      className="inline-flex cursor-pointer items-center gap-1 font-mono text-[11px] font-medium text-[#3F5296] hover:text-[#0A26C7]"
                     >
                       <Search className="h-3 w-3" />
-                      Search ⌘K
+                      ⌘K
                     </button>
                   </div>
-                </motion.div>
+                </div>
 
-                <motion.div
-                  initial={{ opacity: 1, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.55, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-                  className="lg:col-span-6"
-                >
+                <div className="lg:col-span-6">
                   <HeroShowcase
                     projects={PROJECTS}
                     onSelectProject={(project) => setActiveProject(project)}
                   />
-                </motion.div>
-              </div>
-
-              {/* Cool Light Blue & White Metrics Strip */}
-              <Reveal delay={0.08}>
-                <div className="mt-14 grid grid-cols-2 gap-4 rounded-3xl border border-[#C5D4F8] bg-[#FEFEFE]/95 p-6 shadow-[0_18px_46px_-28px_rgba(10,38,199,0.22)] backdrop-blur-sm sm:mt-16 sm:grid-cols-4 sm:gap-6 sm:p-7">
-                  {HERO_METRICS.map((item, idx) => (
-                    <div
-                      key={item.label}
-                      className={
-                        idx !== 0 ? 'sm:border-l sm:border-[#D3DFFA] sm:pl-6' : ''
-                      }
-                    >
-                      <div className="font-display text-3xl font-extrabold tracking-[-0.04em] text-[#0A26C7] sm:text-[2.25rem]">
-                        {item.value}
-                      </div>
-                      <div className="mt-1 font-mono text-[11.5px] font-medium text-[#3F5296]">
-                        {item.label}
-                      </div>
-                    </div>
-                  ))}
                 </div>
-              </Reveal>
+              </div>
             </div>
           </section>
 
-          {/* ─── CRISP COBALT MARQUEE STRIP ─── */}
-          <div className="overflow-hidden border-y border-[#0A26C7]/15 bg-gradient-to-r from-[#0A26C7] via-[#1C3FE0] to-[#2F5BFF] py-3.5 text-[#FEFEFE]">
-            <div className="sa-marquee flex items-center gap-8">
-              {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
-                <span
-                  key={`${item}-${idx}`}
-                  className="inline-flex shrink-0 items-center gap-8 font-display text-[14.5px] font-bold uppercase tracking-[0.045em] sm:text-[15.5px]"
-                >
-                  <span>{item}</span>
-                  <span
-                    aria-hidden="true"
-                    className="inline-block h-2 w-2 rounded-full bg-[#FEFEFE]"
-                  />
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* ─── 01 / FEATURED CASE STUDIES ─── */}
+          {/* ─── 01 / SELECTED CASE STUDIES (Flagship .com/.in/verified first) ─── */}
           <WorkShowcase onSelectProject={(project) => setActiveProject(project)} />
 
-          {/* ─── 02 / COMPLETE 38+ PROJECTS ECOSYSTEM UNDER STUDIO AISEHI ─── */}
+          {/* ─── 02 / COMPLETE DEDUPLICATED DIRECTORY ─── */}
           <CompleteArchive />
 
-          {/* ─── 03 / CAPABILITIES BENTO ─── */}
+          {/* ─── 03 / CAPABILITIES + 40/30/30 MILESTONE BILLING ─── */}
           <section
             id="services"
-            className="scroll-mt-28 border-t border-[#D3DFFA] bg-[#F7F9FF] py-20 sm:py-28"
+            className="scroll-mt-28 border-t border-[#D3DFFA] bg-[#FEFEFE] py-20 sm:py-24"
           >
             <div className="mx-auto max-w-6xl px-4 sm:px-6">
-              <Reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+              <Reveal className="flex flex-col justify-between gap-6 border-b border-[#D3DFFA] pb-8 lg:flex-row lg:items-end">
                 <div className="max-w-2xl">
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#0A26C7]">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.09em] text-[#0A26C7]">
                     03 / Capabilities
                   </span>
-                  <h2 className="mt-2.5 text-3xl font-extrabold tracking-[-0.04em] text-[#0B1A5B] sm:text-5xl">
-                    Built by{' '}
+                  <h2 className="mt-2.5 text-3xl font-extrabold tracking-[-0.035em] text-[#0B1A5B] sm:text-5xl">
+                    Honest engineering,{' '}
                     <span
-                      className="font-normal italic tracking-[-0.02em] text-[#0A26C7]"
+                      className="font-normal italic tracking-[-0.015em] text-[#0A26C7]"
                       style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
                     >
-                      developers,
+                      right tool
                     </span>{' '}
-                    end to end.
+                    per build.
                   </h2>
                 </div>
                 <p className="max-w-sm text-[14.5px] leading-relaxed text-[#3F5296]">
-                  Design, clean engineering, e-commerce, and technical SEO under one unified studio.
+                  We pick WordPress, Shopify, or React based on who maintains the site after launch — not hype.
                 </p>
               </Reveal>
 
-              <div className="mt-12 grid gap-5 md:grid-cols-2">
-                {SERVICES.map((service, idx) => {
-                  const highlight = idx === 0;
-                  return (
-                    <Reveal key={service.index} delay={idx * 0.06}>
-                      <div
-                        className={`group flex h-full flex-col justify-between rounded-[26px] border p-6 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 sm:p-8 ${
-                          highlight
-                            ? 'border-[#0A26C7]/25 bg-gradient-to-br from-[#0A26C7] to-[#2F5BFF] text-[#FEFEFE] shadow-[0_22px_50px_-24px_rgba(10,38,199,0.5)]'
-                            : 'border-[#D3DFFA] bg-[#FEFEFE] text-[#0B1A5B] shadow-[0_14px_38px_-28px_rgba(10,38,199,0.2)] hover:border-[#0A26C7]/60'
-                        }`}
-                      >
+              {/* Editorial divided list instead of uniform floating card boxes */}
+              <div className="divide-y divide-[#D3DFFA] border-b border-[#D3DFFA]">
+                {SERVICES.map((service) => (
+                  <Reveal key={service.index}>
+                    <div className="grid gap-6 py-8 md:grid-cols-12 md:items-start">
+                      <div className="flex items-start gap-4 md:col-span-4">
+                        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#C5D4F8] bg-[#F4F7FF] text-[#0A26C7]">
+                          <ServiceIcon name={service.icon} />
+                        </span>
                         <div>
-                          <div className="flex items-start justify-between gap-4">
-                            <IconChip variant={highlight ? 'white' : 'cobalt'}>
-                              <ServiceIcon name={service.icon} />
-                            </IconChip>
-                            <span
-                              className={`rounded-full border px-2.5 py-1 font-mono text-[10.5px] font-semibold ${
-                                highlight
-                                  ? 'border-[#FEFEFE]/35 text-[#FEFEFE]'
-                                  : 'border-[#D3DFFA] bg-[#F4F7FF] text-[#0A26C7]'
-                              }`}
-                            >
-                              {service.index} · {service.timeline}
-                            </span>
+                          <div className="font-mono text-[10.5px] font-semibold text-[#0A26C7]">
+                            {service.index} · {service.timeline}
                           </div>
-
-                          <h3 className="mt-5 font-display text-2xl font-bold tracking-[-0.03em]">
+                          <h3 className="mt-1 font-display text-xl font-bold text-[#0B1A5B]">
                             {service.title}
                           </h3>
-                          <p
-                            className={`mt-1 text-[13.5px] font-semibold ${
-                              highlight ? 'text-[#FEFEFE]/85' : 'text-[#0A26C7]'
-                            }`}
-                          >
-                            {service.subtitle}
-                          </p>
-                          <p
-                            className={`mt-3 text-[14.5px] leading-relaxed ${
-                              highlight ? 'text-[#FEFEFE]/85' : 'text-[#3F5296]'
-                            }`}
-                          >
-                            {service.description}
-                          </p>
                         </div>
-
-                        <ul
-                          className={`mt-6 grid gap-2 border-t pt-5 sm:grid-cols-2 ${
-                            highlight ? 'border-[#FEFEFE]/25' : 'border-[#E6EDFC]'
-                          }`}
-                        >
-                          {service.deliverables.map((item) => (
-                            <li key={item} className="flex items-start gap-2 text-[13px]">
-                              <Check
-                                className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
-                                  highlight ? 'text-[#FEFEFE]' : 'text-[#0A26C7]'
-                                }`}
-                                strokeWidth={2.75}
-                              />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
                       </div>
-                    </Reveal>
-                  );
-                })}
+
+                      <div className="md:col-span-4">
+                        <p className="text-[13.5px] font-semibold text-[#0B1A5B]">
+                          {service.subtitle}
+                        </p>
+                        <p className="mt-1.5 text-[14px] leading-relaxed text-[#3F5296]">
+                          {service.description}
+                        </p>
+                      </div>
+
+                      <ul className="space-y-2 text-[13px] text-[#1D3078] md:col-span-4">
+                        {service.deliverables.map((item) => (
+                          <li key={item} className="flex items-start gap-2">
+                            <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0A26C7]" strokeWidth={2.75} />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </Reveal>
+                ))}
               </div>
+
+              {/* Clean 40 / 30 / 30 billing terms strip (no public price grid) */}
+              <Reveal className="mt-10 grid gap-6 rounded-xl border border-[#C5D4F8] bg-[#F7F9FF] p-6 sm:p-7 md:grid-cols-12 md:items-center">
+                <div className="md:col-span-4">
+                  <div className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#0A26C7]">
+                    Standard Payment Terms
+                  </div>
+                  <h3 className="mt-1 font-display text-2xl font-extrabold text-[#0B1A5B]">
+                    40 / 30 / 30 Milestones
+                  </h3>
+                  <p className="mt-1 text-[13px] text-[#3F5296]">
+                    Custom quotes based on scope — zero hidden retainers or surprise fees.
+                  </p>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-3 md:col-span-8">
+                  <div className="border-l-2 border-[#0A26C7] pl-4">
+                    <div className="font-display text-2xl font-extrabold text-[#0A26C7]">40%</div>
+                    <div className="text-[13px] font-bold text-[#0B1A5B]">Kickoff &amp; Scope</div>
+                    <p className="text-[12px] text-[#3F5296]">Locks timeline, sitemap &amp; build start.</p>
+                  </div>
+                  <div className="border-l-2 border-[#0A26C7]/55 pl-4">
+                    <div className="font-display text-2xl font-extrabold text-[#0A26C7]">30%</div>
+                    <div className="text-[13px] font-bold text-[#0B1A5B]">Staging Approval</div>
+                    <p className="text-[12px] text-[#3F5296]">Paid once you test the working site.</p>
+                  </div>
+                  <div className="border-l-2 border-[#0A26C7]/30 pl-4">
+                    <div className="font-display text-2xl font-extrabold text-[#0A26C7]">30%</div>
+                    <div className="text-[13px] font-bold text-[#0B1A5B]">Launch &amp; Handover</div>
+                    <p className="text-[12px] text-[#3F5296]">DNS, SSL, code ownership &amp; 30d care.</p>
+                  </div>
+                </div>
+              </Reveal>
             </div>
           </section>
 
@@ -428,152 +337,156 @@ export function App() {
             onLaunchScope={(tierId, note) => openBrief(tierId, note)}
           />
 
-          {/* ─── 05 / LIGHT ORBITAL DEVELOPMENT DIAL ─── */}
+          {/* ─── 05 / BUILD PROCESS & MILESTONES ─── */}
           <OrbitalProcessDial />
 
-          {/* ─── 06 / VERIFIED GOOGLE PROOF & CLIENT FEEDBACK ─── */}
-          <section className="bg-[#FEFEFE] py-20 sm:py-28">
+          {/* ─── 06 / VERIFIED GOOGLE PROOF ─── */}
+          <section
+            id="proof"
+            className="scroll-mt-28 border-t border-[#D3DFFA] bg-[#F7F9FF] py-20 sm:py-24"
+          >
             <div className="mx-auto max-w-6xl px-4 sm:px-6">
-              <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-                <div>
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#0A26C7]">
-                    06 / Verified Proof
+              <Reveal className="flex flex-col justify-between gap-4 border-b border-[#D3DFFA] pb-8 md:flex-row md:items-end">
+                <div className="max-w-2xl">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.09em] text-[#0A26C7]">
+                    06 / Verified Google Proof
                   </span>
-                  <h2 className="mt-2.5 text-3xl font-extrabold tracking-[-0.04em] text-[#0B1A5B] sm:text-5xl">
-                    Trusted by real brands.
+                  <h2 className="mt-2.5 text-3xl font-extrabold tracking-[-0.035em] text-[#0B1A5B] sm:text-5xl">
+                    Verifiable listings over{' '}
+                    <span
+                      className="font-normal italic tracking-[-0.015em] text-[#0A26C7]"
+                      style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
+                    >
+                      anonymous
+                    </span>{' '}
+                    quotes.
                   </h2>
                 </div>
-                <p className="max-w-sm text-[14.5px] text-[#3F5296]">
-                  8 Google-verified brands &amp; real feedback from shipped client websites.
+                <p className="max-w-sm text-[14px] leading-relaxed text-[#3F5296]">
+                  Click through to inspect each business directly on its live domain and Google profile.
                 </p>
               </Reveal>
 
-              <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {GOOGLE_PROOF.map((item, idx) => (
-                  <Reveal key={item.brand} delay={idx * 0.04}>
-                    <motion.a
-                      whileHover={{ y: -3 }}
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group block rounded-2xl border border-[#D3DFFA] bg-[#F7F9FF] p-4 transition-colors hover:border-[#0A26C7] hover:bg-[#0A26C7] hover:text-[#FEFEFE]"
-                    >
-                      <div className="flex items-center justify-between gap-1">
-                        <span className="font-display text-lg font-extrabold text-[#0A26C7] group-hover:text-[#FEFEFE]">
-                          {item.rating.replace('★', '')}
+              <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {GOOGLE_PROOF.map((item) => (
+                  <a
+                    key={item.brand}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex flex-col justify-between rounded-xl border border-[#D3DFFA] bg-[#FEFEFE] p-4.5 transition-colors hover:border-[#0A26C7]"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-display text-lg font-extrabold text-[#0A26C7]">
+                          {item.rating}
                         </span>
-                        <ArrowUpRight className="h-3.5 w-3.5 text-[#0A26C7] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FEFEFE]" />
+                        <ArrowUpRight className="h-3.5 w-3.5 text-[#3F5296] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0A26C7]" />
                       </div>
-                      <div className="mt-1.5 text-[13.5px] font-bold text-[#0B1A5B] group-hover:text-[#FEFEFE]">
+                      <div className="mt-1.5 text-[14.5px] font-bold text-[#0B1A5B]">
                         {item.brand}
                       </div>
-                      <div className="font-mono text-[10.5px] text-[#3F5296] group-hover:text-[#FEFEFE]/85">
-                        {item.detail}
-                      </div>
-                    </motion.a>
-                  </Reveal>
+                      <div className="text-[12.5px] text-[#3F5296]">{item.detail}</div>
+                    </div>
+                    <div className="mt-3 font-mono text-[10.5px] text-[#0A26C7]">
+                      {item.domain}
+                    </div>
+                  </a>
                 ))}
               </div>
 
-              <div className="mt-8 grid gap-5 md:grid-cols-2">
-                {TESTIMONIALS.map((t, idx) => (
-                  <Reveal key={t.name} delay={idx * 0.07}>
-                    <figure className="flex h-full flex-col justify-between rounded-[26px] border border-[#D3DFFA] bg-[#F7F9FF] p-6 sm:p-7">
-                      <div>
-                        <Quote className="h-7 w-7 text-[#0A26C7]/30" />
-                        <blockquote className="mt-4 text-[15px] leading-[1.7] text-[#0B1A5B]">
-                          “{t.quote}”
-                        </blockquote>
-                      </div>
-                      <figcaption className="mt-6 flex items-center gap-3 border-t border-[#D3DFFA] pt-4">
-                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#0A26C7] to-[#2F5BFF] font-display text-sm font-extrabold text-[#FEFEFE]">
-                          {t.name
-                            .split(' ')
-                            .map((p) => p[0])
-                            .join('')}
-                        </span>
-                        <div>
-                          <div className="font-display text-[15px] font-bold text-[#0B1A5B]">
-                            {t.name}
-                          </div>
-                          <div className="font-mono text-[10.5px] text-[#3F5296]">{t.role}</div>
-                        </div>
-                      </figcaption>
-                    </figure>
-                  </Reveal>
-                ))}
-              </div>
+              <p className="mt-6 rounded-lg border border-dashed border-[#B5C6F3] bg-[#FEFEFE] px-4 py-3 text-[13px] leading-relaxed text-[#3F5296]">
+                <strong className="font-semibold text-[#0B1A5B]">Audit note on client quotes:</strong>{' '}
+                Earlier text quotes from the personal portfolio lacked verified business-ownership
+                attributions (one matched a chemical engineering profile rather than a dessert brand),
+                so they were removed here until signed client reviews are collected directly.
+              </p>
             </div>
           </section>
 
           {/* ─── 07 / LEAD DEVELOPER & FAQ ─── */}
-          <section id="faq" className="scroll-mt-28 border-t border-[#D3DFFA] bg-[#F4F7FF] py-20 sm:py-28">
+          <section
+            id="faq"
+            className="scroll-mt-28 border-t border-[#D3DFFA] bg-[#FEFEFE] py-20 sm:py-24"
+          >
             <div className="mx-auto max-w-6xl px-4 sm:px-6">
-              <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-                <Reveal className="rounded-[28px] border border-[#D3DFFA] bg-[#F7F9FF] p-6 sm:p-8 lg:col-span-5">
-                  <div className="flex items-center gap-4">
-                    <StudioBadge size={56} variant="cobalt" />
-                    <div>
-                      <span className="inline-flex items-center gap-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#0A26C7]">
-                        <Terminal className="h-3 w-3" />
-                        Lead Developer · Studio Aisehi
-                      </span>
-                      <h3 className="font-display text-2xl font-extrabold tracking-[-0.03em] text-[#0B1A5B]">
-                        {STUDIO_INFO.founderName}
-                      </h3>
+              <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+                {/* Real portrait + concise engineering proof */}
+                <Reveal className="lg:col-span-5">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.09em] text-[#0A26C7]">
+                    07 / Lead Developer &amp; FAQ
+                  </span>
+
+                  <div className="mt-4 rounded-2xl border border-[#C5D4F8] bg-[#F7F9FF] p-6">
+                    <div className="flex items-center gap-4">
+                      <img
+                        src={STUDIO_INFO.founderPortrait}
+                        alt="Portrait of Sachin Bandebuche, Lead Developer at Studio Aisehi"
+                        width={420}
+                        height={420}
+                        loading="lazy"
+                        className="h-20 w-20 shrink-0 rounded-full border-2 border-[#0A26C7]/20 object-cover object-top"
+                      />
+                      <div>
+                        <h3 className="font-display text-2xl font-extrabold tracking-[-0.025em] text-[#0B1A5B]">
+                          {STUDIO_INFO.founderName}
+                        </h3>
+                        <p className="font-mono text-[11px] font-medium text-[#0A26C7]">
+                          Founder &amp; Lead Dev · {STUDIO_INFO.founderHandle}
+                        </p>
+                      </div>
                     </div>
-                  </div>
 
-                  <p className="mt-5 text-[14.5px] leading-relaxed text-[#3F5296]">
-                    Full-stack WordPress, Shopify &amp; React developer with 4+ years of
-                    production experience shipping 38+ live business websites, online stores,
-                    and custom dashboards from Nagpur for clients worldwide.
-                  </p>
+                    <p className="mt-4 text-[14px] leading-relaxed text-[#3F5296]">
+                      4+ years building production WordPress, Shopify, and React web projects
+                      from Nagpur. Diploma in Computer Science (Govt. Polytechnic Sakoli);
+                      B.Tech pursuing (RTMNU Nagpur). Speaks English, Hindi &amp; Marathi.
+                    </p>
 
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {['WordPress', 'Shopify', 'React', 'TypeScript', 'Node.js', 'SEO'].map(
-                      (chip) => (
-                        <span
-                          key={chip}
-                          className="rounded-full border border-[#D3DFFA] bg-[#FEFEFE] px-3 py-1 font-mono text-[11px] font-semibold text-[#0A26C7]"
+                    <ul className="mt-5 divide-y divide-[#D3DFFA] border-y border-[#D3DFFA] text-[13px]">
+                      {FOUNDER_EXPERIENCE.map((exp) => (
+                        <li
+                          key={`${exp.company}-${exp.period}`}
+                          className="flex items-baseline justify-between gap-3 py-2.5"
                         >
-                          {chip}
-                        </span>
-                      )
-                    )}
-                  </div>
+                          <div>
+                            <div className="font-semibold text-[#0B1A5B]">{exp.role}</div>
+                            <div className="text-[12px] text-[#3F5296]">{exp.company}</div>
+                          </div>
+                          <span className="shrink-0 font-mono text-[10.5px] text-[#3F5296]">
+                            {exp.period}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
 
-                  <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-[#D3DFFA] pt-5">
-                    {[
-                      { label: '@sachin_xxiv', href: STUDIO_INFO.founderInstagram, Icon: InstagramIcon },
-                      { label: 'LinkedIn', href: STUDIO_INFO.linkedin, Icon: LinkedInIcon },
-                      { label: 'GitHub', href: STUDIO_INFO.github, Icon: GitHubIcon },
-                    ].map(({ label, href, Icon }) => (
-                      <motion.a
-                        key={label}
-                        whileHover={{ y: -2 }}
-                        whileTap={{ scale: 0.96 }}
-                        href={href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#C5D4F8] bg-[#FEFEFE] px-3 py-2 text-[12.5px] font-bold text-[#0B1A5B] transition-colors hover:border-[#0A26C7] hover:bg-[#0A26C7] hover:text-[#FEFEFE]"
-                      >
-                        <Icon className="h-3.5 w-3.5" />
-                        {label}
-                      </motion.a>
-                    ))}
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {[
+                        { label: '@sachin_xxiv', href: STUDIO_INFO.founderInstagram, Icon: InstagramIcon },
+                        { label: 'LinkedIn', href: STUDIO_INFO.linkedin, Icon: LinkedInIcon },
+                        { label: 'GitHub', href: STUDIO_INFO.github, Icon: GitHubIcon },
+                      ].map(({ label, href, Icon }) => (
+                        <a
+                          key={label}
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#C5D4F8] bg-[#FEFEFE] px-3 py-1.5 text-[12.5px] font-semibold text-[#0B1A5B] transition-colors hover:border-[#0A26C7] hover:text-[#0A26C7]"
+                        >
+                          <Icon className="h-3.5 w-3.5" />
+                          {label}
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 </Reveal>
 
-                <Reveal delay={0.07} className="lg:col-span-7">
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#0A26C7]">
-                    07 / FAQ
-                  </span>
-                  <h2 className="mt-2.5 text-3xl font-extrabold tracking-[-0.04em] text-[#0B1A5B] sm:text-4xl">
-                    Quick answers before we start.
+                <Reveal delay={0.05} className="lg:col-span-7 lg:pt-8">
+                  <h2 className="text-3xl font-extrabold tracking-[-0.035em] text-[#0B1A5B] sm:text-4xl">
+                    Straight answers before kickoff.
                   </h2>
 
-                  <div className="mt-7 divide-y divide-[#D3DFFA] overflow-hidden rounded-[26px] border border-[#D3DFFA] bg-[#F7F9FF]">
+                  <div className="mt-6 divide-y divide-[#D3DFFA] border-y border-[#D3DFFA]">
                     {FAQS.map((faq, idx) => {
                       const isOpen = openFaqIdx === idx;
                       return (
@@ -581,14 +494,14 @@ export function App() {
                           <button
                             type="button"
                             onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                            className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4.5 text-left transition-colors hover:bg-[#EDF2FF] sm:px-6 sm:py-5"
+                            className="flex w-full cursor-pointer items-center justify-between gap-4 py-4.5 text-left transition-colors hover:text-[#0A26C7]"
                             aria-expanded={isOpen}
                           >
-                            <span className="font-display text-[16px] font-bold text-[#0B1A5B]">
+                            <span className="font-display text-[16.5px] font-bold text-[#0B1A5B]">
                               {faq.question}
                             </span>
                             <ChevronDown
-                              className={`h-4.5 w-4.5 shrink-0 text-[#0A26C7] transition-transform duration-200 ${
+                              className={`h-4 w-4 shrink-0 text-[#0A26C7] transition-transform duration-200 ${
                                 isOpen ? 'rotate-180' : ''
                               }`}
                             />
@@ -599,10 +512,10 @@ export function App() {
                                 initial={{ height: 0, opacity: 0 }}
                                 animate={{ height: 'auto', opacity: 1 }}
                                 exit={{ height: 0, opacity: 0 }}
-                                transition={{ duration: 0.22 }}
+                                transition={{ duration: 0.2 }}
                                 className="overflow-hidden"
                               >
-                                <p className="px-5 pb-5 text-[14.5px] leading-relaxed text-[#3F5296] sm:px-6">
+                                <p className="pb-5 text-[14.5px] leading-relaxed text-[#3F5296]">
                                   {faq.answer}
                                 </p>
                               </motion.div>
@@ -617,70 +530,44 @@ export function App() {
             </div>
           </section>
 
-          {/* ─── COOL BLUE & WHITE FINAL CTA BAND ─── */}
-          <section className="bg-[#F4F7FF] px-4 pb-20 sm:px-6 sm:pb-24">
-            <Reveal>
-              <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[34px] bg-gradient-to-br from-[#0A26C7] via-[#1B3EE3] to-[#2F5BFF] px-6 py-14 text-[#FEFEFE] shadow-[0_30px_80px_-28px_rgba(10,38,199,0.55)] sm:px-12 sm:py-20">
-                <div className="sa-dots-white pointer-events-none absolute inset-0 opacity-50" />
-
-                <div className="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-                  <div className="max-w-2xl">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-[#FEFEFE]/35 bg-[#FEFEFE]/10 px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.09em]">
-                      <Sparkles className="h-3 w-3" />
-                      Ready to launch?
-                    </span>
-                    <h2 className="mt-4 text-3xl font-extrabold leading-[1.03] tracking-[-0.04em] sm:text-5xl lg:text-[3.3rem]">
-                      DM &ldquo;WEBSITE&rdquo; — talk directly with a{' '}
-                      <span
-                        className="font-normal italic tracking-[-0.02em]"
-                        style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
-                      >
-                        developer.
-                      </span>
-                    </h2>
-                    <p className="mt-4 max-w-xl text-[15.5px] leading-relaxed text-[#FEFEFE]/85 sm:text-[16px]">
-                      Share your brand, Instagram handle, and goals. Get honest scope, clear
-                      timeline, and production code built to last.
-                    </p>
-                  </div>
-
-                  <div className="flex w-full flex-col gap-3 sm:w-auto sm:min-w-[260px]">
-                    <motion.button
-                      type="button"
-                      whileHover={{ y: -2 }}
-                      whileTap={{ scale: 0.97 }}
-                      onClick={() => openBrief('growth')}
-                      className="group inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#FEFEFE] px-6 py-4 text-[15px] font-bold text-[#0A26C7] shadow-md"
-                    >
-                      <span>Build Project Brief</span>
-                      <ArrowUpRight className="h-4.5 w-4.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </motion.button>
-                    <motion.a
-                      whileHover={{ y: -2 }}
-                      whileTap={{ scale: 0.97 }}
-                      href={`https://wa.me/${STUDIO_INFO.whatsappNumber}?text=${encodeURIComponent(
-                        'Hi Studio Aisehi! I saw your website and want to discuss a WEBSITE project.'
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#FEFEFE]/45 bg-[#FEFEFE]/12 px-6 py-3.5 text-[14.5px] font-semibold text-[#FEFEFE] backdrop-blur-sm transition-colors hover:bg-[#FEFEFE]/20"
-                    >
-                      <MessageCircle className="h-4.5 w-4.5" />
-                      WhatsApp Us
-                    </motion.a>
-                    <a
-                      href={STUDIO_INFO.instagram}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 text-[13px] font-medium text-[#FEFEFE]/90 hover:text-[#FEFEFE] hover:underline"
-                    >
-                      <InstagramIcon className="h-3.5 w-3.5" />
-                      Message @studioaisehi on Instagram
-                    </a>
-                  </div>
-                </div>
+          {/* ─── QUIET DIRECT CTA BAND ─── */}
+          <section className="bg-[#FEFEFE] px-4 pb-16 sm:px-6 sm:pb-20">
+            <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 rounded-2xl border border-[#0A26C7] bg-[#0A26C7] px-6 py-10 text-[#FEFEFE] sm:px-10 sm:py-12 lg:flex-row lg:items-center">
+              <div className="max-w-xl">
+                <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#FEFEFE]/75">
+                  Direct Developer Line · Nagpur, IN
+                </p>
+                <h2 className="mt-2 text-3xl font-extrabold leading-[1.06] tracking-[-0.035em] sm:text-4xl">
+                  Ready to scope your website?
+                </h2>
+                <p className="mt-2.5 text-[15px] leading-relaxed text-[#FEFEFE]/85">
+                  Send a short brief with your Instagram handle or live link. Replies come
+                  directly from Sachin with realistic timeline and milestone terms.
+                </p>
               </div>
-            </Reveal>
+
+              <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row">
+                <button
+                  type="button"
+                  onClick={() => openBrief('growth')}
+                  className="group inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#FEFEFE] px-5 py-3 text-[14.5px] font-bold text-[#0A26C7] hover:bg-[#EDF2FE]"
+                >
+                  Build Project Brief
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </button>
+                <a
+                  href={`https://wa.me/${STUDIO_INFO.whatsappNumber}?text=${encodeURIComponent(
+                    'Hi Studio Aisehi! I would like to discuss a website project.'
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#FEFEFE]/45 px-5 py-3 text-[14.5px] font-semibold text-[#FEFEFE] hover:bg-[#FEFEFE]/12"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  WhatsApp
+                </a>
+              </div>
+            </div>
           </section>
         </main>
 

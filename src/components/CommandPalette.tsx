@@ -106,12 +106,13 @@ export function CommandPalette({
           onClose();
         },
       },
-      { id: 'sec-work', group: 'Navigate', label: 'Featured Case Studies', hint: '#work', icon: 'jump', perform: () => jump('#work') },
-      { id: 'sec-archive', group: 'Navigate', label: `All ${ARCHIVE_PROJECTS.length}+ Projects Directory`, hint: '#archive', icon: 'jump', perform: () => jump('#archive') },
-      { id: 'sec-services', group: 'Navigate', label: 'Capabilities', hint: '#services', icon: 'jump', perform: () => jump('#services') },
+      { id: 'sec-work', group: 'Navigate', label: 'Selected Case Studies', hint: '#work', icon: 'jump', perform: () => jump('#work') },
+      { id: 'sec-archive', group: 'Navigate', label: `${ARCHIVE_PROJECTS.length} Live Domains Directory`, hint: '#archive', icon: 'jump', perform: () => jump('#archive') },
+      { id: 'sec-services', group: 'Navigate', label: 'Capabilities & 40/30/30 Terms', hint: '#services', icon: 'jump', perform: () => jump('#services') },
       { id: 'sec-lab', group: 'Navigate', label: 'Interactive Scope Lab', hint: '#lab', icon: 'jump', perform: () => jump('#lab') },
-      { id: 'sec-process', group: 'Navigate', label: 'Development Process Dial', hint: '#process', icon: 'jump', perform: () => jump('#process') },
-      { id: 'sec-faq', group: 'Navigate', label: 'Developer & FAQ', hint: '#faq', icon: 'jump', perform: () => jump('#faq') },
+      { id: 'sec-process', group: 'Navigate', label: 'Build Process & Milestones', hint: '#process', icon: 'jump', perform: () => jump('#process') },
+      { id: 'sec-proof', group: 'Navigate', label: 'Verified Google Proof', hint: '#proof', icon: 'jump', perform: () => jump('#proof') },
+      { id: 'sec-faq', group: 'Navigate', label: 'Lead Developer & FAQ', hint: '#faq', icon: 'jump', perform: () => jump('#faq') },
       ...PROJECTS.map((project) => ({
         id: `proj-${project.id}`,
         group: 'Featured Case Studies',

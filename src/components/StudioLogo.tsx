@@ -5,11 +5,11 @@ interface StudioBadgeProps {
 }
 
 /**
- * Exact @studioaisehi circular mark:
- * strictly #0A26C7 and #FEFEFE, with the "o" in "studio" rendered as a solid circle.
+ * Circular @studioaisehi brand emblem with generous breathing room inside the rim
+ * so "studi● / Aisehi" stays crisp and legible even at 38–42px in the navbar.
  */
 export function StudioBadge({
-  size = 40,
+  size = 42,
   variant = 'cobalt',
   className = '',
 }: StudioBadgeProps) {
@@ -28,19 +28,25 @@ export function StudioBadge({
       <circle cx="64" cy="64" r="64" fill={bg} />
       <g
         fill={fg}
-        fontFamily="'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif"
+        fontFamily="'DM Sans', system-ui, -apple-system, sans-serif"
         fontWeight="800"
       >
-        <text x="24" y="59" fontSize="27" letterSpacing="-0.045em">
+        <text
+          x="56"
+          y="56"
+          fontSize="24"
+          textAnchor="middle"
+          letterSpacing="-0.025em"
+        >
           studi
         </text>
-        <circle cx="96.5" cy="50.5" r="8" />
+        <circle cx="93.5" cy="49.5" r="7.2" />
         <text
           x="64"
           y="85"
-          fontSize="26"
+          fontSize="23"
           textAnchor="middle"
-          letterSpacing="-0.035em"
+          letterSpacing="-0.02em"
         >
           Aisehi
         </text>
@@ -66,14 +72,14 @@ export function StudioWordmark({
   if (size === 'poster') {
     return (
       <span
-        className={`inline-flex flex-col leading-[0.83] font-extrabold tracking-[-0.06em] select-none ${textClass}`}
+        className={`inline-flex flex-col leading-[0.86] font-extrabold tracking-[-0.055em] select-none ${textClass}`}
         style={{ fontFamily: "'Bricolage Grotesque', system-ui, sans-serif" }}
       >
         <span className="inline-flex items-center">
           <span>studi</span>
           <span
             aria-hidden="true"
-            className={`ml-[0.04em] inline-block h-[0.6em] w-[0.6em] rounded-full ${dotClass}`}
+            className={`ml-[0.04em] inline-block h-[0.58em] w-[0.58em] rounded-full ${dotClass}`}
           />
           <span className="sr-only">o</span>
         </span>
@@ -85,10 +91,10 @@ export function StudioWordmark({
   return (
     <span className="inline-flex items-center gap-2.5 select-none">
       {showBadge && (
-        <StudioBadge size={34} variant={tone === 'white' ? 'white' : 'cobalt'} />
+        <StudioBadge size={38} variant={tone === 'white' ? 'white' : 'cobalt'} />
       )}
       <span
-        className={`inline-flex items-baseline gap-1 text-[17px] font-extrabold tracking-[-0.045em] ${textClass}`}
+        className={`inline-flex items-baseline gap-1 text-[17px] font-extrabold tracking-[-0.04em] ${textClass}`}
         style={{ fontFamily: "'Bricolage Grotesque', system-ui, sans-serif" }}
       >
         <span className="inline-flex items-center">

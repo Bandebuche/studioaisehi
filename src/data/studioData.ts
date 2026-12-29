@@ -1,6 +1,7 @@
 import type {
   ArchiveCategory,
   ArchiveProject,
+  ExperienceItem,
   FaqItem,
   GoogleProofItem,
   ProcessStep,
@@ -8,7 +9,6 @@ import type {
   ProjectItem,
   ServiceItem,
   StudioPlatform,
-  TestimonialItem,
 } from '../types';
 
 export const STUDIO_INFO = {
@@ -16,6 +16,7 @@ export const STUDIO_INFO = {
   handle: '@studioaisehi',
   founderName: 'Sachin Bandebuche',
   founderHandle: '@sachin_xxiv',
+  founderPortrait: '/images/sachin-bandebuche.webp',
   location: 'Nagpur, Maharashtra, India',
   phoneDisplay: '+91 91687 27315',
   whatsappNumber: '919168727315',
@@ -30,104 +31,182 @@ export const STUDIO_INFO = {
   galleryUrl: 'https://myportfolio.us.ci/',
 };
 
-/** All 3 connected web properties unified directly under Studio Aisehi */
+export const FOUNDER_EXPERIENCE: ExperienceItem[] = [
+  {
+    role: 'Web & SaaS Developer',
+    company: 'Digital Azadi Pvt. Ltd.',
+    period: 'Dec 2025 – Present',
+  },
+  {
+    role: 'WordPress Developer',
+    company: 'Delaware KPO IT, LLC',
+    period: 'May 2025 – Dec 2025',
+  },
+  {
+    role: 'WordPress & Shopify Dev',
+    company: 'Minimum Code Culture',
+    period: 'Jan 2024 – Apr 2025',
+  },
+  {
+    role: 'WordPress Developer',
+    company: 'Picker Online Company',
+    period: 'Dec 2022 – Jan 2024',
+  },
+];
+
+/** Connected studio web hubs under Studio Aisehi */
 export const STUDIO_PLATFORMS: StudioPlatform[] = [
   {
-    name: 'Studio Lead Developer',
-    role: 'Founder Profile & Experience',
+    name: 'Lead Developer Profile',
+    role: 'Experience & CV',
     url: 'https://sachinbandebuche.cc.cd/',
     displayUrl: 'sachinbandebuche.cc.cd',
     description:
-      'Lead developer profile, 4+ years of production web engineering history, Nagpur pricing guide, and verified client work.',
-    tag: 'Lead Dev Hub',
+      'Career timeline, production engineering notes, and Nagpur project scope reference.',
   },
   {
-    name: 'Complete Project Archive',
-    role: '38+ Live Shipped Websites',
+    name: 'Extended Link Archive',
+    role: 'Historical Index',
     url: 'https://websitelink.cc.cd/',
     displayUrl: 'websitelink.cc.cd',
     description:
-      'Full technical index of every WordPress portal, Shopify store, SaaS dashboard, and custom web app shipped by Studio Aisehi.',
-    tag: 'Full Index',
+      'Full raw index of client launches, demo portals, and YouTube walkthrough embeds.',
   },
   {
-    name: 'Selected UI Showcase',
-    role: 'Visual Gallery & Previews',
+    name: 'Visual UI Gallery',
+    role: '10-Site Preview Deck',
     url: 'https://myportfolio.us.ci/',
     displayUrl: 'myportfolio.us.ci',
     description:
-      'Curated gallery & index showcase highlighting 10 flagship brand sites with clean visual previews and live links.',
-    tag: 'UI Gallery',
+      'Focused preview gallery of 10 flagship builds with quick live links.',
   },
-];
-
-export const HERO_METRICS = [
-  { value: '38+', label: 'Live Websites Shipped' },
-  { value: '4+ Yrs', label: 'Hands-On Dev Craft' },
-  { value: '8', label: 'Google-Verified Brands' },
-  { value: '<1s', label: 'Page Speed Target' },
-];
-
-export const MARQUEE_ITEMS = [
-  'Handcrafted Web Development',
-  'WordPress & WooCommerce',
-  'Shopify & Liquid Stores',
-  'React & TypeScript Apps',
-  'SaaS Dashboards',
-  'Menus & Booking Flows',
-  'WhatsApp Commerce',
-  'Technical SEO',
 ];
 
 export const PROJECT_CATEGORIES: ProjectCategory[] = [
   'All',
+  'Flagship & Verified',
   'Cafes & Hospitality',
   'E-Commerce',
-  'SaaS & Dashboards',
-  'WordPress & Web',
+  'Dashboards & Portals',
 ];
 
 export const ARCHIVE_CATEGORIES: ArchiveCategory[] = [
   'All',
+  'WordPress & Business',
+  'E-Commerce',
   'Cafes & Food',
-  'WordPress Websites',
-  'Shopify & E-Commerce',
-  'SaaS & Dashboards',
-  'Custom Web Apps',
+  'Dashboards & Portals',
+  'Landing & Funnels',
 ];
 
+/**
+ * Flagship & Google-verified builds ordered with .com / .in / verified domains first.
+ * Every screenshot, title, domain, and alt text matches 1:1 with the live site.
+ */
 export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'digital-azadi',
+    title: 'Digital Azadi LMS',
+    client: 'EdTech & Coaching · .com',
+    category: 'E-Commerce',
+    flagship: true,
+    year: '2026',
+    url: 'https://www.digitalazadi.com/',
+    displayUrl: 'digitalazadi.com',
+    image: '/images/digital-azadi.webp',
+    imageAlt: 'Digital Azadi LMS hero landing page showing Vyapar Vidya System headline and free webinar CTA',
+    badge: '4.9 · 1,120 Google Reviews',
+    summary:
+      'Custom WordPress LMS and enrollment funnel handling webinar signups, memberships, payments, and student support links.',
+    problem:
+      'Ad-driven webinar visitors bounced when landing pages, payment links, and the school portal lived across disconnected tools with slow mobile loads.',
+    solution:
+      'Built a unified WordPress LMS entry structure with clear webinar CTAs, dedicated School Login, Payments, Wall of Fame proof, and clean technical SEO.',
+    result:
+      'Supports 50k+ enrolled students across web funnels with verified 4.9★ Google presence (1,120 reviews).',
+    tradeoff:
+      'Kept the front-end on WordPress instead of migrating to a headless stack so the internal marketing team can edit webinar dates and copy without waiting on code deploys.',
+    highlights: [
+      'Custom WordPress LMS & membership routing',
+      'Direct webinar registration & payment paths',
+      'School login & student resource hubs',
+      'On-page SEO supporting 1,120+ Google reviews',
+    ],
+    stack: ['WordPress', 'PHP', 'LMS', 'Technical SEO'],
+    metrics: [
+      { value: '4.9 / 5', label: 'Google Rating' },
+      { value: '1,120', label: 'Reviews' },
+      { value: '50k+', label: 'Students' },
+    ],
+  },
+  {
+    id: 'hydra-audio',
+    title: 'Hydra Audio Store',
+    client: 'Car & Portable Audio · .in',
+    category: 'E-Commerce',
+    flagship: true,
+    year: '2025',
+    url: 'https://www.hydraaudio.in/',
+    displayUrl: 'hydraaudio.in',
+    image: '/images/hydra-audio.webp',
+    imageAlt: 'Hydra Audio Shopify storefront displaying subwoofer banner, search bar, and GST bill trust badges',
+    badge: 'Google Sitelinks',
+    summary:
+      'Shopify storefront with custom Liquid templates for car subwoofers, portable audio, rewards, and prepaid order checkout.',
+    problem:
+      'High-wattage car audio specs made category browsing cluttered on phones, and buyers hesitated without visible warranty and GST billing clarity.',
+    solution:
+      'Structured category mega-menus, prominent search, a prepaid discount bar, and clear Fast Delivery / 7-Day Replacement / 1-Year Warranty / GST Bill trust cards.',
+    result:
+      'Earned structured Google Sitelinks directly in branded search with clean mobile product navigation.',
+    tradeoff:
+      'Stayed on native Shopify Liquid rather than a custom React headless build to keep checkout reliability, shipping apps, and GST invoicing zero-maintenance for the client.',
+    highlights: [
+      'Custom Shopify Liquid category templates',
+      'Prepaid 5% off bar & rewards entry point',
+      'Warranty, replacement & GST invoice strip',
+      'Clean hierarchy indexed with Google Sitelinks',
+    ],
+    stack: ['Shopify', 'Liquid', 'Payments', 'E-Com SEO'],
+    metrics: [
+      { value: 'Sitelinks', label: 'Google Search' },
+      { value: '5% Off', label: 'Prepaid Flow' },
+      { value: 'GST', label: 'Billing Ready' },
+    ],
+  },
   {
     id: 'classmate-cafe',
     title: 'Classmate Cafe',
-    client: 'Nandanvan, Nagpur',
+    client: 'Nandanvan, Nagpur · Primary Build',
     category: 'Cafes & Hospitality',
-    tag: 'Interactive Menu · Reels Gallery · Table Booking',
+    flagship: true,
     year: '2026',
     url: 'https://classmatecafe.cc.cd/',
     displayUrl: 'classmatecafe.cc.cd',
-    image: '/images/classmate-cafe.png',
-    badge: '4.4★ · 1,009 Google Reviews',
-    featured: true,
+    image: '/images/classmate-cafe.webp',
+    imageAlt: 'Classmate Cafe website hero showing arched interior photo, Nandanvan location badge, and Book Table button',
+    badge: '4.4 · 1,009 Google Reviews',
     summary:
-      'Turns Instagram visitors into confirmed table bookings with a custom-coded 192-item food & drinks menu, real café reels gallery, and instant WhatsApp pre-ordering.',
-    challenge:
-      'Customers browsing Instagram had to DM for menu prices, directions, and seating availability — losing high-intent weekend diners.',
+      'Primary web app for Classmate Cafe with a 192-item searchable menu, real Instagram reels showcase, and seating-zone table booking.',
+    problem:
+      'Instagram bio visitors repeatedly asked for menu prices, Veg/Non-Veg options, and Nandanvan directions in DMs, slowing weekend bookings.',
     solution:
-      'Engineered a fast, mobile-first React storefront with live Veg/Non-Veg filters, pre-order bill estimation, and seating-preference table reservations.',
+      'Engineered a mobile-first React menu with Veg/Non-Veg filtering, a pre-order tray with per-person bill estimates, and WhatsApp table reservation handoff.',
+    result:
+      'Replaced static PDF menus with a single shareable link backed by 1,009 Google reviews in East Nagpur.',
+    tradeoff:
+      'Routed final pre-orders to WhatsApp instead of building an online payment backend so the cafe pays zero payment-gateway fees and confirms seating personally.',
     highlights: [
       '192-item searchable menu with Veg/Non-Veg filters',
       'Pre-order tray & per-person bill estimator',
-      'Instagram Reels & 32-photo filterable gallery',
+      'Cafe reels & filterable photo gallery',
       'Table reservation with preferred seating zones',
-      'Direct WhatsApp pre-order & Google Maps link',
-      'Fast mobile loading tuned for Instagram bio clicks',
     ],
     stack: ['React', 'Tailwind CSS', 'WhatsApp Flow', 'Local SEO'],
     metrics: [
-      { value: '190+', label: 'Drinks & Plates' },
-      { value: '4.4★', label: 'Google Rating' },
-      { value: '1,009', label: 'Local Reviews' },
+      { value: '192', label: 'Menu Items' },
+      { value: '4.4 / 5', label: 'Google Rating' },
+      { value: '1,009', label: 'Reviews' },
     ],
   },
   {
@@ -135,62 +214,34 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Fruffles Thickshakes',
     client: 'Tiranga Chowk, Nagpur',
     category: 'Cafes & Hospitality',
-    tag: 'Custom Shake Studio · Live Order Ticket',
+    flagship: true,
     year: '2026',
     url: 'https://fruffles.cc.cd/',
     displayUrl: 'fruffles.cc.cd',
-    image: '/images/fruffles.png',
-    badge: '4.8★ · 40 Reviews',
-    featured: true,
+    image: '/images/fruffles.webp',
+    imageAlt: 'Fruffles Thickshakes hero showing flavor switcher buttons, strawberry shake preview card, and 4.8 Google rating',
+    badge: '4.8 · 40 Google Reviews',
     summary:
-      'Interactive dessert café storefront featuring a custom-built Shake Studio, flavor switcher hero, searchable menu with max-price slider, and counter-ticket bill splitting.',
-    challenge:
-      'Needed a standout mobile web experience that reflected Fruffles’ playful energy while speeding up walk-in and WhatsApp dessert orders.',
+      'Dessert cafe site featuring an interactive flavor switcher, Custom Shake Studio, price-filter menu, and counter ticket splitter.',
+    problem:
+      'Walk-in and Instagram guests wanted to browse prices and customize shakes quickly on mobile without pinching a printed menu image.',
     solution:
-      'Developed an interactive storefront where guests mix custom shakes visually, generate live counter tickets (#FRF), split bills with friends, and read verified reviews.',
+      'Built a tactile flavor switcher hero, a base-plus-toppings Shake Studio, max-price slider across 15 menu sections, and a copyable counter order ticket (#FRF).',
+    result:
+      'Gives Tiranga Chowk customers a fast, playful ordering guide paired with verified 4.8★ Google reviews.',
+    tradeoff:
+      'Kept the bill splitter and ticket generator purely client-side (zero login, zero database) so guests can build and share an order in seconds on spotty mobile data.',
     highlights: [
-      'Interactive flavor switcher in the hero section',
-      'Custom Shake Studio with live visual glass fill',
-      '15-section menu with price slider & Surprise Me picker',
-      'Live order ticket & friend bill splitter',
-      'Verified Google reviews showcase',
-      'Interactive neighborhood map view switcher',
+      'Hero flavor switcher with direct add-to-ticket',
+      'Custom Shake Studio (base + toppings)',
+      '15-section menu with max-price filter',
+      'Counter ticket generator & friend bill splitter',
     ],
-    stack: ['React', 'Custom JS', 'WhatsApp Ordering', 'Schema SEO'],
+    stack: ['React', 'Custom JS', 'WhatsApp Order', 'Schema SEO'],
     metrics: [
-      { value: '4.8★', label: 'Google Rating' },
-      { value: '40+', label: 'Thick Shakes' },
-      { value: '₹120', label: 'Starting Price' },
-    ],
-  },
-  {
-    id: 'dforno-pizzeria',
-    title: 'Dforno Pizzeria',
-    client: 'Wood-Fired Neapolitan Pizza',
-    category: 'E-Commerce',
-    tag: 'Online Order Tray · Half & Half Ordering',
-    year: '2026',
-    url: 'https://dfornopizzeria.cc.cd/',
-    displayUrl: 'dfornopizzeria.cc.cd',
-    image: '/images/dforno-pizzeria.png',
-    featured: true,
-    summary:
-      'Photography-first pizzeria ordering storefront built for wood-fired Neapolitan craftsmanship with direct Order Tray, Half & Half picker, and Swiggy/Zomato shortcuts.',
-    challenge:
-      'Heavy aggregator listings hid the brand’s authentic artisan identity behind plain thumbnail cards.',
-    solution:
-      'Hand-coded a crisp storefront with fast menu navigation, Half & Half ordering flow, table reservation, and direct order tray on Vercel.',
-    highlights: [
-      'Full-bleed photography-first hero presentation',
-      'Integrated Order Tray & Half & Half picker',
-      'Swiggy & Zomato delivery shortcuts',
-      'Store locations, hours & reserve flow',
-    ],
-    stack: ['React', 'Tailwind CSS', 'Vercel', 'Performance UX'],
-    metrics: [
-      { value: 'Direct', label: 'Order Tray' },
-      { value: '2-Way', label: 'Aggregator + Web' },
-      { value: 'Fast', label: 'Mobile UX' },
+      { value: '4.8 / 5', label: 'Google Rating' },
+      { value: '40+', label: 'Shakes' },
+      { value: '₹120', label: 'Starts At' },
     ],
   },
   {
@@ -198,156 +249,241 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Just Farm Dairy',
     client: 'Hingoli, Maharashtra',
     category: 'E-Commerce',
-    tag: 'D2C Subscription · WhatsApp Commerce',
+    flagship: true,
     year: '2026',
     url: 'https://justfarm.cc.cd/',
     displayUrl: 'justfarm.cc.cd',
-    image: '/images/just-farm.png',
-    badge: '5.0★ Google Proof',
+    image: '/images/just-farm.webp',
+    imageAlt: 'Just Farm Dairy Hingoli homepage featuring glass milk bottle, Marathi tagline, and Rs 79 per litre pricing',
+    badge: '5.0 Google Rating',
     summary:
-      'Direct-to-consumer farm dairy storefront with bilingual Marathi/English messaging, daily milk subscription plans, purity lab storytelling, and WhatsApp support.',
-    challenge:
-      'Local customers needed clear trust proof on raw milk purity, morning delivery slots, and pricing before switching vendors.',
+      'Bilingual Marathi/English D2C milk storefront showing morning slot timing, glass bottle delivery, and ₹79/L subscription plans.',
+    problem:
+      'Local households switching milk vendors wanted upfront clarity on raw milk purity, testing routine, morning slot hours, and per-litre cost.',
     solution:
-      'Built a clean D2C storefront spotlighting daily QA tests, eco glass bottle delivery, ₹79/L transparent pricing, and one-tap milk plan onboarding.',
+      'Built a focused D2C storefront with Marathi/English messaging, purity testing details, doorstep slot banner (6:00–8:30 AM), and WhatsApp plan signup.',
+    result:
+      'Clear trust presentation aligned with a 5.0★ local Google profile in Hingoli.',
+    tradeoff:
+      'Handled subscription onboarding via WhatsApp rather than recurring auto-debit mandates because local customers prefer cash/UPI monthly settlement after delivery.',
     highlights: [
-      'Bilingual English & Marathi value proposition',
-      'Morning slot & doorstep delivery banner',
-      'Purity Lab & live farm reel integration',
-      'Subscription plans with WhatsApp support',
+      'Bilingual English & Marathi copy',
+      'Morning delivery slot banner (6–8:30 AM)',
+      'Purity testing & farm reel section',
+      'Direct WhatsApp subscription onboarding',
     ],
-    stack: ['React', 'D2C Storefront', 'WhatsApp Commerce', 'Local SEO'],
+    stack: ['React', 'D2C Storefront', 'WhatsApp Order', 'Local SEO'],
     metrics: [
-      { value: '5.0★', label: 'Google Rating' },
-      { value: '₹79/L', label: 'Transparent Plan' },
-      { value: 'D2C', label: 'Glass Delivery' },
+      { value: '5.0 / 5', label: 'Google Rating' },
+      { value: '₹79/L', label: 'Listed Price' },
+      { value: '6–8:30 AM', label: 'Delivery Slot' },
     ],
   },
   {
-    id: 'hydra-audio',
-    title: 'Hydra Audio Store',
-    client: 'Car & Portable Audio Brand',
-    category: 'E-Commerce',
-    tag: 'Headless Shopify · Custom Liquid Theme',
-    year: '2025',
-    url: 'https://www.hydraaudio.in/',
-    displayUrl: 'hydraaudio.in',
-    image: '/images/hydra-audio.png',
-    badge: 'Google Sitelinks',
+    id: 'dforno-pizzeria',
+    title: 'Dforno Pizzeria',
+    client: 'Wood-Fired Neapolitan Pizza · Nagpur',
+    category: 'Cafes & Hospitality',
+    year: '2026',
+    url: 'https://dfornopizzeria.cc.cd/',
+    displayUrl: 'dfornopizzeria.cc.cd',
+    image: '/images/dforno-pizzeria.webp',
+    imageAlt: 'Dforno Pizzeria website showing two wood-fired Neapolitan pizzas and direct Order Tray navigation',
     summary:
-      'High-conversion Shopify storefront engineered for car audio enthusiasts with fast category browsing, rewards widget, GST billing trust chips, and prepaid discounts.',
-    challenge:
-      'Technical audio catalogs overwhelm buyers without clean category hierarchy, warranty clarity, and instant search.',
+      'Photography-first pizzeria site with a direct Order Tray, Half & Half pizza builder, and quick links to Swiggy & Zomato.',
+    problem:
+      'Delivery apps flattened Dforno’s wood-fired Neapolitan identity into standard listing thumbnails with no brand story or Half & Half option.',
     solution:
-      'Developed custom Liquid templates with mega-menu navigation, instant search, hero product slider, trust guarantees, and smooth checkout.',
+      'Built a high-contrast menu storefront on Vercel spotlighting real pizza photography, Half & Half selection, locations, reserve flow, and a persistent Order Tray.',
+    result:
+      'Pairs direct web ordering with existing aggregator delivery channels from a single URL.',
+    tradeoff:
+      'Compressed large hero pizza photography from ~1 MB PNG down to 119 KB WebP to balance visual appetite against mobile load speed.',
     highlights: [
-      'Custom Shopify storefront & Liquid templates',
-      'Prepaid discount bar & Hydra Rewards widget',
-      'Fast Delivery, Replacement & GST Bill trust strip',
-      'Search structure earning Google Sitelinks',
+      'Photography-first hero with clear nav',
+      'Direct Order Tray & Half & Half builder',
+      'Swiggy & Zomato handoff buttons',
+      'Locations, hours & table reserve links',
     ],
-    stack: ['Shopify', 'Liquid', 'Payments', 'E-Commerce SEO'],
+    stack: ['React', 'Tailwind CSS', 'Vercel', 'Image Opt'],
     metrics: [
-      { value: 'Verified', label: 'Google Sitelinks' },
-      { value: '5% Off', label: 'Prepaid Funnel' },
-      { value: 'GST', label: 'Invoice Ready' },
+      { value: 'Direct', label: 'Order Tray' },
+      { value: '2-Way', label: 'Web + Apps' },
+      { value: '119 KB', label: 'Hero WebP' },
     ],
   },
   {
     id: 'support-desk',
     title: 'Support Desk Engine',
-    client: 'Internal Ops & Student Support',
-    category: 'SaaS & Dashboards',
-    tag: 'Live Telemetry · Google Sheets Sync Portal',
+    client: 'Internal Ops & Student Tickets',
+    category: 'Dashboards & Portals',
     year: '2026',
     url: 'https://supports.cc.cd/',
     displayUrl: 'supports.cc.cd',
-    image: '/images/support-desk.png',
+    image: '/images/support-desk.webp',
+    imageAlt: 'Support Desk Engine login interface showing live sheet records panel and staff authentication form',
     summary:
-      'Real-time support dashboard combining staff login, live workload telemetry, Kanban ticket triage, and bidirectional Google Sheets API backend syncing.',
-    challenge:
-      'Teams juggling hundreds of daily student leads and tickets in raw spreadsheets suffered from missed follow-ups and zero SLA visibility.',
+      'Staff authentication portal and ticket tracker syncing live student leads and query logs directly with Google Sheets.',
+    problem:
+      'Support staff editing raw spreadsheets directly caused overwritten rows, missed follow-ups, and zero view of workload split per agent.',
     solution:
-      'Hand-built a clean operations portal synced two-way with Google Sheets, offering staff profile switching, workload split metrics, and instant ticket logging.',
+      'Built a dedicated login portal with staff profile selection, live sheet record telemetry, Kanban/table views, and two-way Google Sheets API sync.',
+    result:
+      'Centralizes student lead registration and staff workload visibility without forcing the team to abandon their existing spreadsheet workflow.',
+    tradeoff:
+      'Used Google Sheets as the backing store instead of Postgres so operations managers can still inspect, export, and audit rows in a familiar sheet.',
     highlights: [
-      'Role-based staff login & quick profile selector',
-      'Live engine telemetry & workload split card',
-      'Bidirectional Google Sheets API synchronization',
-      'Organized Kanban & table views for fast triage',
+      'Staff authentication & profile picker',
+      'Live sheet record & workload split view',
+      'Two-way Google Sheets API sync',
+      'Kanban & table views for ticket triage',
     ],
-    stack: ['React', 'TypeScript', 'Google Sheets API', 'REST API'],
+    stack: ['React', 'TypeScript', 'Sheets API', 'RBAC'],
     metrics: [
-      { value: 'Live', label: 'Telemetry Sync' },
-      { value: '2-Way', label: 'Sheets Backend' },
+      { value: '2-Way', label: 'Sheets Sync' },
       { value: 'RBAC', label: 'Staff Auth' },
-    ],
-  },
-  {
-    id: 'digital-azadi',
-    title: 'Digital Azadi LMS',
-    client: 'EdTech & Coaching Platform',
-    category: 'WordPress & Web',
-    tag: 'Custom WordPress LMS · High-Traffic Platform',
-    year: '2026',
-    url: 'https://www.digitalazadi.com/',
-    displayUrl: 'digitalazadi.com',
-    image: '/images/digital-azadi.png',
-    badge: '4.9★ · 1,120 Reviews',
-    summary:
-      'Large-scale custom WordPress & LMS platform powering webinars, memberships, payments, student resources, and high-traffic enrollment funnels.',
-    challenge:
-      'Needed reliable, fast landing and membership architecture capable of handling high webinar traffic without breaking user journeys.',
-    solution:
-      'Engineered a high-contrast authority landing system, structured webinar funnels, Wall of Fame proof, school login routing, and SEO architecture.',
-    highlights: [
-      'Custom WordPress LMS & membership architecture',
-      'High-converting webinar registration CTAs',
-      'Dedicated School Login, Payments & Support hubs',
-      'SEO foundation backed by 1,120+ Google reviews',
-    ],
-    stack: ['WordPress', 'PHP', 'Custom LMS', 'Technical SEO'],
-    metrics: [
-      { value: '4.9★', label: 'Google Rating' },
-      { value: '1,120', label: 'Google Reviews' },
-      { value: '50k+', label: 'Student Scale' },
+      { value: 'Live', label: 'Queue Split' },
     ],
   },
 ];
 
-/** Complete deduplicated live directory from websitelink.cc.cd, sachinbandebuche.cc.cd & myportfolio.us.ci */
+/**
+ * Deduplicated, HTTP-audited live portfolio directory.
+ * Duplicate deployments (classmate-cafe-portal, classmate-cafe-nagpur, lokesh.digitalazadischool,
+ * digital-azadi-support.vercel.app), dead DNS (task.icanserveu.com), and unready/auth-gated apps
+ * (udaaous.vercel.app, daily-taskudpates.lovable.app) are intentionally excluded until manually verified.
+ */
 export const ARCHIVE_PROJECTS: ArchiveProject[] = [
-  // Cafes & Food (6)
+  // Flagship .com / .in / Business & WordPress (9)
+  {
+    title: 'Digital Azadi LMS',
+    category: 'WordPress & Business',
+    url: 'https://www.digitalazadi.com/',
+    displayUrl: 'digitalazadi.com',
+    description: 'WordPress LMS and webinar funnel portal serving 50,000+ active students.',
+    tags: ['WordPress', 'LMS'],
+    badge: '4.9 · 1,120',
+  },
+  {
+    title: 'Minimum Code Culture',
+    category: 'WordPress & Business',
+    url: 'https://minimumcodeculture.com/',
+    displayUrl: 'minimumcodeculture.com',
+    description: 'Digital engineering agency website built with custom WordPress architecture.',
+    tags: ['WordPress', 'SEO'],
+    badge: 'Knowledge Panel',
+  },
+  {
+    title: 'Examplad Media PR',
+    category: 'WordPress & Business',
+    url: 'https://exampladmedia.com/',
+    displayUrl: 'exampladmedia.com',
+    description: 'Digital PR & communications agency site structured for organic search.',
+    tags: ['WordPress', 'SEO'],
+  },
+  {
+    title: 'Kyoto Logic',
+    category: 'WordPress & Business',
+    url: 'https://kyotologic.com/',
+    displayUrl: 'kyotologic.com',
+    description: 'Software studio website presenting custom web apps and engineering services.',
+    tags: ['WordPress', 'Studio'],
+  },
+  {
+    title: 'Digitilize Construction',
+    category: 'WordPress & Business',
+    url: 'https://digitilizeconstruction.com/',
+    displayUrl: 'digitilizeconstruction.com',
+    description: 'Enterprise construction and infrastructure services WordPress site.',
+    tags: ['WordPress', 'B2B'],
+  },
+  {
+    title: 'Dan Marold — Chill6',
+    category: 'WordPress & Business',
+    url: 'https://danielrmarold.com/',
+    displayUrl: 'danielrmarold.com',
+    description: 'Personal brand and wellness consulting site built on WordPress.',
+    tags: ['WordPress', 'Brand'],
+  },
+  {
+    title: 'Journey Travel Egypt',
+    category: 'WordPress & Business',
+    url: 'https://journeytravel-egypt.com/',
+    displayUrl: 'journeytravel-egypt.com',
+    description: 'Private Egypt tours & Nile cruise agency site (re-classified from old archive mislabel).',
+    tags: ['Travel', 'Web'],
+    note: 'Confirm ownership',
+  },
+  {
+    title: 'Piush Bhandari Portfolio',
+    category: 'WordPress & Business',
+    url: 'https://me.piushbhandari.cc.cd/',
+    displayUrl: 'me.piushbhandari.cc.cd',
+    description: 'Executive profile for Senior Projects Leader & Water Treatment Specialist.',
+    tags: ['React', 'Portfolio'],
+  },
+  {
+    title: 'Hr. Amin Ali Panjwani Clinic',
+    category: 'WordPress & Business',
+    url: 'https://hr-amin-ali-panjwani.vercel.app/',
+    displayUrl: 'hr-amin-ali-panjwani.vercel.app',
+    description: 'Acupressure & neurotherapy clinic site with structured appointment booking.',
+    tags: ['Healthcare', 'Vercel'],
+  },
+
+  // E-Commerce (4)
+  {
+    title: 'Hydra Audio Store',
+    category: 'E-Commerce',
+    url: 'https://www.hydraaudio.in/',
+    displayUrl: 'hydraaudio.in',
+    description: 'Custom Liquid Shopify storefront for car & portable audio gear.',
+    tags: ['Shopify', 'Liquid'],
+    badge: 'Sitelinks',
+  },
+  {
+    title: 'Medilife Online',
+    category: 'E-Commerce',
+    url: 'https://medilifeonline.shop/',
+    displayUrl: 'medilifeonline.shop',
+    description: 'Homeopathic medicine e-commerce store built on WordPress & WooCommerce.',
+    tags: ['WooCommerce', 'Store'],
+    badge: 'Google Verified',
+  },
+  {
+    title: 'Just Farm Dairy Hingoli',
+    category: 'E-Commerce',
+    url: 'https://justfarm.cc.cd/',
+    displayUrl: 'justfarm.cc.cd',
+    description: 'Bilingual Marathi/English D2C milk & ghee subscription storefront.',
+    tags: ['D2C', 'WhatsApp'],
+    badge: '5.0 Google',
+  },
+  {
+    title: 'Dal Dhokali Storefront',
+    category: 'E-Commerce',
+    url: 'https://daldhokali.vercel.app/',
+    displayUrl: 'daldhokali.vercel.app',
+    description: 'Primary React storefront for Jodhpuri recipes, brass gifts & mukhwas with WhatsApp ordering.',
+    tags: ['React', 'WhatsApp'],
+  },
+
+  // Cafes & Food (4 — deduplicated to primary canonical URLs only)
   {
     title: 'Classmate Cafe',
     category: 'Cafes & Food',
     url: 'https://classmatecafe.cc.cd/',
     displayUrl: 'classmatecafe.cc.cd',
-    description: 'Specialty brews, Asian cuisine & desserts web app with 192-item menu, reels gallery, and table booking.',
+    description: 'Primary live site: 192-item menu, reels gallery, pre-order tray & table booking.',
     tags: ['React', 'WhatsApp'],
     badge: '4.4 · 1,009',
   },
   {
-    title: 'Classmate Cafe Portal',
-    category: 'Cafes & Food',
-    url: 'https://classmate-cafe-portal.vercel.app/',
-    displayUrl: 'classmate-cafe-portal.vercel.app',
-    description: 'Dining portal with interactive digital menu experience and direct table booking engine.',
-    tags: ['Tailwind', 'Vercel'],
-  },
-  {
-    title: 'Classmate Cafe (Nagpur Build)',
-    category: 'Cafes & Food',
-    url: 'https://classmate-cafe-nagpur.vercel.app/',
-    displayUrl: 'classmate-cafe-nagpur.vercel.app',
-    description: 'Alternate fast Vercel deployment featuring digital menu exploration and mobile dining flow.',
-    tags: ['React', 'Vercel'],
-  },
-  {
-    title: 'Fruffles Thickshakes & Desserts',
+    title: 'Fruffles Thickshakes',
     category: 'Cafes & Food',
     url: 'https://fruffles.cc.cd/',
     displayUrl: 'fruffles.cc.cd',
-    description: 'Custom Shake Studio, interactive dessert menu, live order ticket billing, and Google reviews.',
+    description: 'Custom Shake Studio, 15-section menu, counter order ticket & bill splitter.',
     tags: ['React', 'Ordering'],
     badge: '4.8 · 40',
   },
@@ -356,332 +492,146 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
     category: 'Cafes & Food',
     url: 'https://dfornopizzeria.cc.cd/',
     displayUrl: 'dfornopizzeria.cc.cd',
-    description: 'Wood-fired Neapolitan pizza storefront with direct Order Tray and Half & Half picker.',
+    description: 'Wood-fired Neapolitan pizza storefront with Order Tray & Half & Half builder.',
     tags: ['React', 'Vercel'],
   },
   {
-    title: 'Saoji Khaoji Food App',
+    title: 'Saoji Khaoji',
     category: 'Cafes & Food',
     url: 'https://saojikhaojii.vercel.app/',
     displayUrl: 'saojikhaojii.vercel.app',
-    description: 'Heritage Nagpur culinary ordering app with dynamic menu routing and live cart state.',
-    tags: ['React', 'Cart UX'],
+    description: 'Nagpuri Saoji cuisine ordering web app with dynamic menu routing and cart state.',
+    tags: ['React', 'Cart'],
   },
 
-  // WordPress Websites (10)
-  {
-    title: 'Digital Azadi LMS',
-    category: 'WordPress Websites',
-    url: 'https://www.digitalazadi.com/',
-    displayUrl: 'digitalazadi.com',
-    description: 'Flagship educational portal & custom WordPress LMS serving 50,000+ active students.',
-    tags: ['WordPress', 'PHP'],
-    badge: '4.9 · 1,120',
-  },
-  {
-    title: 'Abbydraw Design Studio',
-    category: 'WordPress Websites',
-    url: 'https://abbydrawdesigns.com/',
-    displayUrl: 'abbydrawdesigns.com',
-    description: 'Creative design studio showcase featuring 3D product renders and custom WordPress theme.',
-    tags: ['WordPress', 'Theme'],
-    badge: '4.7 · 83',
-  },
-  {
-    title: 'Examplad Media PR',
-    category: 'WordPress Websites',
-    url: 'https://exampladmedia.com/',
-    displayUrl: 'exampladmedia.com',
-    description: 'Strategic PR & digital communications agency site built for organic search rankings.',
-    tags: ['WordPress', 'SEO'],
-  },
-  {
-    title: 'Medilife Pharmacy',
-    category: 'WordPress Websites',
-    url: 'https://medilifeonline.shop/',
-    displayUrl: 'medilifeonline.shop',
-    description: 'Full-scale WooCommerce e-pharmacy with prescription checkout and payment gateway.',
-    tags: ['WooCommerce', 'Payments'],
-    badge: 'Verified',
-  },
-  {
-    title: 'Minimum Code Culture',
-    category: 'WordPress Websites',
-    url: 'https://minimumcodeculture.com/',
-    displayUrl: 'minimumcodeculture.com',
-    description: 'Digital agency website delivering custom WordPress architectures and scalable brand systems.',
-    tags: ['WordPress', 'SEO'],
-    badge: 'Knowledge Panel',
-  },
-  {
-    title: 'Digitilize Infrastructure',
-    category: 'WordPress Websites',
-    url: 'https://digitilizeconstruction.com/',
-    displayUrl: 'digitilizeconstruction.com',
-    description: 'Enterprise construction & infrastructure management WordPress portal.',
-    tags: ['WordPress', 'Portal'],
-  },
-  {
-    title: 'Dan Marold Leadership',
-    category: 'WordPress Websites',
-    url: 'https://danielrmarold.com/',
-    displayUrl: 'danielrmarold.com',
-    description: 'Executive leadership, consulting, and brand entrepreneurship platform.',
-    tags: ['WordPress', 'Brand'],
-  },
-  {
-    title: 'Kyoto Logic Software Studio',
-    category: 'WordPress Websites',
-    url: 'https://kyotologic.com/',
-    displayUrl: 'kyotologic.com',
-    description: 'Software studio website for custom websites, web apps, and business software.',
-    tags: ['WordPress', 'Studio'],
-  },
-  {
-    title: 'Udaanous Social Welfare',
-    category: 'WordPress Websites',
-    url: 'https://udaaous.vercel.app/',
-    displayUrl: 'udaaous.vercel.app',
-    description: 'Charitable NGO & CSR portal supporting community welfare initiatives.',
-    tags: ['NGO Portal', 'Web'],
-  },
-  {
-    title: 'Dal Dhokali Heritage Store',
-    category: 'WordPress Websites',
-    url: 'https://lokesh.digitalazadischool.com/',
-    displayUrl: 'lokesh.digitalazadischool.com',
-    description: 'Culinary heritage store built with WordPress, Elementor, admin & WhatsApp commerce.',
-    tags: ['WordPress', 'WhatsApp'],
-  },
-
-  // Shopify & E-Commerce (3)
-  {
-    title: 'Hydra Audio Store',
-    category: 'Shopify & E-Commerce',
-    url: 'https://www.hydraaudio.in/',
-    displayUrl: 'hydraaudio.in',
-    description: 'Custom Liquid headless Shopify storefront with rewards widget and GST invoice trust chips.',
-    tags: ['Shopify', 'Liquid'],
-    badge: 'Sitelinks',
-  },
-  {
-    title: 'Just Farm Dairy Hingoli',
-    category: 'Shopify & E-Commerce',
-    url: 'https://justfarm.cc.cd/',
-    displayUrl: 'justfarm.cc.cd',
-    description: 'Direct-to-consumer farm milk & ghee subscription storefront with bilingual UX.',
-    tags: ['D2C', 'Subscription'],
-    badge: '5.0★',
-  },
-  {
-    title: 'Dal Dhokali Storefront & API',
-    category: 'Shopify & E-Commerce',
-    url: 'https://daldhokali.vercel.app/',
-    displayUrl: 'daldhokali.vercel.app',
-    description: 'React storefront on Vercel with WhatsApp ordering and live store admin controls.',
-    tags: ['React', 'WhatsApp'],
-  },
-
-  // SaaS & Dashboards (10)
+  // Dashboards & Portals (5 — deduplicated)
   {
     title: 'Support Desk Engine',
-    category: 'SaaS & Dashboards',
+    category: 'Dashboards & Portals',
     url: 'https://supports.cc.cd/',
     displayUrl: 'supports.cc.cd',
-    description: 'Student support operations desk with query logger, dual Card/Table views & Google Sheets sync.',
+    description: 'Staff auth portal, ticket logger & live two-way Google Sheets sync.',
     tags: ['React', 'Sheets API'],
   },
   {
-    title: 'Digital Azadi Support Portal',
-    category: 'SaaS & Dashboards',
+    title: 'Digital Azadi Support',
+    category: 'Dashboards & Portals',
     url: 'https://digitalsupport.cc.cd/',
     displayUrl: 'digitalsupport.cc.cd',
-    description: 'Operations portal with ticketing, Kanban SLA tracking, and WhatsApp integration.',
+    description: 'Primary operations portal for ticketing, Kanban SLA queues & WhatsApp routing.',
     tags: ['Kanban', 'SLA'],
   },
   {
-    title: 'DA Support Ops & SLA Deck',
-    category: 'SaaS & Dashboards',
-    url: 'https://digital-azadi-support.vercel.app/admin',
-    displayUrl: 'digital-azadi-support.vercel.app/admin',
-    description: 'Super-admin operations console with real-time ticket triage and multi-agent dispatch.',
-    tags: ['Admin UI', 'Analytics'],
-  },
-  {
-    title: 'DA Student Query Desk',
-    category: 'SaaS & Dashboards',
-    url: 'https://digital-azadi-support.vercel.app/',
-    displayUrl: 'digital-azadi-support.vercel.app',
-    description: 'Centralized student inquiry management and live ticket dispatch portal.',
-    tags: ['React', 'Portal'],
-  },
-  {
-    title: 'StaffDesk Operations OS',
-    category: 'SaaS & Dashboards',
+    title: 'StaffDesk Operations',
+    category: 'Dashboards & Portals',
     url: 'https://staffdesk.us.ci/',
     displayUrl: 'staffdesk.us.ci',
-    description: 'Role-based operations dashboard featuring client management and employee login portal.',
-    tags: ['RBAC', 'Dashboard'],
+    description: 'Client & employee management dashboard with role-based login access.',
+    tags: ['RBAC', 'Portal'],
   },
   {
-    title: 'My Design & PMB Task OS',
-    category: 'SaaS & Dashboards',
-    url: 'https://daily-taskudpates.lovable.app/',
-    displayUrl: 'daily-taskudpates.lovable.app',
-    description: 'Developer productivity hub, sprint velocity tracker & analytics widget boards.',
-    tags: ['React', 'TypeScript'],
-  },
-  {
-    title: 'ICanServeU Operations Portal',
-    category: 'SaaS & Dashboards',
-    url: 'https://task.icanserveu.com/',
-    displayUrl: 'task.icanserveu.com',
-    description: 'Cloud task delegation portal with KPI monitoring and team reporting.',
-    tags: ['React', 'REST API'],
-  },
-  {
-    title: 'Hospital Lead Funnel',
-    category: 'SaaS & Dashboards',
-    url: 'https://journeytravel-egypt.com/',
-    displayUrl: 'journeytravel-egypt.com',
-    description: 'Healthcare booking dashboard and multi-channel patient acquisition funnel.',
-    tags: ['Node.js', 'React'],
-  },
-  {
-    title: 'Interactive Resume & CV',
-    category: 'SaaS & Dashboards',
-    url: 'https://sbresume.lovable.app/',
-    displayUrl: 'sbresume.lovable.app',
-    description: 'Interactive career timeline dashboard with skill breakdown and PDF export.',
-    tags: ['React', 'PDF'],
-  },
-  {
-    title: 'Component Library Dashboard',
-    category: 'SaaS & Dashboards',
-    url: 'https://sbportfoliosite.lovable.app/',
-    displayUrl: 'sbportfoliosite.lovable.app',
-    description: 'Interactive UI component lab, design system showcase & steno LMS demo hub.',
-    tags: ['UI System', 'Web'],
-  },
-
-  // Custom Web Apps (7)
-  {
-    title: 'Chakravyuh SaaS Platform',
-    category: 'Custom Web Apps',
+    title: 'Chakravyuh SaaS',
+    category: 'Dashboards & Portals',
     url: 'https://chakravyuh.ai/',
     displayUrl: 'chakravyuh.ai',
-    description: 'All-in-one enterprise SaaS business platform with CRM workflows and team automation.',
-    tags: ['FastAPI', 'CRM'],
+    description: 'Enterprise operations & CRM workflow suite (FastAPI backend + web UI).',
+    tags: ['FastAPI', 'SaaS'],
   },
   {
-    title: 'Piush Bhandari Portfolio',
-    category: 'Custom Web Apps',
-    url: 'https://me.piushbhandari.cc.cd/',
-    displayUrl: 'me.piushbhandari.cc.cd',
-    description: 'Executive engineering portfolio for a Senior Projects Leader & Water Treatment Specialist.',
-    tags: ['React', 'Portfolio'],
+    title: 'Interactive Developer CV',
+    category: 'Dashboards & Portals',
+    url: 'https://sbresume.lovable.app/',
+    displayUrl: 'sbresume.lovable.app',
+    description: 'Live career timeline and skill overview for Sachin S. Bandebuche.',
+    tags: ['React', 'Resume'],
   },
+
+  // Landing & Funnels (3)
   {
-    title: 'OSK Growth Studio',
-    category: 'Custom Web Apps',
-    url: 'https://www.oskgrowthstudio.com/',
-    displayUrl: 'oskgrowthstudio.com',
-    description: 'Performance marketing agency platform built for Meta & Google lead generation.',
-    tags: ['Agency', 'Lead Gen'],
-  },
-  {
-    title: 'Dhane Master M1 Masterclass',
-    category: 'Custom Web Apps',
+    title: 'Dhane Master M1 Webinar',
+    category: 'Landing & Funnels',
     url: 'https://dhane-master-webinar.vercel.app/',
     displayUrl: 'dhane-master-webinar.vercel.app',
-    description: 'MSBTE diploma math live masterclass enrollment funnel & landing engine.',
+    description: 'MSBTE diploma Basic Mathematics live masterclass enrollment page.',
     tags: ['EdTech', 'Funnel'],
   },
   {
     title: 'VyaparPrarambh Webinar',
-    category: 'Custom Web Apps',
+    category: 'Landing & Funnels',
     url: 'https://test-landing-page-woad-one.vercel.app/',
     displayUrl: 'test-landing-page-woad-one.vercel.app',
-    description: 'High-converting business workshop & webinar registration landing page.',
+    description: 'Hindi business workshop registration landing page hosted on Vercel.',
     tags: ['Landing', 'Vercel'],
   },
   {
-    title: 'Hr. Amin Ali Panjwani Clinic',
-    category: 'Custom Web Apps',
-    url: 'https://hr-amin-ali-panjwani.vercel.app/',
-    displayUrl: 'hr-amin-ali-panjwani.vercel.app',
-    description: 'Neurotherapy & healthcare clinic portal with structured appointment scheduling.',
-    tags: ['Scheduling', 'Web App'],
-  },
-  {
-    title: 'Shorthand Class LMS',
-    category: 'Custom Web Apps',
+    title: 'PixelCraft Studio Demo',
+    category: 'Landing & Funnels',
     url: 'https://sbportfoliosite.lovable.app/',
     displayUrl: 'sbportfoliosite.lovable.app',
-    description: 'Steno academy portal featuring timed exam simulation and audio dictation workflows.',
-    tags: ['LMS', 'Web App'],
+    description: 'Experimental web systems demo (corrected from old duplicate archive label).',
+    tags: ['Demo', 'UI'],
   },
 ];
 
 export const SERVICES: ServiceItem[] = [
   {
     index: '01',
-    title: 'Web Design & UI/UX',
-    subtitle: 'Original interfaces crafted by designers',
+    title: 'UI Design & Page Architecture',
+    subtitle: 'Built around your actual offer, not a recycled template',
     description:
-      'Custom typography, layouts, and component systems tailored to your brand — never recycled templates. Mobile-first for Instagram bio clicks and desktop clarity.',
+      'Every project starts with page structure and mobile reading order — clear menus, pricing placement, trust proof, and direct action buttons that make sense for Instagram and Google traffic.',
     deliverables: [
-      'Bespoke design system & typography',
-      'High-converting landing & brand pages',
-      'Mobile, tablet & desktop responsive UX',
-      'Smooth button, icon & scroll animations',
+      'Custom typography & layout grid',
+      'Mobile-first component specs',
+      'Real content hierarchy (zero lorem ipsum)',
+      'Accessible contrast & keyboard focus states',
     ],
-    timeline: '3–5 Days',
+    timeline: '3–5 days',
     icon: 'palette',
   },
   {
     index: '02',
-    title: 'Web & E-Commerce Dev',
-    subtitle: 'WordPress, Shopify & React — hand-coded',
+    title: 'WordPress, Shopify & React Builds',
+    subtitle: 'Right tool for the job — no forced over-engineering',
     description:
-      'Clean production code written and maintained by real developers. From interactive café menus and bookings to full WooCommerce & Shopify stores with UPI/Razorpay.',
+      'If your team needs to edit pages daily, we build clean WordPress or Shopify Liquid themes. If you want custom interactive ordering or a sub-second storefront, we write React & TypeScript.',
     deliverables: [
-      'Custom React, TypeScript & Next.js builds',
+      'Custom React / TypeScript frontends',
       'WordPress themes, LMS & WooCommerce',
       'Shopify Liquid storefronts & checkout',
-      'Menus, booking forms & WhatsApp ordering',
+      'Menus, reservations & WhatsApp order trays',
     ],
-    timeline: '7–18 Days',
+    timeline: '7–18 days',
     icon: 'code',
   },
   {
     index: '03',
-    title: 'Custom Web Apps & Portals',
-    subtitle: 'SaaS dashboards, CRMs & internal tools',
+    title: 'Dashboards & Internal Portals',
+    subtitle: 'Replace fragile spreadsheets with usable tools',
     description:
-      'Practical software engineered around your team workflow — RBAC admin consoles, Kanban ticket desks, Google Sheets API sync, and custom client portals.',
+      'Focused internal software for small teams: ticket logging, staff role login, Kanban queues, REST API integrations, and two-way Google Sheets sync when you want simple data ownership.',
     deliverables: [
-      'Operations & analytics dashboards',
-      'Role-based login & employee portals',
-      'REST API & Google Sheets two-way sync',
-      'Booking engines & lead management CRMs',
+      'Operations & ticket dashboards',
+      'Role-based staff login (RBAC)',
+      'Google Sheets & webhook sync',
+      'Clear CSV / reporting views',
     ],
-    timeline: '2–4 Weeks',
+    timeline: '2–4 weeks',
     icon: 'layers',
   },
   {
     index: '04',
-    title: 'Technical SEO & Speed',
-    subtitle: 'Rank on Google, load in under a second',
+    title: 'Technical SEO & Web Vitals',
+    subtitle: 'Clean markup, compressed media, indexable pages',
     description:
-      'Real performance engineering: Core Web Vitals tuning, clean semantic HTML, Schema.org structured data, and Google Business Profile alignment.',
+      'No empty SEO promises — we ship WebP/AVIF media, semantic HTML, canonical URLs, Open Graph tags, JSON-LD Schema, XML sitemaps, and Search Console verification on every launch.',
     deliverables: [
-      'Core Web Vitals & asset optimization',
-      'On-page SEO & Schema JSON-LD markup',
-      'Google Search Console & Analytics setup',
-      'Local Maps & organic search readiness',
+      'Image compression & CLS prevention',
+      'Canonical, OG & JSON-LD schema',
+      'robots.txt & sitemap.xml setup',
+      'Google Search Console verification',
     ],
-    timeline: 'Included on builds',
+    timeline: 'Included on launch',
     icon: 'trending',
   },
 ];
@@ -689,95 +639,127 @@ export const SERVICES: ServiceItem[] = [
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: '01',
-    title: 'Discovery & Architecture',
+    title: 'Scope & Content Audit',
     duration: 'Day 1–2',
     summary:
-      'Our developers audit your Instagram, offers, and user flow — mapping out clean pages, conversions, and exact technical requirements.',
-    outputs: ['Sitemap & page flow', 'Feature spec sheet', 'Content checklist'],
+      'We review your Instagram, existing site, photos, and customer questions, then lock a short feature list and fixed 40 / 30 / 30 milestone schedule.',
+    outputs: ['Sitemap & scope doc', '40% kickoff milestone', 'Photo & copy checklist'],
   },
   {
     number: '02',
-    title: 'UI Direction & Prototype',
+    title: 'Layout & Mobile UI',
     duration: 'Day 3–5',
     summary:
-      'Typography, light blue/brand palette, hero composition, and mobile screens designed from scratch so your website stands apart.',
-    outputs: ['Visual design direction', 'Responsive wireframes', '1-on-1 review round'],
+      'Draft real headlines, brand colors, and mobile-first layouts so you review actual structure before engineering starts — one focused feedback round.',
+    outputs: ['Mobile & desktop layout', 'Real copy pass', 'Design sign-off'],
   },
   {
     number: '03',
-    title: 'Hand-Coded Engineering',
+    title: 'Development & QA',
     duration: 'Day 6–12',
     summary:
-      'Clean React, WordPress, or Shopify code with working WhatsApp flows, booking/menu forms, payment gateways, and smooth 60fps animations.',
-    outputs: ['Live staging preview', 'Forms & WhatsApp live', 'Device QA testing'],
+      'Production code with working forms, WhatsApp ordering, payments or Sheets sync, WebP image tuning, and cross-device testing on a live staging URL.',
+    outputs: ['Staging URL review', '30% staging milestone', 'Mobile & link QA'],
   },
   {
     number: '04',
     title: 'SEO, Launch & Handover',
     duration: 'Launch + 30d',
     summary:
-      'Custom domain, SSL, Search Console submission, schema markup, full source code ownership, and 30 days of direct developer support.',
-    outputs: ['Live domain & SSL', 'GSC & Analytics setup', '30-day dev support'],
+      'DNS, SSL, canonical tags, sitemap submission, GitHub/domain transfer in your name, final 30% milestone, and 30 days of direct bug-fix support.',
+    outputs: ['Live domain & SSL', '30% launch milestone', '100% code ownership'],
   },
 ];
 
+/** Verifiable Google Business & Search entries — click through to each live domain */
 export const GOOGLE_PROOF: GoogleProofItem[] = [
-  { brand: 'Digital Azadi', rating: '4.9★', detail: '1,120 Reviews', url: 'https://www.digitalazadi.com/' },
-  { brand: 'Fruffles', rating: '4.8★', detail: '40 Reviews', url: 'https://fruffles.cc.cd/' },
-  { brand: 'Classmate Cafe', rating: '4.4★', detail: '1,009 Reviews', url: 'https://classmatecafe.cc.cd/' },
-  { brand: 'Just Farm Dairy', rating: '5.0★', detail: 'Google Verified', url: 'https://justfarm.cc.cd/' },
-  { brand: 'Abbydraw Studio', rating: '4.7★', detail: '83 Reviews', url: 'https://abbydrawdesigns.com/' },
-  { brand: 'Hydra Audio', rating: 'Sitelinks', detail: 'Google Verified', url: 'https://www.hydraaudio.in/' },
-  { brand: 'Medilife Online', rating: 'Verified', detail: 'Google Sitelinks', url: 'https://medilifeonline.shop/' },
-  { brand: 'Min. Code Culture', rating: 'Verified', detail: 'Knowledge Panel', url: 'https://minimumcodeculture.com/' },
-];
-
-export const TESTIMONIALS: TestimonialItem[] = [
   {
-    name: 'Piyush Bhandari',
-    role: 'Client Feedback',
-    quote:
-      'Sachin redesigned our dessert ordering platform with lightning-fast speeds and high conversion. Our online pickup and delivery orders increased significantly within weeks.',
-    rating: 5,
+    brand: 'Digital Azadi',
+    rating: '4.9 / 5',
+    detail: '1,120 Google reviews',
+    url: 'https://www.digitalazadi.com/',
+    domain: 'digitalazadi.com',
   },
   {
-    name: 'Adinath Katkar',
-    role: 'Client Feedback',
-    quote:
-      'Sachin delivered an intelligent web platform with seamless automation and clean design. Very responsive communication, strong technical execution, and reliable delivery.',
-    rating: 5,
+    brand: 'Classmate Cafe',
+    rating: '4.4 / 5',
+    detail: '1,009 Google reviews',
+    url: 'https://classmatecafe.cc.cd/',
+    domain: 'classmatecafe.cc.cd',
+  },
+  {
+    brand: 'Fruffles Thickshakes',
+    rating: '4.8 / 5',
+    detail: '40 Google reviews',
+    url: 'https://fruffles.cc.cd/',
+    domain: 'fruffles.cc.cd',
+  },
+  {
+    brand: 'Just Farm Dairy',
+    rating: '5.0 / 5',
+    detail: 'Google verified',
+    url: 'https://justfarm.cc.cd/',
+    domain: 'justfarm.cc.cd',
+  },
+  {
+    brand: 'Hydra Audio',
+    rating: 'Sitelinks',
+    detail: 'Google Search verified',
+    url: 'https://www.hydraaudio.in/',
+    domain: 'hydraaudio.in',
+  },
+  {
+    brand: 'Medilife Online',
+    rating: 'Sitelinks',
+    detail: 'Google Search verified',
+    url: 'https://medilifeonline.shop/',
+    domain: 'medilifeonline.shop',
+  },
+  {
+    brand: 'Minimum Code Culture',
+    rating: 'Panel',
+    detail: 'Google Knowledge Panel',
+    url: 'https://minimumcodeculture.com/',
+    domain: 'minimumcodeculture.com',
+  },
+  {
+    brand: 'Abbydraw Studio',
+    rating: '4.7 / 5',
+    detail: '83 reviews (SSL pending check)',
+    url: 'https://abbydrawdesigns.com/',
+    domain: 'abbydrawdesigns.com',
   },
 ];
 
 export const FAQS: FaqItem[] = [
   {
-    question: 'Are your websites hand-coded by real developers?',
+    question: 'How does your 40 / 30 / 30 milestone billing work?',
     answer:
-      'Yes. Every Studio Aisehi website is planned, designed, coded, and QA-tested by real web developers with 4+ years of production WordPress, Shopify, React, and TypeScript experience — giving you clean, maintainable source code you fully own.',
+      '40% starts the project and locks scope, 30% is due once you approve the working staging build, and the final 30% is due at launch before full domain/code handover. You only pay after seeing real progress.',
   },
   {
-    question: 'How fast can you launch my website?',
+    question: 'Do we get full source code and domain ownership?',
     answer:
-      'Starter landing pages and café websites usually go live in 5–7 days. Multi-page brand websites take 8–14 days, and Shopify/WooCommerce stores take 12–18 days once content and photos are ready.',
+      'Yes. Domains, hosting, GitHub repos, and Shopify/WordPress admin accounts stay in your name from day one, followed by 30 days of direct post-launch bug-fix support.',
+  },
+  {
+    question: 'How do you choose between WordPress, Shopify, and custom React?',
+    answer:
+      'Non-technical teams editing blog/webinar pages daily get WordPress. Physical retail stores needing GST invoices and shipping apps get Shopify. Interactive menus, order tickets, and custom dashboards get React & TypeScript.',
   },
   {
     question: 'Can you add WhatsApp ordering, online menus, or table bookings?',
     answer:
-      'Yes — like we built for Classmate Cafe, Fruffles, and Dforno Pizzeria, we engineer interactive searchable menus, bill calculators, table reservations, and one-tap WhatsApp checkout flows.',
+      'Yes — Classmate Cafe, Fruffles, and Dforno Pizzeria all use custom menus, pre-order trays, and one-tap WhatsApp checkout flows with zero extra aggregator commission.',
   },
   {
-    question: 'Do you only work with businesses in Nagpur?',
+    question: 'Why are some client quotes missing from this page?',
     answer:
-      'Studio Aisehi is based in Nagpur, Maharashtra, and we partner remotely with startups, agencies, and founders across India and worldwide.',
+      'During our 2026 site audit we removed older quotes that lacked verified business ownership links. Rather than keep unverified attributions, we link directly to live domains and verifiable Google listings while collecting signed client reviews.',
   },
   {
-    question: 'How do payments and code ownership work?',
+    question: 'Do you work only in Nagpur?',
     answer:
-      'Projects follow simple 40 / 30 / 30 milestones (kickoff, staging approval, launch). After launch you receive 100% ownership of your source code, domain, accounts, and 30 days of free support.',
-  },
-  {
-    question: 'Where can I see all your previous websites?',
-    answer:
-      'Every single shipped project — across sachinbandebuche.cc.cd, websitelink.cc.cd, and myportfolio.us.ci — is consolidated right inside the Complete Portfolio Ecosystem section above.',
+      'Studio Aisehi is based in Nagpur, Maharashtra, and collaborates remotely with small businesses, founders, and agencies across India and internationally.',
   },
 ];

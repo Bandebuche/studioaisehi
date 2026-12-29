@@ -1,33 +1,35 @@
 export type ProjectCategory =
   | 'All'
+  | 'Flagship & Verified'
   | 'Cafes & Hospitality'
   | 'E-Commerce'
-  | 'SaaS & Dashboards'
-  | 'WordPress & Web';
+  | 'Dashboards & Portals';
 
 export type ArchiveCategory =
   | 'All'
+  | 'WordPress & Business'
+  | 'E-Commerce'
   | 'Cafes & Food'
-  | 'WordPress Websites'
-  | 'Shopify & E-Commerce'
-  | 'SaaS & Dashboards'
-  | 'Custom Web Apps';
+  | 'Dashboards & Portals'
+  | 'Landing & Funnels';
 
 export interface ProjectItem {
   id: string;
   title: string;
   client: string;
-  category: Exclude<ProjectCategory, 'All'>;
-  tag: string;
+  category: Exclude<ProjectCategory, 'All' | 'Flagship & Verified'>;
+  flagship?: boolean;
   year: string;
   url: string;
   displayUrl: string;
   image: string;
+  imageAlt: string;
   badge?: string;
-  featured?: boolean;
   summary: string;
-  challenge: string;
+  problem: string;
   solution: string;
+  result: string;
+  tradeoff: string;
   highlights: string[];
   stack: string[];
   metrics: { label: string; value: string }[];
@@ -41,15 +43,15 @@ export interface ArchiveProject {
   description: string;
   tags: string[];
   badge?: string;
+  note?: string;
 }
 
 export interface StudioPlatform {
   name: string;
-  role: string;
   url: string;
   displayUrl: string;
   description: string;
-  tag: string;
+  role: string;
 }
 
 export interface ServiceItem {
@@ -70,21 +72,21 @@ export interface ProcessStep {
   outputs: string[];
 }
 
-export interface TestimonialItem {
-  name: string;
-  role: string;
-  quote: string;
-  rating: number;
-}
-
 export interface GoogleProofItem {
   brand: string;
   rating: string;
   detail: string;
   url: string;
+  domain: string;
 }
 
 export interface FaqItem {
   question: string;
   answer: string;
+}
+
+export interface ExperienceItem {
+  role: string;
+  company: string;
+  period: string;
 }
