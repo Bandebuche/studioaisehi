@@ -1,20 +1,19 @@
 interface StudioBadgeProps {
   size?: number;
-  variant?: 'cobalt' | 'white';
+  variant?: 'accent' | 'ink';
   className?: string;
 }
 
 /**
- * Circular @studioaisehi brand emblem with generous breathing room inside the rim
- * so "studi● / Aisehi" stays crisp and legible even at 38–42px in the navbar.
+ * Circular @studioaisehi emblem with generous inner safe-zone padding so
+ * "studi● / Aisehi" stays crisp and uncrowded even at 44px in the top navbar.
  */
 export function StudioBadge({
-  size = 42,
-  variant = 'cobalt',
+  size = 44,
+  variant = 'accent',
   className = '',
 }: StudioBadgeProps) {
-  const bg = variant === 'cobalt' ? '#0A26C7' : '#FEFEFE';
-  const fg = variant === 'cobalt' ? '#FEFEFE' : '#0A26C7';
+  const bg = variant === 'ink' ? '#141413' : '#1E40AF';
 
   return (
     <svg
@@ -27,26 +26,26 @@ export function StudioBadge({
     >
       <circle cx="64" cy="64" r="64" fill={bg} />
       <g
-        fill={fg}
-        fontFamily="'DM Sans', system-ui, -apple-system, sans-serif"
+        fill="#F6F4EF"
+        fontFamily="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif"
         fontWeight="800"
       >
         <text
-          x="56"
+          x="55"
           y="56"
-          fontSize="24"
+          fontSize="21"
           textAnchor="middle"
-          letterSpacing="-0.025em"
+          letterSpacing="-0.02em"
         >
           studi
         </text>
-        <circle cx="93.5" cy="49.5" r="7.2" />
+        <circle cx="91" cy="49.5" r="6.4" />
         <text
           x="64"
-          y="85"
-          fontSize="23"
+          y="83"
+          fontSize="20.5"
           textAnchor="middle"
-          letterSpacing="-0.02em"
+          letterSpacing="-0.015em"
         >
           Aisehi
         </text>
@@ -56,30 +55,18 @@ export function StudioBadge({
 }
 
 interface StudioWordmarkProps {
-  tone?: 'cobalt' | 'white';
-  showBadge?: boolean;
   size?: 'sm' | 'poster';
 }
 
-export function StudioWordmark({
-  tone = 'cobalt',
-  showBadge = true,
-  size = 'sm',
-}: StudioWordmarkProps) {
-  const textClass = tone === 'white' ? 'text-[#FEFEFE]' : 'text-[#0A26C7]';
-  const dotClass = tone === 'white' ? 'bg-[#FEFEFE]' : 'bg-[#0A26C7]';
-
+export function StudioWordmark({ size = 'sm' }: StudioWordmarkProps) {
   if (size === 'poster') {
     return (
-      <span
-        className={`inline-flex flex-col leading-[0.86] font-extrabold tracking-[-0.055em] select-none ${textClass}`}
-        style={{ fontFamily: "'Bricolage Grotesque', system-ui, sans-serif" }}
-      >
+      <span className="font-kinetic-bold inline-flex flex-col leading-[0.88] text-[#141413] tracking-[-0.04em] select-none">
         <span className="inline-flex items-center">
           <span>studi</span>
           <span
             aria-hidden="true"
-            className={`ml-[0.04em] inline-block h-[0.58em] w-[0.58em] rounded-full ${dotClass}`}
+            className="ml-[0.04em] inline-block h-[0.52em] w-[0.52em] rounded-full bg-[#1E40AF]"
           />
           <span className="sr-only">o</span>
         </span>
@@ -89,24 +76,16 @@ export function StudioWordmark({
   }
 
   return (
-    <span className="inline-flex items-center gap-2.5 select-none">
-      {showBadge && (
-        <StudioBadge size={38} variant={tone === 'white' ? 'white' : 'cobalt'} />
-      )}
-      <span
-        className={`inline-flex items-baseline gap-1 text-[17px] font-extrabold tracking-[-0.04em] ${textClass}`}
-        style={{ fontFamily: "'Bricolage Grotesque', system-ui, sans-serif" }}
-      >
-        <span className="inline-flex items-center">
-          studi
-          <span
-            aria-hidden="true"
-            className={`ml-[1.5px] inline-block h-[8.5px] w-[8.5px] -translate-y-[0.5px] rounded-full ${dotClass}`}
-          />
-          <span className="sr-only">o</span>
-        </span>
-        <span>Aisehi</span>
+    <span className="font-kinetic-bold inline-flex items-baseline gap-1 text-[17px] text-[#141413] select-none">
+      <span className="inline-flex items-center">
+        studi
+        <span
+          aria-hidden="true"
+          className="ml-[1.5px] inline-block h-[8px] w-[8px] -translate-y-[0.5px] rounded-full bg-[#1E40AF]"
+        />
+        <span className="sr-only">o</span>
       </span>
+      <span>Aisehi</span>
     </span>
   );
 }

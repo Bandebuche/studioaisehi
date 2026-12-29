@@ -22,11 +22,6 @@ const LAB_MODULES: LabModule[] = [
   { id: 'custom-portal', label: 'Internal Dashboard / Sync', desc: 'Staff auth portal, ticket views & Google Sheets API sync', days: 6 },
 ];
 
-/**
- * Interactive Scope Lab preserved from core Studio Aisehi offering:
- * lets prospective clients assemble required modules and launch a pre-filled brief
- * tied to 40 / 30 / 30 milestone billing.
- */
 export function InteractiveScopeLab({ onLaunchScope }: InteractiveScopeLabProps) {
   const [viewMode, setViewMode] = useState<'after' | 'before'>('after');
   const [selectedIds, setSelectedIds] = useState<string[]>([
@@ -84,32 +79,25 @@ export function InteractiveScopeLab({ onLaunchScope }: InteractiveScopeLabProps)
   return (
     <section
       id="lab"
-      className="scroll-mt-28 border-t border-[#D3DFFA] bg-[#EEF2FE] py-20 sm:py-24"
+      className="scroll-mt-24 border-b border-[#DCD6CA] bg-[#ECE8DF] py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <Reveal className="flex flex-col justify-between gap-6 border-b border-[#C5D4F8] pb-8 lg:flex-row lg:items-end">
+        <Reveal className="flex flex-col justify-between gap-6 border-b border-[#DCD6CA] pb-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.09em] text-[#0A26C7]">
+            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.09em] text-[#5C5B56]">
               04 / Interactive Scope Lab
             </span>
-            <h2 className="mt-2.5 text-3xl font-extrabold tracking-[-0.035em] text-[#0B1A5B] sm:text-5xl">
-              Pick the modules you{' '}
-              <span
-                className="font-normal italic tracking-[-0.015em] text-[#0A26C7]"
-                style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
-              >
-                actually
-              </span>{' '}
-              need.
+            <h2 className="font-kinetic-bold mt-2.5 text-3xl leading-[1.08] tracking-[-0.025em] text-[#141413] sm:text-5xl">
+              Pick the modules you <span className="italic font-normal">actually</span> need.
             </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-[#3F5296]">
-              Assemble a realistic build list, see the estimated timeline, and send it
+            <p className="mt-3 text-[15px] leading-relaxed text-[#5C5B56]">
+              Assemble a realistic scope, review the estimated delivery window, and send it
               straight into WhatsApp, Instagram DM, or email.
             </p>
           </div>
 
           <div
-            className="inline-flex w-fit rounded-lg border border-[#C5D4F8] bg-[#FEFEFE] p-1"
+            className="inline-flex w-fit rounded-md border border-[#DCD6CA] bg-[#F6F4EF] p-0.5"
             role="tablist"
             aria-label="Compare Instagram bio vs dedicated website"
           >
@@ -127,10 +115,10 @@ export function InteractiveScopeLab({ onLaunchScope }: InteractiveScopeLabProps)
                   role="tab"
                   aria-selected={active}
                   onClick={() => setViewMode(tab.id)}
-                  className={`cursor-pointer rounded-md px-3.5 py-1.5 font-mono text-[11.5px] font-semibold transition-colors ${
+                  className={`cursor-pointer rounded px-3.5 py-1.5 font-mono text-[11px] font-medium transition-colors ${
                     active
-                      ? 'bg-[#0A26C7] text-[#FEFEFE]'
-                      : 'text-[#1D3078] hover:text-[#0A26C7]'
+                      ? 'bg-[#141413] text-[#F6F4EF]'
+                      : 'text-[#5C5B56] hover:text-[#141413]'
                   }`}
                 >
                   {tab.label}
@@ -140,7 +128,6 @@ export function InteractiveScopeLab({ onLaunchScope }: InteractiveScopeLabProps)
           </div>
         </Reveal>
 
-        {/* Quiet editorial comparison strip */}
         <div className="mt-7 grid gap-4 md:grid-cols-3">
           {(viewMode === 'before'
             ? [
@@ -150,32 +137,31 @@ export function InteractiveScopeLab({ onLaunchScope }: InteractiveScopeLabProps)
               ]
             : [
                 { n: '01', title: 'Self-serve menu & info', body: 'Prices, photos, hours, and directions open directly from the bio link.' },
-                { n: '02', title: 'Searchable domain', body: 'Canonical pages, schema markup, and fast WebP assets make Google indexing straightforward.' },
+                { n: '02', title: 'Searchable domain', body: 'Canonical pages, schema markup, and compressed WebP assets index cleanly.' },
                 { n: '03', title: 'Structured WhatsApp handoff', body: 'Pre-filled order trays and reservation requests arrive ready to confirm.' },
               ]
           ).map((card) => (
             <div
               key={`${viewMode}-${card.n}`}
-              className={`rounded-xl border p-4.5 ${
+              className={`rounded-lg border p-4.5 ${
                 viewMode === 'after'
-                  ? 'border-[#0A26C7]/25 bg-[#FEFEFE]'
-                  : 'border-[#C5D4F8] bg-[#F7F9FF]'
+                  ? 'border-[#141413]/25 bg-[#F6F4EF]'
+                  : 'border-[#DCD6CA] bg-[#ECE8DF]'
               }`}
             >
-              <div className="font-mono text-[10.5px] font-semibold text-[#0A26C7]">
-                {viewMode === 'after' ? 'AFTER' : 'BEFORE'} · {card.n}
+              <div className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-[#5C5B56]">
+                {viewMode === 'after' ? 'After' : 'Before'} · {card.n}
               </div>
-              <h3 className="mt-1.5 font-display text-[17px] font-bold text-[#0B1A5B]">
+              <h3 className="font-kinetic-bold mt-1.5 text-[17px] text-[#141413]">
                 {card.title}
               </h3>
-              <p className="mt-1 text-[13.5px] leading-relaxed text-[#3F5296]">{card.body}</p>
+              <p className="mt-1 text-[13.5px] leading-relaxed text-[#5C5B56]">{card.body}</p>
             </div>
           ))}
         </div>
 
-        {/* Asymmetric 7 + 5 Configurator */}
         <div className="mt-8 grid gap-6 lg:grid-cols-12">
-          <div className="divide-y divide-[#D3DFFA] overflow-hidden rounded-xl border border-[#C5D4F8] bg-[#FEFEFE] lg:col-span-7">
+          <div className="divide-y divide-[#DCD6CA] overflow-hidden rounded-lg border border-[#DCD6CA] bg-[#F6F4EF] lg:col-span-7">
             {LAB_MODULES.map((mod) => {
               const active = selectedIds.includes(mod.id);
               return (
@@ -184,28 +170,28 @@ export function InteractiveScopeLab({ onLaunchScope }: InteractiveScopeLabProps)
                   type="button"
                   onClick={() => toggleModule(mod.id)}
                   aria-pressed={active}
-                  className={`flex w-full cursor-pointer items-start justify-between gap-4 p-4.5 text-left transition-colors ${
-                    active ? 'bg-[#F0F5FF]' : 'bg-[#FEFEFE] hover:bg-[#F7F9FF]'
+                  className={`flex w-full cursor-pointer items-start justify-between gap-4 p-4.5 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1E40AF] ${
+                    active ? 'bg-[#ECE8DF]/75' : 'bg-[#F6F4EF] hover:bg-[#ECE8DF]/40'
                   }`}
                 >
                   <div className="flex items-start gap-3">
                     <span
                       className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border transition-colors ${
                         active
-                          ? 'border-[#0A26C7] bg-[#0A26C7] text-[#FEFEFE]'
-                          : 'border-[#B5C6F3] bg-[#FEFEFE] text-transparent'
+                          ? 'border-[#1E40AF] bg-[#1E40AF] text-[#F6F4EF]'
+                          : 'border-[#DCD6CA] bg-[#F6F4EF] text-transparent'
                       }`}
                     >
-                      <Check className="h-3.5 w-3.5" strokeWidth={3} />
+                      <Check className="h-3.5 w-3.5" strokeWidth={2.75} />
                     </span>
                     <div>
-                      <div className="font-display text-[15.5px] font-bold text-[#0B1A5B]">
+                      <div className="font-sans text-[15px] font-semibold text-[#141413]">
                         {mod.label}
                       </div>
-                      <p className="mt-0.5 text-[13px] text-[#3F5296]">{mod.desc}</p>
+                      <p className="mt-0.5 text-[13px] text-[#5C5B56]">{mod.desc}</p>
                     </div>
                   </div>
-                  <span className="shrink-0 font-mono text-[11px] font-semibold text-[#0A26C7]">
+                  <span className="shrink-0 font-mono text-[11px] text-[#5C5B56]">
                     +{mod.days}d
                   </span>
                 </button>
@@ -213,43 +199,43 @@ export function InteractiveScopeLab({ onLaunchScope }: InteractiveScopeLabProps)
             })}
           </div>
 
-          <div className="flex flex-col justify-between rounded-xl border border-[#0A26C7] bg-[#0A26C7] p-6 text-[#FEFEFE] lg:col-span-5">
+          <div className="flex flex-col justify-between rounded-lg border border-[#141413] bg-[#141413] p-6 text-[#F6F4EF] lg:col-span-5">
             <div>
-              <div className="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#FEFEFE]/75">
+              <div className="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#DCD6CA]">
                 <span>Selected Scope</span>
                 <span>{calc.active.length} modules</span>
               </div>
 
-              <div className="mt-4 font-display text-3xl font-extrabold tracking-[-0.03em]">
+              <div className="font-kinetic-bold mt-4 text-3xl tracking-[-0.025em]">
                 {calc.tierLabel}
               </div>
-              <div className="mt-1 font-mono text-[12px] text-[#FEFEFE]/85">
-                Estimated timeline: {calc.daysLabel}
+              <div className="mt-1 font-mono text-[12px] text-[#DCD6CA]">
+                Estimated launch: {calc.daysLabel}
               </div>
 
-              <ul className="mt-5 space-y-2 border-t border-[#FEFEFE]/20 pt-4 text-[13.5px]">
+              <ul className="mt-5 space-y-2 border-t border-[#F6F4EF]/15 pt-4 text-[13.5px]">
                 {calc.active.map((mod) => (
                   <li key={mod.id} className="flex items-center justify-between gap-2">
-                    <span className="truncate">{mod.label}</span>
-                    <span className="shrink-0 font-mono text-[11px] text-[#FEFEFE]/75">
+                    <span className="truncate text-[#F6F4EF]/95">{mod.label}</span>
+                    <span className="shrink-0 font-mono text-[11px] text-[#DCD6CA]">
                       {mod.days}d
                     </span>
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-5 grid grid-cols-3 gap-2 rounded-lg border border-[#FEFEFE]/20 bg-[#FEFEFE]/10 p-3 text-center font-mono text-[11px]">
+              <div className="mt-5 grid grid-cols-3 gap-2 rounded border border-[#F6F4EF]/20 bg-[#F6F4EF]/5 p-3 text-center font-mono text-[11px]">
                 <div>
-                  <div className="text-[15px] font-bold">40%</div>
-                  <div className="text-[#FEFEFE]/75">Kickoff</div>
+                  <div className="text-[15px] font-semibold">40%</div>
+                  <div className="text-[#DCD6CA]">Kickoff</div>
                 </div>
-                <div className="border-x border-[#FEFEFE]/20">
-                  <div className="text-[15px] font-bold">30%</div>
-                  <div className="text-[#FEFEFE]/75">Staging</div>
+                <div className="border-x border-[#F6F4EF]/20">
+                  <div className="text-[15px] font-semibold">30%</div>
+                  <div className="text-[#DCD6CA]">Staging</div>
                 </div>
                 <div>
-                  <div className="text-[15px] font-bold">30%</div>
-                  <div className="text-[#FEFEFE]/75">Launch</div>
+                  <div className="text-[15px] font-semibold">30%</div>
+                  <div className="text-[#DCD6CA]">Launch</div>
                 </div>
               </div>
             </div>
@@ -258,12 +244,12 @@ export function InteractiveScopeLab({ onLaunchScope }: InteractiveScopeLabProps)
               <button
                 type="button"
                 onClick={handleLaunch}
-                className="group inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#FEFEFE] px-5 py-3.5 text-[14px] font-bold text-[#0A26C7] transition-colors hover:bg-[#EDF2FE]"
+                className="group inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#1E40AF] px-5 py-3 text-[14px] font-semibold text-[#F6F4EF] transition-colors hover:bg-[#17338D] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F6F4EF]"
               >
                 <span>Send This Scope</span>
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
-              <p className="mt-2.5 text-center font-mono text-[10.5px] text-[#FEFEFE]/75">
+              <p className="mt-2.5 text-center font-mono text-[10.5px] text-[#DCD6CA]">
                 Pre-fills WhatsApp, Instagram DM, or Email with your selection.
               </p>
             </div>

@@ -120,24 +120,24 @@ export function ProjectBriefModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 cursor-pointer bg-[#0B1A5B]/35 backdrop-blur-xs"
+            className="fixed inset-0 cursor-pointer bg-[#141413]/45 backdrop-blur-xs"
           />
 
           <motion.div
-            initial={{ opacity: 0, y: 14, scale: 0.98 }}
+            initial={{ opacity: 0, y: 12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.98 }}
+            exit={{ opacity: 0, y: 8, scale: 0.98 }}
             transition={{ duration: 0.16 }}
-            className="relative z-10 max-h-[94vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#C5D4F8] bg-[#FEFEFE] text-[#0B1A5B] shadow-2xl"
+            className="relative z-10 max-h-[94vh] w-full max-w-3xl overflow-y-auto rounded-lg border border-[#DCD6CA] bg-[#F6F4EF] text-[#141413]"
           >
-            <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#D3DFFA] bg-[#FEFEFE]/96 px-5 py-3.5 backdrop-blur-md sm:px-6">
+            <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#DCD6CA] bg-[#F6F4EF]/96 px-5 py-3.5 backdrop-blur-xs sm:px-6">
               <div>
-                <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#0A26C7]">
+                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.09em] text-[#5C5B56]">
                   Studio Aisehi · Project Brief (40 / 30 / 30 Milestones)
                 </p>
                 <h2
                   id="brief-modal-title"
-                  className="mt-0.5 text-xl font-extrabold tracking-[-0.03em] text-[#0B1A5B] sm:text-2xl"
+                  className="font-kinetic-bold mt-0.5 text-xl tracking-[-0.02em] text-[#141413] sm:text-2xl"
                 >
                   Tell us what you are building
                 </h2>
@@ -145,7 +145,7 @@ export function ProjectBriefModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#D3DFFA] text-[#0A26C7] transition-colors hover:bg-[#0A26C7] hover:text-[#FEFEFE]"
+                className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded border border-[#DCD6CA] text-[#141413] transition-colors hover:border-[#141413]"
                 aria-label="Close modal"
               >
                 <X className="h-4 w-4" />
@@ -155,18 +155,18 @@ export function ProjectBriefModal({
             <div className="space-y-3.5 p-5 sm:px-6 sm:py-4.5">
               <div className="grid gap-3.5 sm:grid-cols-2">
                 <label className="block">
-                  <span className="text-[12px] font-bold text-[#0B1A5B]">Your Name</span>
+                  <span className="text-[12px] font-semibold text-[#141413]">Your Name</span>
                   <input
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Rohan Sharma"
-                    className="mt-1 w-full rounded-lg border border-[#C5D4F8] bg-[#F7F9FF] px-3.5 py-2 text-[14px] text-[#0B1A5B] placeholder:text-[#5B6FA8] focus:border-[#0A26C7] focus:bg-[#FEFEFE] focus:outline-none focus:ring-2 focus:ring-[#0A26C7]/15"
+                    className="mt-1 w-full rounded border border-[#DCD6CA] bg-[#ECE8DF]/50 px-3.5 py-2 text-[14px] text-[#141413] placeholder:text-[#5C5B56]/70 focus:border-[#1E40AF] focus:bg-[#F6F4EF] focus:outline-none focus:ring-1 focus:ring-[#1E40AF]"
                   />
                 </label>
 
                 <label className="block">
-                  <span className="text-[12px] font-bold text-[#0B1A5B]">
+                  <span className="text-[12px] font-semibold text-[#141413]">
                     Brand Name / Instagram Handle
                   </span>
                   <input
@@ -174,13 +174,13 @@ export function ProjectBriefModal({
                     value={business}
                     onChange={(e) => setBusiness(e.target.value)}
                     placeholder="e.g. @yourbrand"
-                    className="mt-1 w-full rounded-lg border border-[#C5D4F8] bg-[#F7F9FF] px-3.5 py-2 text-[14px] text-[#0B1A5B] placeholder:text-[#5B6FA8] focus:border-[#0A26C7] focus:bg-[#FEFEFE] focus:outline-none focus:ring-2 focus:ring-[#0A26C7]/15"
+                    className="mt-1 w-full rounded border border-[#DCD6CA] bg-[#ECE8DF]/50 px-3.5 py-2 text-[14px] text-[#141413] placeholder:text-[#5C5B56]/70 focus:border-[#1E40AF] focus:bg-[#F6F4EF] focus:outline-none focus:ring-1 focus:ring-[#1E40AF]"
                   />
                 </label>
               </div>
 
               <div>
-                <span className="text-[12px] font-bold text-[#0B1A5B]">Business Type</span>
+                <span className="text-[12px] font-semibold text-[#141413]">Business Type</span>
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
                   {BUSINESS_TYPES.map((type) => {
                     const active = businessType === type;
@@ -189,10 +189,10 @@ export function ProjectBriefModal({
                         key={type}
                         type="button"
                         onClick={() => setBusinessType(type)}
-                        className={`cursor-pointer rounded-lg border px-3 py-1 text-[12px] font-semibold transition-colors ${
+                        className={`cursor-pointer rounded border px-3 py-1 text-[12px] font-medium transition-colors ${
                           active
-                            ? 'border-[#0A26C7] bg-[#0A26C7] text-[#FEFEFE]'
-                            : 'border-[#D3DFFA] bg-[#FEFEFE] text-[#0B1A5B] hover:border-[#0A26C7]'
+                            ? 'border-[#141413] bg-[#141413] text-[#F6F4EF]'
+                            : 'border-[#DCD6CA] bg-[#F6F4EF] text-[#5C5B56] hover:border-[#141413] hover:text-[#141413]'
                         }`}
                       >
                         {type}
@@ -203,7 +203,7 @@ export function ProjectBriefModal({
               </div>
 
               <div>
-                <span className="text-[12px] font-bold text-[#0B1A5B]">Build Track</span>
+                <span className="text-[12px] font-semibold text-[#141413]">Build Track</span>
                 <div className="mt-1.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {PACKAGE_OPTIONS.map((pkg) => {
                     const active = selectedTier === pkg.id;
@@ -212,18 +212,18 @@ export function ProjectBriefModal({
                         key={pkg.id}
                         type="button"
                         onClick={() => setSelectedTier(pkg.id)}
-                        className={`flex cursor-pointer flex-col justify-between rounded-lg border p-2.5 text-left transition-colors ${
+                        className={`flex cursor-pointer flex-col justify-between rounded border p-2.5 text-left transition-colors ${
                           active
-                            ? 'border-[#0A26C7] bg-[#0A26C7] text-[#FEFEFE]'
-                            : 'border-[#D3DFFA] bg-[#F7F9FF] text-[#0B1A5B] hover:border-[#0A26C7]'
+                            ? 'border-[#1E40AF] bg-[#1E40AF] text-[#F6F4EF]'
+                            : 'border-[#DCD6CA] bg-[#ECE8DF]/55 text-[#141413] hover:border-[#141413]'
                         }`}
                       >
-                        <div className="whitespace-nowrap text-[12.5px] font-bold">
+                        <div className="whitespace-nowrap text-[12.5px] font-semibold">
                           {pkg.label}
                         </div>
                         <div
                           className={`mt-0.5 font-mono text-[10.5px] ${
-                            active ? 'text-[#FEFEFE]/85' : 'text-[#3F5296]'
+                            active ? 'text-[#F6F4EF]/85' : 'text-[#5C5B56]'
                           }`}
                         >
                           {pkg.range}
@@ -235,7 +235,7 @@ export function ProjectBriefModal({
               </div>
 
               <div>
-                <span className="text-[12px] font-bold text-[#0B1A5B]">
+                <span className="text-[12px] font-semibold text-[#141413]">
                   Key Features Needed
                 </span>
                 <div className="mt-1.5 grid gap-1.5 sm:grid-cols-2">
@@ -246,17 +246,17 @@ export function ProjectBriefModal({
                         key={feature}
                         type="button"
                         onClick={() => toggleFeature(feature)}
-                        className={`flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-1.5 text-left text-[12.5px] font-medium transition-colors ${
+                        className={`flex cursor-pointer items-center gap-2.5 rounded border px-3 py-1.5 text-left text-[12.5px] font-medium transition-colors ${
                           checked
-                            ? 'border-[#0A26C7] bg-[#EEF3FF] text-[#0A26C7]'
-                            : 'border-[#D3DFFA] bg-[#FEFEFE] text-[#3F5296] hover:border-[#0A26C7]'
+                            ? 'border-[#1E40AF]/60 bg-[#ECE8DF] text-[#141413]'
+                            : 'border-[#DCD6CA] bg-[#F6F4EF] text-[#5C5B56] hover:border-[#141413]'
                         }`}
                       >
                         <span
                           className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
                             checked
-                              ? 'border-[#0A26C7] bg-[#0A26C7] text-[#FEFEFE]'
-                              : 'border-[#B5C6F3] bg-[#FEFEFE]'
+                              ? 'border-[#1E40AF] bg-[#1E40AF] text-[#F6F4EF]'
+                              : 'border-[#DCD6CA] bg-[#F6F4EF]'
                           }`}
                         >
                           {checked && <Check className="h-3 w-3" strokeWidth={3} />}
@@ -269,7 +269,7 @@ export function ProjectBriefModal({
               </div>
 
               <label className="block">
-                <span className="text-[12px] font-bold text-[#0B1A5B]">
+                <span className="text-[12px] font-semibold text-[#141413]">
                   Scope Notes / Reference Links
                 </span>
                 <textarea
@@ -277,21 +277,22 @@ export function ProjectBriefModal({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Share reference sites, deadlines, or existing domain..."
-                  className="mt-1 w-full resize-none rounded-lg border border-[#C5D4F8] bg-[#F7F9FF] px-3.5 py-2 text-[13px] text-[#0B1A5B] placeholder:text-[#5B6FA8] focus:border-[#0A26C7] focus:bg-[#FEFEFE] focus:outline-none focus:ring-2 focus:ring-[#0A26C7]/15"
+                  className="mt-1 w-full resize-none rounded border border-[#DCD6CA] bg-[#ECE8DF]/50 px-3.5 py-2 text-[13px] text-[#141413] placeholder:text-[#5C5B56]/70 focus:border-[#1E40AF] focus:bg-[#F6F4EF] focus:outline-none focus:ring-1 focus:ring-[#1E40AF]"
                 />
               </label>
 
-              <div className="rounded-xl bg-[#0A26C7] p-4 text-[#FEFEFE]">
+              <div className="rounded-lg border border-[#141413] bg-[#141413] p-4 text-[#F6F4EF]">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#FEFEFE]/75">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#DCD6CA]">
                       Ready to send · Custom quote
                     </div>
-                    <div className="mt-0.5 text-[17px] font-bold">
+                    <div className="font-kinetic-bold mt-0.5 text-[17px]">
                       {activePackage.label} — {activePackage.range}
                     </div>
                   </div>
-                  <span className="font-mono text-[10.5px] text-[#FEFEFE]/85">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] text-[#DCD6CA]">
+                    <span className="h-2 w-2 rounded-full bg-[#166534]" aria-hidden="true" />
                     Direct developer reply
                   </span>
                 </div>
@@ -301,7 +302,7 @@ export function ProjectBriefModal({
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#FEFEFE] px-3.5 py-2.5 text-[13px] font-bold text-[#0A26C7] hover:bg-[#EDF2FE]"
+                    className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded bg-[#1E40AF] px-3.5 py-2.5 text-[13px] font-semibold text-[#F6F4EF] hover:bg-[#17338D]"
                   >
                     <MessageCircle className="h-4 w-4 shrink-0" />
                     Send WhatsApp
@@ -310,7 +311,7 @@ export function ProjectBriefModal({
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[#FEFEFE]/55 bg-[#FEFEFE]/15 px-3.5 py-2.5 text-[13px] font-bold text-[#FEFEFE] hover:bg-[#FEFEFE]/25"
+                    className="inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded border border-[#F6F4EF]/30 bg-[#F6F4EF]/10 px-3.5 py-2.5 text-[13px] font-semibold text-[#F6F4EF] hover:bg-[#F6F4EF]/20"
                   >
                     {copied ? <Check className="h-4 w-4 shrink-0" /> : <Copy className="h-4 w-4 shrink-0" />}
                     {copied ? 'Copied!' : 'Copy IG Brief'}
@@ -318,7 +319,7 @@ export function ProjectBriefModal({
 
                   <a
                     href={mailtoUrl}
-                    className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[#FEFEFE]/35 px-3.5 py-2.5 text-[13px] font-bold text-[#FEFEFE] hover:bg-[#FEFEFE]/15"
+                    className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded border border-[#F6F4EF]/25 px-3.5 py-2.5 text-[13px] font-semibold text-[#F6F4EF] hover:bg-[#F6F4EF]/10"
                   >
                     <Mail className="h-4 w-4 shrink-0" />
                     Send Email
@@ -326,7 +327,7 @@ export function ProjectBriefModal({
                 </div>
 
                 {copied && (
-                  <p className="mt-2.5 flex items-center gap-1.5 text-[12px] text-[#FEFEFE]">
+                  <p className="mt-2.5 flex items-center gap-1.5 text-[12px] text-[#F6F4EF]">
                     <Send className="h-3.5 w-3.5" />
                     Copied! Paste in a DM to{' '}
                     <a

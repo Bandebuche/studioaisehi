@@ -40,15 +40,15 @@ export function LiveClock() {
   }, []);
 
   return (
-    <span className="inline-flex items-center gap-2 font-mono text-[11.5px] font-medium tracking-[0.03em] text-[#3F5296]">
-      <span className="h-2 w-2 rounded-full bg-[#0A26C7]" aria-hidden="true" />
-      <span>Open for client builds</span>
+    <span className="inline-flex items-center gap-2 font-mono text-[11.5px] text-[#5C5B56]">
+      <span className="h-2 w-2 rounded-full bg-[#166534]" aria-hidden="true" />
+      <span className="font-medium text-[#166534]">Open for client builds</span>
       {time && (
         <>
-          <span aria-hidden="true" className="text-[#0A26C7]/35">
+          <span aria-hidden="true" className="text-[#DCD6CA]">
             ·
           </span>
-          <time className="tabular-nums text-[#0B1A5B]">{time} IST</time>
+          <time className="tabular-nums text-[#141413]">{time} IST</time>
         </>
       )}
     </span>

@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #F6F4EF;
+  --color-surface: #ECE8DF;
+  --color-hairline: #DCD6CA;
+  --color-ink: #141413;
+  --color-muted: #5C5B56;
+  --color-accent: #1E40AF;
+  --color-live: #166534;
+
+  --font-display: "Fraunces", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@keyframes headline-weight-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+    font-variation-settings: "wght" 500, "SOFT" 40;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    font-variation-settings: "wght" 800, "SOFT" 0;
+  }
+}
+
+.font-kinetic-bold {
+  font-family: var(--font-display);
+  font-variation-settings: "wght" 750, "SOFT" 10;
+  transition: font-variation-settings 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    letter-spacing 280ms ease;
+}
+
+.font-kinetic-bold:hover,
+.group:hover .font-kinetic-bold {
+  font-variation-settings: "wght" 900, "SOFT" 0;
+  letter-spacing: -0.03em;
+}
+
+.animate-headline-in {
+  animation: headline-weight-in 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-headline-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    font-variation-settings: "wght" 750, "SOFT" 0;
+  }
+  .font-kinetic-bold {
+    transition: none;
+  }
+}

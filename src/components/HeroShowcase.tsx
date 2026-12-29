@@ -8,8 +8,8 @@ interface HeroShowcaseProps {
 }
 
 /**
- * Clean flagship browser frame showing true-color WebP screenshots with 1:1 matched
- * titles, domains, and alt text — zero washed-out overlays or overlapping badges.
+ * Hairline-framed editorial preview stage: softly desaturated at rest,
+ * revealing full live color on hover/focus with zero heavy drop shadows.
  */
 export function HeroShowcase({ projects, onSelectProject }: HeroShowcaseProps) {
   const deck = projects.slice(0, 3);
@@ -20,22 +20,18 @@ export function HeroShowcase({ projects, onSelectProject }: HeroShowcaseProps) {
 
   return (
     <div className="mx-auto w-full max-w-[600px] lg:max-w-none">
-      <div className="overflow-hidden rounded-2xl border border-[#C5D4F8] bg-[#FEFEFE] shadow-[0_24px_56px_-28px_rgba(10,38,199,0.28)]">
-        {/* Clean browser chrome */}
-        <div className="flex items-center justify-between border-b border-[#DCE5FA] bg-[#F4F7FF] px-3.5 py-2.5">
-          <div className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#0A26C7]/75" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#0A26C7]/35" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#0A26C7]/18" />
+      <div className="overflow-hidden rounded-lg border border-[#DCD6CA] bg-[#ECE8DF]">
+        {/* Hairline browser bar */}
+        <div className="flex items-center justify-between border-b border-[#DCD6CA] bg-[#ECE8DF] px-3.5 py-2">
+          <div className="flex items-center gap-1.5 font-mono text-[10.5px] text-[#5C5B56]">
+            <span className="h-2 w-2 rounded-full bg-[#166534]" aria-hidden="true" />
+            <span className="truncate text-[#141413]">{active.displayUrl}</span>
           </div>
-          <span className="mx-3 truncate rounded border border-[#D3DFFA] bg-[#FEFEFE] px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-[#0A26C7]">
-            {active.displayUrl}
-          </span>
           <a
             href={active.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] font-semibold text-[#3F5296] transition-colors hover:text-[#0A26C7]"
+            className="inline-flex shrink-0 items-center gap-1 font-mono text-[10.5px] font-medium text-[#5C5B56] transition-colors hover:text-[#1E40AF]"
             aria-label={`Open ${active.title} live website`}
           >
             Live
@@ -43,11 +39,11 @@ export function HeroShowcase({ projects, onSelectProject }: HeroShowcaseProps) {
           </a>
         </div>
 
-        {/* Full-color sharp screenshot — LCP optimized */}
+        {/* Subtly desaturated screenshot -> full color on hover/focus */}
         <button
           type="button"
           onClick={() => onSelectProject(active)}
-          className="group relative block aspect-[16/10] w-full cursor-pointer overflow-hidden bg-[#EEF2FE] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0A26C7]"
+          className="group relative block aspect-[16/10] w-full cursor-pointer overflow-hidden bg-[#ECE8DF] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1E40AF]"
           aria-label={`Inspect ${active.title} case study`}
         >
           <img
@@ -57,24 +53,24 @@ export function HeroShowcase({ projects, onSelectProject }: HeroShowcaseProps) {
             width={1024}
             height={640}
             fetchPriority={activeIndex === 0 ? 'high' : 'auto'}
-            className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+            className="preview-editorial-img h-full w-full object-cover object-top"
           />
         </button>
 
-        {/* Caption + manual tab switcher */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DCE5FA] bg-[#FEFEFE] px-4 py-3">
+        {/* Caption & hairline index selector */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DCD6CA] bg-[#F6F4EF] px-4 py-3">
           <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="truncate font-display text-[15px] font-bold text-[#0B1A5B]">
+            <div className="flex items-baseline gap-2">
+              <span className="font-kinetic-bold truncate text-[16px] text-[#141413]">
                 {active.title}
               </span>
               {active.badge && (
-                <span className="hidden font-mono text-[10.5px] font-medium text-[#0A26C7] sm:inline">
-                  · {active.badge}
+                <span className="hidden font-mono text-[10.5px] text-[#5C5B56] sm:inline">
+                  {active.badge}
                 </span>
               )}
             </div>
-            <p className="truncate text-[12px] text-[#3F5296]">{active.client}</p>
+            <p className="truncate font-mono text-[11px] text-[#5C5B56]">{active.client}</p>
           </div>
 
           <div className="flex items-center gap-1" role="tablist" aria-label="Flagship previews">
@@ -87,10 +83,10 @@ export function HeroShowcase({ projects, onSelectProject }: HeroShowcaseProps) {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setActiveIndex(idx)}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
+                  className={`cursor-pointer rounded border px-2.5 py-1 font-mono text-[11px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E40AF] ${
                     selected
-                      ? 'bg-[#0A26C7] text-[#FEFEFE]'
-                      : 'border border-[#D3DFFA] bg-[#F7F9FF] text-[#3F5296] hover:border-[#0A26C7] hover:text-[#0A26C7]'
+                      ? 'border-[#1E40AF] bg-[#1E40AF] text-[#F6F4EF]'
+                      : 'border-[#DCD6CA] bg-[#F6F4EF] text-[#5C5B56] hover:border-[#141413] hover:text-[#141413]'
                   }`}
                 >
                   0{idx + 1}
@@ -101,12 +97,12 @@ export function HeroShowcase({ projects, onSelectProject }: HeroShowcaseProps) {
         </div>
       </div>
 
-      <p className="mt-2.5 flex items-center justify-between font-mono text-[11px] text-[#3F5296]">
-        <span>Flagship builds · .com, .in &amp; verified Google profiles</span>
+      <p className="mt-2.5 flex items-center justify-between font-mono text-[11px] text-[#5C5B56]">
+        <span>Hover preview for full color · Flagship builds</span>
         <button
           type="button"
           onClick={() => onSelectProject(active)}
-          className="cursor-pointer font-semibold text-[#0A26C7] underline decoration-[#0A26C7]/35 underline-offset-4 hover:decoration-[#0A26C7]"
+          className="cursor-pointer font-medium text-[#141413] underline decoration-[#DCD6CA] underline-offset-4 transition-colors hover:text-[#1E40AF] hover:decoration-[#1E40AF]"
         >
           Read notes ↗
         </button>
