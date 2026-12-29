@@ -12,6 +12,8 @@ dist
 dist-ssr
 .vercel
 .cloudflare
+.wrangler
+.dev.vars*
 *.local
 
 # Editor directories and files
@@ -24,3 +26,5 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+.vercel
