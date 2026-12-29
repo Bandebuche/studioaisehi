@@ -8,18 +8,14 @@ import {
   List,
   Star,
 } from 'lucide-react';
-import { PROJECT_CATEGORIES, PROJECTS, STUDIO_INFO } from '../data/studioData';
+import { PROJECT_CATEGORIES, PROJECTS } from '../data/studioData';
 import type { ProjectCategory, ProjectItem } from '../types';
+import { Reveal } from './MotionPrimitives';
 
 interface WorkShowcaseProps {
   onSelectProject: (project: ProjectItem) => void;
 }
 
-/**
- * Dual-view Studio Showcase:
- * 1) Grid Stage — logo-cobalt duotone screenshots at rest that bloom into full color on hover.
- * 2) Editorial Index Ledger — sharp table rows with a cursor-gliding preview portal.
- */
 export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>('All');
   const [view, setView] = useState<'grid' | 'index'>('grid');
@@ -32,65 +28,62 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
       : PROJECTS.filter((p) => p.category === selectedCategory);
 
   return (
-    <section id="work" className="scroll-mt-24 bg-[var(--sa-bg)] py-20 sm:py-28">
+    <section id="work" className="scroll-mt-28 bg-[#FEFEFE] py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <Reveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--sa-accent)]">
-              01 / Selected Work
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#0A26C7]">
+              01 / Featured Case Studies
             </span>
-            <h2 className="mt-2.5 text-4xl font-extrabold tracking-[-0.04em] text-[var(--sa-fg)] sm:text-5xl">
+            <h2 className="mt-2.5 text-3xl font-extrabold tracking-[-0.04em] text-[#0B1A5B] sm:text-5xl">
               Built to{' '}
               <span
-                className="font-normal italic tracking-[-0.02em] text-[var(--sa-accent)]"
+                className="font-normal italic tracking-[-0.02em] text-[#0A26C7]"
                 style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
               >
-                stand out
+                perform
               </span>{' '}
-              &amp; sell.
+              &amp; convert.
             </h2>
-            <p className="mt-3 max-w-xl text-[15.5px] leading-relaxed text-[var(--sa-fg-soft)]">
-              Styled in our signature logo duotone — hover any preview to reveal the live
-              brand colors, or switch to Index view for the full project ledger.
+            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#3F5296]">
+              Hover any cool-blue preview to bloom the live brand colors, click to read the
+              build breakdown, or browse all 38+ projects below.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            {/* Grid / Index Switcher */}
-            <div className="inline-flex rounded-full border border-[var(--sa-border-strong)]/30 bg-[var(--sa-card)] p-1">
-              {(
-                [
-                  { id: 'grid', label: 'Grid', Icon: LayoutGrid },
-                  { id: 'index', label: 'Index', Icon: List },
-                ] as const
-              ).map(({ id, label, Icon }) => {
-                const active = view === id;
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    onClick={() => setView(id)}
-                    aria-pressed={active}
-                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] font-semibold transition-all ${
-                      active
-                        ? 'bg-[var(--sa-accent)] text-[var(--sa-accent-fg)]'
-                        : 'text-[var(--sa-fg)] hover:opacity-75'
-                    }`}
-                  >
-                    <Icon className="h-3.5 w-3.5" />
-                    {label}
-                  </button>
-                );
-              })}
-            </div>
+          <div className="inline-flex w-fit rounded-full border border-[#C5D4F8] bg-[#F4F7FF] p-1">
+            {(
+              [
+                { id: 'grid', label: 'Grid', Icon: LayoutGrid },
+                { id: 'index', label: 'Index', Icon: List },
+              ] as const
+            ).map(({ id, label, Icon }) => {
+              const active = view === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setView(id)}
+                  aria-pressed={active}
+                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] font-semibold transition-all ${
+                    active
+                      ? 'bg-[#0A26C7] text-[#FEFEFE]'
+                      : 'text-[#1B2F7A] hover:text-[#0A26C7]'
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  {label}
+                </button>
+              );
+            })}
           </div>
-        </div>
+        </Reveal>
 
-        {/* Single-row category filter tabs */}
+        {/* Scroll-safe single-row category tabs */}
         <div
-          className="mt-8 flex flex-wrap gap-1.5 border-b border-[var(--sa-border)] pb-5"
+          className="no-scrollbar mt-8 flex items-center gap-1.5 overflow-x-auto border-b border-[#D3DFFA] pb-5"
           role="tablist"
-          aria-label="Filter projects by category"
+          aria-label="Filter featured case studies"
         >
           {PROJECT_CATEGORIES.map((category) => {
             const active = selectedCategory === category;
@@ -101,16 +94,16 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedCategory(category)}
-                className={`relative cursor-pointer whitespace-nowrap rounded-full px-3.5 py-1.5 font-mono text-[11.5px] font-semibold transition-colors ${
+                className={`relative shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3.5 py-1.5 font-mono text-[11.5px] font-semibold transition-colors ${
                   active
-                    ? 'text-[var(--sa-accent-fg)]'
-                    : 'border border-[var(--sa-border)] text-[var(--sa-fg)] hover:border-[var(--sa-accent)]'
+                    ? 'text-[#FEFEFE]'
+                    : 'border border-[#D3DFFA] bg-[#F7F9FF] text-[#1B2F7A] hover:border-[#0A26C7] hover:text-[#0A26C7]'
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="sa-work-filter"
-                    className="absolute inset-0 rounded-full bg-[var(--sa-accent)]"
+                    className="absolute inset-0 rounded-full bg-[#0A26C7]"
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                   />
                 )}
@@ -120,7 +113,6 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
           })}
         </div>
 
-        {/* View 1: Duotone -> True Color Grid Stage */}
         {view === 'grid' ? (
           <motion.div layout className="mt-9 grid gap-6 md:grid-cols-2">
             <AnimatePresence mode="popLayout">
@@ -131,10 +123,11 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
                     layout
                     key={project.id}
                     initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 'some' }}
                     exit={{ opacity: 0, scale: 0.96 }}
-                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                    className={`group flex flex-col overflow-hidden rounded-[26px] border border-[var(--sa-border)] bg-[var(--sa-card)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--sa-accent)] ${
+                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                    className={`group flex flex-col overflow-hidden rounded-[26px] border border-[#D3DFFA] bg-[#FEFEFE] shadow-[0_16px_42px_-28px_rgba(10,38,199,0.22)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1.5 hover:border-[#0A26C7]/60 hover:shadow-[0_24px_56px_-26px_rgba(10,38,199,0.3)] ${
                       isLead ? 'md:col-span-2 md:grid md:grid-cols-12' : ''
                     }`}
                   >
@@ -158,12 +151,12 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
                         }`}
                       />
                       {project.badge && (
-                        <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-1 rounded-full bg-[#FEFEFE] px-2.5 py-1 font-mono text-[10px] font-semibold text-[#0A26C7] shadow-sm">
+                        <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-1 rounded-full bg-[#FEFEFE] px-2.5 py-1 font-mono text-[10px] font-bold text-[#0A26C7] shadow-sm">
                           <Star className="h-3 w-3 fill-[#0A26C7] text-[#0A26C7]" />
                           {project.badge.replace('★', '')}
                         </span>
                       )}
-                      <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-[#0A26C7] px-2.5 py-1 font-mono text-[9.5px] font-semibold uppercase tracking-[0.07em] text-[#FEFEFE] opacity-95 transition-opacity group-hover:opacity-0">
+                      <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-[#FEFEFE]/95 px-2.5 py-1 font-mono text-[9.5px] font-bold uppercase tracking-[0.06em] text-[#0A26C7] shadow-xs transition-opacity group-hover:opacity-0">
                         Hover for live color
                       </span>
                     </button>
@@ -175,44 +168,44 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="rounded-full bg-[var(--sa-card-alt)] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--sa-accent)]">
+                          <span className="rounded-full bg-[#E9F0FF] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#0A26C7]">
                             {project.category}
                           </span>
-                          <span className="font-mono text-[11px] text-[var(--sa-fg-soft)]">
+                          <span className="font-mono text-[11px] font-medium text-[#3F5296]">
                             0{index + 1} · {project.year}
                           </span>
                         </div>
 
                         <h3
-                          className={`mt-3 font-display font-bold tracking-[-0.03em] text-[var(--sa-fg)] ${
+                          className={`mt-3 font-display font-bold tracking-[-0.03em] text-[#0B1A5B] ${
                             isLead ? 'text-2xl sm:text-3xl' : 'text-[1.45rem]'
                           }`}
                         >
                           {project.title}
                         </h3>
-                        <p className="mt-1 font-mono text-[11.5px] text-[var(--sa-fg-soft)]">
+                        <p className="mt-1 font-mono text-[11.5px] text-[#3F5296]">
                           {project.client} · {project.displayUrl}
                         </p>
 
-                        <p className="mt-3 text-[14.5px] leading-relaxed text-[var(--sa-fg-soft)]">
+                        <p className="mt-3 text-[14.5px] leading-relaxed text-[#3F5296]">
                           {project.summary}
                         </p>
                       </div>
 
-                      <div className="mt-6 flex items-center justify-between border-t border-[var(--sa-border)] pt-4">
+                      <div className="mt-6 flex items-center justify-between border-t border-[#E6EDFC] pt-4">
                         <button
                           type="button"
                           onClick={() => onSelectProject(project)}
-                          className="inline-flex cursor-pointer items-center gap-1.5 text-[13.5px] font-bold text-[var(--sa-accent)] transition-opacity hover:opacity-75"
+                          className="inline-flex cursor-pointer items-center gap-1.5 text-[13.5px] font-bold text-[#0A26C7]"
                         >
                           Case Study
-                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                          <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                         </button>
                         <a
                           href={project.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-mono text-[11.5px] font-semibold text-[var(--sa-fg-soft)] transition-colors hover:text-[var(--sa-accent)]"
+                          className="inline-flex items-center gap-1 font-mono text-[11.5px] font-semibold text-[#3F5296] transition-colors hover:text-[#0A26C7]"
                         >
                           Live
                           <ExternalLink className="h-3.5 w-3.5" />
@@ -225,9 +218,8 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
             </AnimatePresence>
           </motion.div>
         ) : (
-          /* View 2: Editorial Index Ledger with floating preview portal */
           <div
-            className="relative mt-6 divide-y divide-[var(--sa-border)] border-b border-[var(--sa-border)]"
+            className="relative mt-6 divide-y divide-[#D3DFFA] border-b border-[#D3DFFA]"
             onMouseLeave={() => setHoveredProject(null)}
             onMouseMove={(e) => setCursorPos({ x: e.clientX, y: e.clientY })}
           >
@@ -240,21 +232,21 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
                 onClick={() => onSelectProject(project)}
                 className="group grid w-full cursor-pointer grid-cols-12 items-center gap-3 px-2 py-5 text-left hover:bg-[#0A26C7] hover:text-[#FEFEFE] sm:px-4"
               >
-                <span className="col-span-2 font-mono text-[11.5px] font-semibold text-[var(--sa-accent)] group-hover:text-[#FEFEFE] sm:col-span-1">
+                <span className="col-span-2 font-mono text-[11.5px] font-semibold text-[#0A26C7] group-hover:text-[#FEFEFE] sm:col-span-1">
                   0{idx + 1}
                 </span>
-                <span className="col-span-7 font-display text-xl font-bold tracking-[-0.02em] text-[var(--sa-fg)] group-hover:text-[#FEFEFE] sm:col-span-4 sm:text-2xl">
+                <span className="col-span-7 font-display text-lg font-bold tracking-[-0.02em] text-[#0B1A5B] group-hover:text-[#FEFEFE] sm:col-span-4 sm:text-2xl">
                   {project.title}
                 </span>
-                <span className="hidden font-mono text-[11.5px] text-[var(--sa-fg-soft)] group-hover:text-[#FEFEFE] sm:col-span-3 sm:block">
+                <span className="hidden font-mono text-[11.5px] text-[#3F5296] group-hover:text-[#FEFEFE] sm:col-span-3 sm:block">
                   {project.category}
                 </span>
-                <span className="hidden font-mono text-[11.5px] text-[var(--sa-fg-soft)] group-hover:text-[#FEFEFE] md:col-span-2 md:block">
+                <span className="hidden font-mono text-[11.5px] text-[#3F5296] group-hover:text-[#FEFEFE] md:col-span-2 md:block">
                   {project.displayUrl}
                 </span>
-                <span className="col-span-3 flex items-center justify-end gap-2 font-mono text-[11.5px] font-semibold text-[var(--sa-fg)] group-hover:text-[#FEFEFE] sm:col-span-2">
+                <span className="col-span-3 flex items-center justify-end gap-2 font-mono text-[11.5px] font-semibold text-[#0B1A5B] group-hover:text-[#FEFEFE] sm:col-span-2">
                   <span>{project.year}</span>
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
               </button>
             ))}
@@ -267,10 +259,13 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.16 }}
                   style={{
-                    left: Math.min(cursorPos.x + 36, typeof window !== 'undefined' ? window.innerWidth - 310 : cursorPos.x),
+                    left: Math.min(
+                      cursorPos.x + 36,
+                      typeof window !== 'undefined' ? window.innerWidth - 310 : cursorPos.x
+                    ),
                     top: Math.max(96, cursorPos.y - 105),
                   }}
-                  className="pointer-events-none fixed z-40 hidden w-72 overflow-hidden rounded-2xl border-2 border-[#0A26C7] bg-[#FEFEFE] shadow-[0_28px_60px_-20px_rgba(3,12,71,0.5)] lg:block"
+                  className="pointer-events-none fixed z-40 hidden w-72 overflow-hidden rounded-2xl border-2 border-[#0A26C7] bg-[#FEFEFE] shadow-[0_28px_60px_-20px_rgba(10,38,199,0.45)] lg:block"
                 >
                   <img
                     src={hoveredProject.image}
@@ -286,26 +281,6 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
             </AnimatePresence>
           </div>
         )}
-
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-dashed border-[var(--sa-border-strong)]/50 bg-[var(--sa-bg-alt)] px-6 py-5 text-center sm:flex-row sm:text-left">
-          <div>
-            <div className="font-display text-[17px] font-bold text-[var(--sa-fg)]">
-              Explore the complete 38+ website archive
-            </div>
-            <p className="text-[13.5px] text-[var(--sa-fg-soft)]">
-              Every live WordPress, Shopify, SaaS dashboard, and AI platform shipped.
-            </p>
-          </div>
-          <a
-            href={STUDIO_INFO.archiveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[var(--sa-accent)] px-4 py-2.5 text-[13.5px] font-semibold text-[var(--sa-accent-fg)] transition-opacity hover:opacity-90"
-          >
-            Open Archive (38+)
-            <ArrowUpRight className="h-4 w-4" />
-          </a>
-        </div>
       </div>
     </section>
   );

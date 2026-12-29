@@ -3,17 +3,17 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowUpRight,
   Check,
-  Contrast,
   Copy,
   CornerDownLeft,
   ExternalLink,
+  Globe,
   Mail,
   MessageCircle,
   Search,
   Sparkles,
   X,
 } from 'lucide-react';
-import { PROJECTS, STUDIO_INFO } from '../data/studioData';
+import { ARCHIVE_PROJECTS, PROJECTS, STUDIO_INFO } from '../data/studioData';
 import type { ProjectItem } from '../types';
 
 interface CommandPaletteProps {
@@ -21,8 +21,6 @@ interface CommandPaletteProps {
   onClose: () => void;
   onSelectProject: (project: ProjectItem) => void;
   onStartBrief: (tier?: string) => void;
-  mode: 'paper' | 'cobalt';
-  onToggleMode: () => void;
   currency: 'INR' | 'USD';
   onToggleCurrency: () => void;
 }
@@ -32,7 +30,7 @@ interface PaletteAction {
   group: string;
   label: string;
   hint: string;
-  icon: 'jump' | 'project' | 'mode' | 'brief' | 'copy' | 'whatsapp' | 'mail';
+  icon: 'jump' | 'project' | 'currency' | 'brief' | 'copy' | 'whatsapp' | 'mail' | 'globe';
   perform: () => void;
 }
 
@@ -41,8 +39,6 @@ export function CommandPalette({
   onClose,
   onSelectProject,
   onStartBrief,
-  mode,
-  onToggleMode,
   currency,
   onToggleCurrency,
 }: CommandPaletteProps) {
@@ -60,8 +56,7 @@ export function CommandPalette({
   const actions = useMemo<PaletteAction[]>(() => {
     const jump = (href: string) => {
       onClose();
-      const el = document.querySelector(href);
-      el?.scrollIntoView({ behavior: 'smooth' });
+      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
     };
 
     const list: PaletteAction[] = [
@@ -77,22 +72,11 @@ export function CommandPalette({
         },
       },
       {
-        id: 'mode',
-        group: 'Quick Actions',
-        label: `Switch Canvas Polarity → ${mode === 'paper' ? 'Cobalt Immersion' : 'Blueprint White'}`,
-        hint: 'Logo mode',
-        icon: 'mode',
-        perform: () => {
-          onToggleMode();
-          onClose();
-        },
-      },
-      {
         id: 'currency',
         group: 'Quick Actions',
         label: `Switch Pricing Currency → ${currency === 'INR' ? 'USD ($)' : 'INR (₹)'}`,
         hint: 'Toggle',
-        icon: 'mode',
+        icon: 'currency',
         perform: () => {
           onToggleCurrency();
           onClose();
@@ -137,15 +121,15 @@ export function CommandPalette({
           onClose();
         },
       },
-      { id: 'sec-work', group: 'Navigate', label: 'Selected Work', hint: '#work', icon: 'jump', perform: () => jump('#work') },
+      { id: 'sec-work', group: 'Navigate', label: 'Featured Case Studies', hint: '#work', icon: 'jump', perform: () => jump('#work') },
+      { id: 'sec-archive', group: 'Navigate', label: `All ${ARCHIVE_PROJECTS.length}+ Projects Directory`, hint: '#archive', icon: 'jump', perform: () => jump('#archive') },
       { id: 'sec-services', group: 'Navigate', label: 'Capabilities', hint: '#services', icon: 'jump', perform: () => jump('#services') },
       { id: 'sec-lab', group: 'Navigate', label: 'Interactive Scope Lab', hint: '#lab', icon: 'jump', perform: () => jump('#lab') },
-      { id: 'sec-process', group: 'Navigate', label: 'Orbital Process Dial', hint: '#process', icon: 'jump', perform: () => jump('#process') },
+      { id: 'sec-process', group: 'Navigate', label: 'Development Process Dial', hint: '#process', icon: 'jump', perform: () => jump('#process') },
       { id: 'sec-pricing', group: 'Navigate', label: 'Packages & Pricing', hint: '#pricing', icon: 'jump', perform: () => jump('#pricing') },
-      { id: 'sec-faq', group: 'Navigate', label: 'Founder & FAQ', hint: '#faq', icon: 'jump', perform: () => jump('#faq') },
       ...PROJECTS.map((project) => ({
         id: `proj-${project.id}`,
-        group: 'Case Studies',
+        group: 'Featured Case Studies',
         label: `${project.title} — ${project.category}`,
         hint: project.displayUrl,
         icon: 'project' as const,
@@ -154,17 +138,30 @@ export function CommandPalette({
           onSelectProject(project);
         },
       })),
+      ...ARCHIVE_PROJECTS.filter(
+        (a) => !PROJECTS.some((p) => p.url.replace(/\/$/, '') === a.url.replace(/\/$/, ''))
+      ).map((item, idx) => ({
+        id: `arch-${idx}-${item.displayUrl}`,
+        group: 'All Studio Projects',
+        label: `${item.title} — ${item.category}`,
+        hint: item.displayUrl,
+        icon: 'globe' as const,
+        perform: () => {
+          window.open(item.url, '_blank', 'noopener,noreferrer');
+          onClose();
+        },
+      })),
     ];
 
     const q = query.trim().toLowerCase();
-    if (!q) return list;
+    if (!q) return list.slice(0, 22);
     return list.filter(
       (a) =>
         a.label.toLowerCase().includes(q) ||
         a.hint.toLowerCase().includes(q) ||
         a.group.toLowerCase().includes(q)
     );
-  }, [query, mode, currency, copied, onClose, onSelectProject, onStartBrief, onToggleMode, onToggleCurrency]);
+  }, [query, currency, copied, onClose, onSelectProject, onStartBrief, onToggleCurrency]);
 
   useEffect(() => {
     if (!open) return;
@@ -199,8 +196,6 @@ export function CommandPalette({
     switch (icon) {
       case 'brief':
         return <Sparkles className={cls} />;
-      case 'mode':
-        return <Contrast className={cls} />;
       case 'copy':
         return copied ? <Check className={cls} /> : <Copy className={cls} />;
       case 'whatsapp':
@@ -209,6 +204,8 @@ export function CommandPalette({
         return <Mail className={cls} />;
       case 'project':
         return <ExternalLink className={cls} />;
+      case 'globe':
+        return <Globe className={cls} />;
       default:
         return <ArrowUpRight className={cls} />;
     }
@@ -230,17 +227,17 @@ export function CommandPalette({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 cursor-pointer bg-[#030C47]/70 backdrop-blur-sm"
+            className="fixed inset-0 cursor-pointer bg-[#0B1A5B]/35 backdrop-blur-sm"
           />
 
           <motion.div
             initial={{ opacity: 0, y: -14, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
-            transition={{ duration: 0.12 }}
-            className="relative z-10 w-full max-w-xl overflow-hidden rounded-3xl border border-[#0A26C7]/25 bg-[#FEFEFE] text-[#061882] shadow-[0_32px_90px_-25px_rgba(3,12,71,0.55)]"
+            transition={{ duration: 0.14 }}
+            className="relative z-10 w-full max-w-xl overflow-hidden rounded-3xl border border-[#C5D4F8] bg-[#FEFEFE] text-[#0B1A5B] shadow-[0_32px_80px_-24px_rgba(10,38,199,0.38)]"
           >
-            <div className="flex items-center gap-3 border-b border-[#CBD3F6] px-4 py-3.5 sm:px-5">
+            <div className="flex items-center gap-3 border-b border-[#D3DFFA] px-4 py-3.5 sm:px-5">
               <Search className="h-4.5 w-4.5 shrink-0 text-[#0A26C7]" />
               <input
                 ref={inputRef}
@@ -250,23 +247,23 @@ export function CommandPalette({
                   setQuery(e.target.value);
                   setActiveIdx(0);
                 }}
-                placeholder="Search case studies, actions, sections..."
-                className="w-full bg-transparent text-[15px] font-medium text-[#061882] placeholder:text-[#0A26C7]/45 focus:outline-none"
+                placeholder="Search 38+ projects, sections, or actions..."
+                className="w-full bg-transparent text-[15px] font-medium text-[#0B1A5B] placeholder:text-[#5B6FA8] focus:outline-none"
               />
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close command palette"
-                className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#CBD3F6] text-[#0A26C7] transition-colors hover:bg-[#0A26C7] hover:text-[#FEFEFE]"
+                className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#D3DFFA] bg-[#F4F7FF] text-[#0A26C7] hover:bg-[#0A26C7] hover:text-[#FEFEFE]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
             </div>
 
-            <div className="max-h-[52vh] overflow-y-auto p-2">
+            <div className="max-h-[54vh] overflow-y-auto p-2">
               {actions.length === 0 ? (
-                <div className="px-4 py-10 text-center text-[14px] text-[#0A26C7]/70">
-                  No match for &ldquo;{query}&rdquo;. Try &ldquo;cafe&rdquo;, &ldquo;pricing&rdquo;, or &ldquo;mode&rdquo;.
+                <div className="px-4 py-10 text-center text-[14px] text-[#3F5296]">
+                  No match for &ldquo;{query}&rdquo;. Try &ldquo;cafe&rdquo;, &ldquo;shopify&rdquo;, or &ldquo;pricing&rdquo;.
                 </div>
               ) : (
                 actions.map((action, idx) => {
@@ -276,7 +273,7 @@ export function CommandPalette({
                   return (
                     <div key={action.id}>
                       {showHeader && (
-                        <div className="px-3 pb-1.5 pt-3 font-mono text-[10px] font-semibold uppercase tracking-[0.09em] text-[#0A26C7]/55">
+                        <div className="px-3 pb-1.5 pt-3 font-mono text-[10px] font-semibold uppercase tracking-[0.09em] text-[#5B6FA8]">
                           {action.group}
                         </div>
                       )}
@@ -287,7 +284,7 @@ export function CommandPalette({
                         className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-[13.5px] font-medium transition-colors ${
                           isActive
                             ? 'bg-[#0A26C7] text-[#FEFEFE]'
-                            : 'text-[#061882] hover:bg-[#EEF1FD]'
+                            : 'text-[#0B1A5B] hover:bg-[#EDF2FF]'
                         }`}
                       >
                         <span className="flex min-w-0 items-center gap-2.5">
@@ -296,7 +293,7 @@ export function CommandPalette({
                         </span>
                         <span
                           className={`shrink-0 font-mono text-[10.5px] ${
-                            isActive ? 'text-[#FEFEFE]/80' : 'text-[#0A26C7]/60'
+                            isActive ? 'text-[#FEFEFE]/85' : 'text-[#3F5296]'
                           }`}
                         >
                           {action.hint}
@@ -308,7 +305,7 @@ export function CommandPalette({
               )}
             </div>
 
-            <div className="flex items-center justify-between border-t border-[#CBD3F6] bg-[#F4F6FE] px-4 py-2.5 font-mono text-[10.5px] text-[#0A26C7]/75 sm:px-5">
+            <div className="flex items-center justify-between border-t border-[#D3DFFA] bg-[#F4F7FF] px-4 py-2.5 font-mono text-[10.5px] text-[#3F5296] sm:px-5">
               <span>↑↓ Navigate · ESC Close</span>
               <span className="inline-flex items-center gap-1">
                 <CornerDownLeft className="h-3 w-3" /> Select

@@ -44,7 +44,7 @@ export function CaseStudyDrawer({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 cursor-pointer bg-[#030C47]/65 backdrop-blur-sm"
+            className="fixed inset-0 cursor-pointer bg-[#0B1A5B]/35 backdrop-blur-sm"
           />
 
           <motion.aside
@@ -118,7 +118,7 @@ export function CaseStudyDrawer({
                 {project.summary}
               </p>
 
-              <div className="mt-6 grid grid-cols-3 gap-3 rounded-2xl border border-[#CBD3F6] bg-[#0A26C7] p-4 text-[#FEFEFE]">
+              <div className="mt-6 grid grid-cols-3 gap-3 rounded-2xl bg-gradient-to-br from-[#0A26C7] to-[#2F5BFF] p-4 text-[#FEFEFE]">
                 {project.metrics.map((metric) => (
                   <div key={metric.label}>
                     <div className="font-display text-xl font-extrabold tracking-[-0.03em] sm:text-2xl">

@@ -2,8 +2,16 @@ export type ProjectCategory =
   | 'All'
   | 'Cafes & Hospitality'
   | 'E-Commerce'
-  | 'AI & SaaS'
-  | 'Websites';
+  | 'SaaS & Dashboards'
+  | 'WordPress & Web';
+
+export type ArchiveCategory =
+  | 'All'
+  | 'Cafes & Food'
+  | 'WordPress Websites'
+  | 'Shopify & E-Commerce'
+  | 'SaaS & Dashboards'
+  | 'Custom Web Apps';
 
 export interface ProjectItem {
   id: string;
@@ -16,7 +24,6 @@ export interface ProjectItem {
   displayUrl: string;
   image: string;
   badge?: string;
-  accentColor: string;
   featured?: boolean;
   summary: string;
   challenge: string;
@@ -26,6 +33,25 @@ export interface ProjectItem {
   metrics: { label: string; value: string }[];
 }
 
+export interface ArchiveProject {
+  title: string;
+  category: Exclude<ArchiveCategory, 'All'>;
+  url: string;
+  displayUrl: string;
+  description: string;
+  tags: string[];
+  badge?: string;
+}
+
+export interface StudioPlatform {
+  name: string;
+  role: string;
+  url: string;
+  displayUrl: string;
+  description: string;
+  tag: string;
+}
+
 export interface ServiceItem {
   index: string;
   title: string;
@@ -33,7 +59,7 @@ export interface ServiceItem {
   description: string;
   deliverables: string[];
   timeline: string;
-  icon: 'palette' | 'code' | 'cpu' | 'trending';
+  icon: 'palette' | 'code' | 'layers' | 'trending';
 }
 
 export interface ProcessStep {

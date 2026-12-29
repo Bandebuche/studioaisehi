@@ -12,22 +12,25 @@ import {
   Check,
   ChevronDown,
   Code2,
-  Cpu,
+  Layers,
   MapPin,
   MessageCircle,
   Palette,
   Quote,
   Search,
   Sparkles,
+  Terminal,
   TrendingUp,
 } from 'lucide-react';
 import { CaseStudyDrawer } from './components/CaseStudyDrawer';
 import { CommandPalette } from './components/CommandPalette';
+import { CompleteArchive } from './components/CompleteArchive';
 import { CustomCursor } from './components/CustomCursor';
 import { DotMatrixCanvas } from './components/DotMatrixCanvas';
 import { Footer } from './components/Footer';
 import { HeroShowcase } from './components/HeroShowcase';
 import { InteractiveScopeLab } from './components/InteractiveScopeLab';
+import { IconChip, Reveal } from './components/MotionPrimitives';
 import { Navbar } from './components/Navbar';
 import { OrbitalProcessDial } from './components/OrbitalProcessDial';
 import { ProjectBriefModal } from './components/ProjectBriefModal';
@@ -54,15 +57,14 @@ function ServiceIcon({ name }: { name: ServiceItem['icon'] }) {
       return <Palette className={cls} />;
     case 'code':
       return <Code2 className={cls} />;
-    case 'cpu':
-      return <Cpu className={cls} />;
+    case 'layers':
+      return <Layers className={cls} />;
     case 'trending':
       return <TrendingUp className={cls} />;
   }
 }
 
 export function App() {
-  const [mode, setMode] = useState<'paper' | 'cobalt'>('paper');
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [paletteSeed, setPaletteSeed] = useState(0);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
@@ -78,12 +80,8 @@ export function App() {
     target: heroRef,
     offset: ['start start', 'end start'],
   });
-  const watermarkX = useTransform(heroScroll, [0, 1], ['0%', '-12%']);
-  const ringScale = useTransform(heroScroll, [0, 1], [1, 1.18]);
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-mode', mode);
-  }, [mode]);
+  const watermarkX = useTransform(heroScroll, [0, 1], ['0%', '-10%']);
+  const ringScale = useTransform(heroScroll, [0, 1], [1, 1.15]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -110,8 +108,8 @@ export function App() {
     const tierMap: Record<ProjectItem['category'], string> = {
       'Cafes & Hospitality': 'growth',
       'E-Commerce': 'ecommerce',
-      'AI & SaaS': 'ai-app',
-      Websites: 'growth',
+      'SaaS & Dashboards': 'custom-app',
+      'WordPress & Web': 'growth',
     };
     openBrief(
       tierMap[project.category],
@@ -121,12 +119,10 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div id="top" className="min-h-screen bg-[var(--sa-bg)] text-[var(--sa-fg)]">
+      <div id="top" className="min-h-screen bg-[#F7F9FF] text-[#0B1A5B]">
         <CustomCursor />
 
         <Navbar
-          mode={mode}
-          onToggleMode={() => setMode((prev) => (prev === 'paper' ? 'cobalt' : 'paper'))}
           onOpenPalette={() => {
             setPaletteSeed((n) => n + 1);
             setPaletteOpen(true);
@@ -135,98 +131,125 @@ export function App() {
         />
 
         <main>
-          {/* ─── FULL-BLEED EXACT LOGO COBALT HERO (#0A26C7) ─── */}
+          {/* ─── COOL LIGHT BLUE & WHITE HERO ─── */}
           <section
             ref={heroRef}
-            data-surface="cobalt"
-            className="relative overflow-hidden bg-[#0A26C7] pb-14 pt-28 text-[#FEFEFE] sm:pb-20 sm:pt-36 lg:pt-40"
+            className="relative overflow-hidden bg-gradient-to-b from-[#FEFEFE] via-[#F4F7FF] to-[#EBF1FF] pb-16 pt-28 text-[#0B1A5B] sm:pb-24 sm:pt-36 lg:pt-40"
           >
-            {/* Interactive cursor-reactive dot matrix canvas */}
-            <DotMatrixCanvas variant="white" />
+            {/* Interactive light cobalt dot matrix canvas */}
+            <DotMatrixCanvas variant="cobalt" />
 
-            {/* Subtle concentric circular radar inspired by the logo circle */}
+            {/* Subtle architectural grid fade */}
+            <div
+              aria-hidden="true"
+              className="sa-grid-light sa-grid-fade pointer-events-none absolute inset-0"
+            />
+
+            {/* Soft cool sky-blue radial highlights */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-28 right-[5%] h-[420px] w-[420px] rounded-full bg-[#2F5BFF]/12 blur-[100px]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-24 bottom-0 h-[320px] w-[320px] rounded-full bg-[#0A26C7]/8 blur-[95px]"
+            />
+
+            {/* Concentric rotating circular motif echoing the Studio Aisehi logo */}
             <motion.div
               aria-hidden="true"
               style={{ scale: ringScale }}
-              className="pointer-events-none absolute -right-40 top-1/2 h-[640px] w-[640px] -translate-y-1/2 rounded-full border border-[#FEFEFE]/14"
+              className="pointer-events-none absolute -right-40 top-1/2 hidden h-[620px] w-[620px] -translate-y-1/2 rounded-full border border-[#0A26C7]/10 lg:block"
             >
-              <div className="absolute inset-16 rounded-full border border-dashed border-[#FEFEFE]/16" />
-              <div className="absolute inset-36 rounded-full border border-[#FEFEFE]/14" />
+              <div className="absolute inset-16 rounded-full border border-dashed border-[#0A26C7]/12" />
+              <div className="absolute inset-36 rounded-full border border-[#0A26C7]/10" />
             </motion.div>
 
-            {/* Giant scroll-linked watermark behind hero content */}
+            {/* Giant scroll-linked light watermark */}
             <motion.div
               aria-hidden="true"
               style={{ x: watermarkX }}
-              className="pointer-events-none absolute -bottom-10 left-0 select-none whitespace-nowrap font-display text-[19vw] font-extrabold leading-none tracking-[-0.06em] text-[#FEFEFE]/[0.055]"
+              className="pointer-events-none absolute -bottom-8 left-0 select-none whitespace-nowrap font-display text-[17vw] font-extrabold leading-none tracking-[-0.06em] text-[#0A26C7]/[0.04]"
             >
               studi● Aisehi
             </motion.div>
 
             <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
               <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-                <div className="lg:col-span-6">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-[#FEFEFE]/30 bg-[#061882]/60 px-3.5 py-1 backdrop-blur-sm">
-                    <span className="h-2 w-2 rounded-full bg-[#FEFEFE]" />
-                    <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#FEFEFE]">
-                      Design · Development · SEO
+                <motion.div
+                  initial={{ opacity: 1, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+                  className="lg:col-span-6"
+                >
+                  <div className="inline-flex items-center gap-2 rounded-full border border-[#C5D4F8] bg-[#FEFEFE] px-3.5 py-1.5 shadow-[0_6px_18px_-12px_rgba(10,38,199,0.28)]">
+                    <span className="relative flex h-2 w-2">
+                      <span className="sa-pulse-ring absolute inline-flex h-full w-full rounded-full bg-[#0A26C7]" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-[#0A26C7]" />
+                    </span>
+                    <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#0A26C7]">
+                      Built by Real Web Developers
                     </span>
                   </div>
 
-                  <h1 className="mt-6 text-[2.9rem] font-extrabold leading-[0.98] tracking-[-0.045em] text-[#FEFEFE] sm:text-[3.85rem] xl:text-[4.35rem]">
-                    Modern websites
+                  <h1 className="mt-6 text-[2.65rem] font-extrabold leading-[1.01] tracking-[-0.045em] text-[#0B1A5B] sm:text-[3.7rem] xl:text-[4.25rem]">
+                    Crafted code.
                     <br />
-                    for{' '}
+                    Modern sites for{' '}
                     <span
-                      className="font-normal italic tracking-[-0.02em]"
+                      className="font-normal italic tracking-[-0.02em] text-[#0A26C7]"
                       style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
                     >
-                      startups
-                    </span>{' '}
-                    &amp; brands
+                      brands
+                    </span>
                     <span
                       aria-hidden="true"
-                      className="ml-1 inline-block h-[0.22em] w-[0.22em] rounded-full bg-[#FEFEFE] align-baseline"
+                      className="ml-1 inline-block h-[0.2em] w-[0.2em] rounded-full bg-[#0A26C7] align-baseline"
                     />
                   </h1>
 
-                  <p className="mt-5 max-w-[500px] text-[16px] leading-[1.65] text-[#FEFEFE]/85 sm:text-[17.5px]">
-                    Fast, mobile-first websites, e-commerce stores &amp; AI web apps built
-                    to turn Instagram visitors into bookings, orders, and clients.
+                  <p className="mt-5 max-w-[515px] text-[15.5px] leading-[1.68] text-[#3F5296] sm:text-[17.5px]">
+                    Studio Aisehi brings together 38+ live websites, Shopify stores, WordPress
+                    portals, and SaaS dashboards — hand-coded by experienced developers for speed,
+                    SEO, and real business results.
                   </p>
 
                   <div className="mt-8 flex flex-wrap items-center gap-3">
-                    <button
+                    <motion.button
                       type="button"
+                      whileHover={{ y: -2 }}
+                      whileTap={{ scale: 0.97 }}
                       onClick={() => openBrief('growth')}
                       data-cursor="START"
-                      className="inline-flex cursor-pointer items-center gap-2 rounded-2xl bg-[#FEFEFE] px-6 py-3.5 text-[15px] font-bold text-[#0A26C7] shadow-[0_16px_38px_-14px_rgba(3,12,71,0.55)] transition-transform hover:-translate-y-0.5 active:translate-y-0"
+                      className="sa-btn-shine group inline-flex cursor-pointer items-center gap-2 rounded-2xl bg-gradient-to-r from-[#0A26C7] to-[#2F5BFF] px-6 py-3.5 text-[15px] font-bold text-[#FEFEFE] shadow-[0_14px_32px_-12px_rgba(10,38,199,0.55)]"
                     >
-                      Start Your Website
-                      <ArrowUpRight className="h-4.5 w-4.5" />
-                    </button>
+                      <span>Start Your Website</span>
+                      <ArrowUpRight className="h-4.5 w-4.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </motion.button>
 
-                    <a
-                      href="#work"
-                      className="inline-flex items-center gap-2 rounded-2xl border border-[#FEFEFE]/45 bg-[#061882]/40 px-5 py-3.5 text-[15px] font-semibold text-[#FEFEFE] backdrop-blur-sm transition-colors hover:bg-[#FEFEFE]/15"
+                    <motion.a
+                      href="#archive"
+                      whileHover={{ y: -2 }}
+                      whileTap={{ scale: 0.97 }}
+                      className="group inline-flex items-center gap-2 rounded-2xl border border-[#C5D4F8] bg-[#FEFEFE] px-5 py-3.5 text-[15px] font-semibold text-[#0B1A5B] shadow-[0_8px_22px_-14px_rgba(10,38,199,0.25)] transition-colors hover:border-[#0A26C7] hover:text-[#0A26C7]"
                     >
-                      Explore Work
-                      <ArrowDown className="h-4 w-4" />
-                    </a>
+                      <span>Browse All Projects</span>
+                      <ArrowDown className="h-4 w-4 text-[#0A26C7] transition-transform duration-200 group-hover:translate-y-0.5" />
+                    </motion.a>
                   </div>
 
-                  <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-[#FEFEFE]/80">
+                  <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-[#3F5296]">
                     <a
                       href={STUDIO_INFO.instagram}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-semibold text-[#FEFEFE] hover:underline"
+                      className="inline-flex items-center gap-1.5 font-semibold text-[#0A26C7] hover:underline"
                     >
                       <InstagramIcon className="h-3.5 w-3.5" />
                       {STUDIO_INFO.handle}
                     </a>
                     <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="h-3.5 w-3.5" />
+                      <MapPin className="h-3.5 w-3.5 text-[#0A26C7]" />
                       Nagpur, IN · Worldwide
                     </span>
                     <button
@@ -235,441 +258,454 @@ export function App() {
                         setPaletteSeed((n) => n + 1);
                         setPaletteOpen(true);
                       }}
-                      className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-[11px] font-semibold text-[#FEFEFE]/80 transition-colors hover:text-[#FEFEFE]"
+                      className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-[11px] font-semibold text-[#0A26C7] hover:underline"
                     >
                       <Search className="h-3 w-3" />
-                      Press ⌘K
+                      Search ⌘K
                     </button>
                   </div>
-                </div>
+                </motion.div>
 
-                <div className="lg:col-span-6">
+                <motion.div
+                  initial={{ opacity: 1, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+                  className="lg:col-span-6"
+                >
                   <HeroShowcase
                     projects={PROJECTS}
                     onSelectProject={(project) => setActiveProject(project)}
                   />
-                </div>
+                </motion.div>
               </div>
 
-              {/* Clean Metrics Bar strictly in #FEFEFE + #0A26C7 */}
-              <div className="mt-14 grid grid-cols-2 gap-4 rounded-3xl border border-[#FEFEFE]/25 bg-[#061882]/65 p-6 backdrop-blur-sm sm:mt-16 sm:grid-cols-4 sm:gap-6 sm:p-7">
-                {HERO_METRICS.map((item, idx) => (
-                  <div
-                    key={item.label}
-                    className={
-                      idx !== 0 ? 'sm:border-l sm:border-[#FEFEFE]/20 sm:pl-6' : ''
-                    }
-                  >
-                    <div className="font-display text-3xl font-extrabold tracking-[-0.04em] text-[#FEFEFE] sm:text-[2.25rem]">
-                      {item.value}
+              {/* Cool Light Blue & White Metrics Strip */}
+              <Reveal delay={0.08}>
+                <div className="mt-14 grid grid-cols-2 gap-4 rounded-3xl border border-[#C5D4F8] bg-[#FEFEFE]/95 p-6 shadow-[0_18px_46px_-28px_rgba(10,38,199,0.22)] backdrop-blur-sm sm:mt-16 sm:grid-cols-4 sm:gap-6 sm:p-7">
+                  {HERO_METRICS.map((item, idx) => (
+                    <div
+                      key={item.label}
+                      className={
+                        idx !== 0 ? 'sm:border-l sm:border-[#D3DFFA] sm:pl-6' : ''
+                      }
+                    >
+                      <div className="font-display text-3xl font-extrabold tracking-[-0.04em] text-[#0A26C7] sm:text-[2.25rem]">
+                        {item.value}
+                      </div>
+                      <div className="mt-1 font-mono text-[11.5px] font-medium text-[#3F5296]">
+                        {item.label}
+                      </div>
                     </div>
-                    <div className="mt-1 font-mono text-[11.5px] font-medium text-[#FEFEFE]/75">
-                      {item.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              </Reveal>
             </div>
           </section>
 
-          {/* ─── INVERTED PURE LOGO MARQUEE ─── */}
-          <div className="overflow-hidden border-b border-[#0A26C7]/20 bg-[#FEFEFE] py-3.5 text-[#0A26C7]">
+          {/* ─── CRISP COBALT MARQUEE STRIP ─── */}
+          <div className="overflow-hidden border-y border-[#0A26C7]/15 bg-gradient-to-r from-[#0A26C7] via-[#1C3FE0] to-[#2F5BFF] py-3.5 text-[#FEFEFE]">
             <div className="sa-marquee flex items-center gap-8">
               {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
                 <span
                   key={`${item}-${idx}`}
-                  className="inline-flex shrink-0 items-center gap-8 font-display text-[15px] font-extrabold uppercase tracking-[0.04em]"
+                  className="inline-flex shrink-0 items-center gap-8 font-display text-[14.5px] font-bold uppercase tracking-[0.045em] sm:text-[15.5px]"
                 >
                   <span>{item}</span>
                   <span
                     aria-hidden="true"
-                    className="inline-block h-2.5 w-2.5 rounded-full bg-[#0A26C7]"
+                    className="inline-block h-2 w-2 rounded-full bg-[#FEFEFE]"
                   />
                 </span>
               ))}
             </div>
           </div>
 
-          {/* ─── 01 / DUAL-MODE WORK SHOWCASE ─── */}
+          {/* ─── 01 / FEATURED CASE STUDIES ─── */}
           <WorkShowcase onSelectProject={(project) => setActiveProject(project)} />
 
-          {/* ─── 02 / CAPABILITIES BENTO ─── */}
+          {/* ─── 02 / COMPLETE 38+ PROJECTS ECOSYSTEM UNDER STUDIO AISEHI ─── */}
+          <CompleteArchive />
+
+          {/* ─── 03 / CAPABILITIES BENTO ─── */}
           <section
             id="services"
-            className="scroll-mt-24 border-t border-[var(--sa-border)] bg-[var(--sa-bg)] py-20 sm:py-28"
+            className="scroll-mt-28 border-t border-[#D3DFFA] bg-[#F7F9FF] py-20 sm:py-28"
           >
             <div className="mx-auto max-w-6xl px-4 sm:px-6">
-              <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+              <Reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
                 <div className="max-w-2xl">
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--sa-accent)]">
-                    02 / Capabilities
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#0A26C7]">
+                    03 / Capabilities
                   </span>
-                  <h2 className="mt-2.5 text-4xl font-extrabold tracking-[-0.04em] text-[var(--sa-fg)] sm:text-5xl">
-                    Everything a brand needs{' '}
+                  <h2 className="mt-2.5 text-3xl font-extrabold tracking-[-0.04em] text-[#0B1A5B] sm:text-5xl">
+                    Built by{' '}
                     <span
-                      className="font-normal italic tracking-[-0.02em] text-[var(--sa-accent)]"
+                      className="font-normal italic tracking-[-0.02em] text-[#0A26C7]"
                       style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
                     >
-                      online.
-                    </span>
+                      developers,
+                    </span>{' '}
+                    end to end.
                   </h2>
                 </div>
-                <p className="max-w-sm text-[14.5px] leading-relaxed text-[var(--sa-fg-soft)]">
-                  Design, engineering, e-commerce, and technical SEO crafted in one tight studio loop.
+                <p className="max-w-sm text-[14.5px] leading-relaxed text-[#3F5296]">
+                  Design, clean engineering, e-commerce, and technical SEO under one unified studio.
                 </p>
-              </div>
+              </Reveal>
 
               <div className="mt-12 grid gap-5 md:grid-cols-2">
                 {SERVICES.map((service, idx) => {
                   const highlight = idx === 0;
                   return (
-                    <div
-                      key={service.index}
-                      data-surface={highlight ? 'cobalt' : undefined}
-                      className={`group flex flex-col justify-between rounded-[26px] border p-6 transition-[transform,border-color,box-shadow] duration-200 sm:p-8 ${
-                        highlight
-                          ? 'border-[#0A26C7] bg-[#0A26C7] text-[#FEFEFE]'
-                          : 'border-[var(--sa-border)] bg-[var(--sa-card)] text-[var(--sa-fg)] hover:border-[var(--sa-accent)]'
-                      }`}
-                    >
-                      <div>
-                        <div className="flex items-start justify-between gap-4">
-                          <span
-                            className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-105 ${
-                              highlight
-                                ? 'bg-[#FEFEFE] text-[#0A26C7]'
-                                : 'bg-[var(--sa-accent)] text-[var(--sa-accent-fg)]'
-                            }`}
-                          >
-                            <ServiceIcon name={service.icon} />
-                          </span>
-                          <span
-                            className={`rounded-full border px-2.5 py-1 font-mono text-[10.5px] font-semibold ${
-                              highlight
-                                ? 'border-[#FEFEFE]/35 text-[#FEFEFE]'
-                                : 'border-[var(--sa-border)] text-[var(--sa-fg-soft)]'
-                            }`}
-                          >
-                            {service.index} · {service.timeline}
-                          </span>
-                        </div>
-
-                        <h3 className="mt-5 font-display text-2xl font-bold tracking-[-0.03em]">
-                          {service.title}
-                        </h3>
-                        <p
-                          className={`mt-1 text-[13.5px] font-semibold ${
-                            highlight ? 'text-[#FEFEFE]/85' : 'text-[var(--sa-accent)]'
-                          }`}
-                        >
-                          {service.subtitle}
-                        </p>
-                        <p
-                          className={`mt-3 text-[14.5px] leading-relaxed ${
-                            highlight ? 'text-[#FEFEFE]/80' : 'text-[var(--sa-fg-soft)]'
-                          }`}
-                        >
-                          {service.description}
-                        </p>
-                      </div>
-
-                      <ul
-                        className={`mt-6 grid gap-2 border-t pt-5 sm:grid-cols-2 ${
-                          highlight ? 'border-[#FEFEFE]/20' : 'border-[var(--sa-border)]'
+                    <Reveal key={service.index} delay={idx * 0.06}>
+                      <div
+                        className={`group flex h-full flex-col justify-between rounded-[26px] border p-6 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 sm:p-8 ${
+                          highlight
+                            ? 'border-[#0A26C7]/25 bg-gradient-to-br from-[#0A26C7] to-[#2F5BFF] text-[#FEFEFE] shadow-[0_22px_50px_-24px_rgba(10,38,199,0.5)]'
+                            : 'border-[#D3DFFA] bg-[#FEFEFE] text-[#0B1A5B] shadow-[0_14px_38px_-28px_rgba(10,38,199,0.2)] hover:border-[#0A26C7]/60'
                         }`}
                       >
-                        {service.deliverables.map((item) => (
-                          <li key={item} className="flex items-start gap-2 text-[13px]">
-                            <Check
-                              className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
-                                highlight ? 'text-[#FEFEFE]' : 'text-[var(--sa-accent)]'
+                        <div>
+                          <div className="flex items-start justify-between gap-4">
+                            <IconChip variant={highlight ? 'white' : 'cobalt'}>
+                              <ServiceIcon name={service.icon} />
+                            </IconChip>
+                            <span
+                              className={`rounded-full border px-2.5 py-1 font-mono text-[10.5px] font-semibold ${
+                                highlight
+                                  ? 'border-[#FEFEFE]/35 text-[#FEFEFE]'
+                                  : 'border-[#D3DFFA] bg-[#F4F7FF] text-[#0A26C7]'
                               }`}
-                              strokeWidth={2.75}
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                            >
+                              {service.index} · {service.timeline}
+                            </span>
+                          </div>
+
+                          <h3 className="mt-5 font-display text-2xl font-bold tracking-[-0.03em]">
+                            {service.title}
+                          </h3>
+                          <p
+                            className={`mt-1 text-[13.5px] font-semibold ${
+                              highlight ? 'text-[#FEFEFE]/85' : 'text-[#0A26C7]'
+                            }`}
+                          >
+                            {service.subtitle}
+                          </p>
+                          <p
+                            className={`mt-3 text-[14.5px] leading-relaxed ${
+                              highlight ? 'text-[#FEFEFE]/85' : 'text-[#3F5296]'
+                            }`}
+                          >
+                            {service.description}
+                          </p>
+                        </div>
+
+                        <ul
+                          className={`mt-6 grid gap-2 border-t pt-5 sm:grid-cols-2 ${
+                            highlight ? 'border-[#FEFEFE]/25' : 'border-[#E6EDFC]'
+                          }`}
+                        >
+                          {service.deliverables.map((item) => (
+                            <li key={item} className="flex items-start gap-2 text-[13px]">
+                              <Check
+                                className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
+                                  highlight ? 'text-[#FEFEFE]' : 'text-[#0A26C7]'
+                                }`}
+                                strokeWidth={2.75}
+                              />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </Reveal>
                   );
                 })}
               </div>
             </div>
           </section>
 
-          {/* ─── 03 / INTERACTIVE SCOPE & BLUEPRINT LAB ─── */}
+          {/* ─── 04 / INTERACTIVE SCOPE LAB ─── */}
           <InteractiveScopeLab
             currency={currency}
             onLaunchScope={(tierId, note) => openBrief(tierId, note)}
           />
 
-          {/* ─── 04 / INTERACTIVE ORBITAL PROCESS DIAL ─── */}
+          {/* ─── 05 / LIGHT ORBITAL DEVELOPMENT DIAL ─── */}
           <OrbitalProcessDial />
 
-          {/* ─── 05 / VERIFIED PROOF & TESTIMONIALS ─── */}
-          <section className="bg-[var(--sa-bg)] py-20 sm:py-28">
+          {/* ─── 06 / VERIFIED GOOGLE PROOF & CLIENT FEEDBACK ─── */}
+          <section className="bg-[#FEFEFE] py-20 sm:py-28">
             <div className="mx-auto max-w-6xl px-4 sm:px-6">
-              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div>
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--sa-accent)]">
-                    05 / Verified Proof
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#0A26C7]">
+                    06 / Verified Proof
                   </span>
-                  <h2 className="mt-2.5 text-4xl font-extrabold tracking-[-0.04em] text-[var(--sa-fg)] sm:text-5xl">
+                  <h2 className="mt-2.5 text-3xl font-extrabold tracking-[-0.04em] text-[#0B1A5B] sm:text-5xl">
                     Trusted by real brands.
                   </h2>
                 </div>
-                <p className="max-w-sm text-[14.5px] text-[var(--sa-fg-soft)]">
-                  Live Google ratings &amp; verbatim client feedback from shipped platforms.
+                <p className="max-w-sm text-[14.5px] text-[#3F5296]">
+                  8 Google-verified brands &amp; real feedback from shipped client websites.
                 </p>
-              </div>
+              </Reveal>
 
-              <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-                {GOOGLE_PROOF.map((item) => (
-                  <a
-                    key={item.brand}
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group rounded-2xl border border-[var(--sa-border)] bg-[var(--sa-card)] p-4 transition-all hover:-translate-y-0.5 hover:border-[#0A26C7] hover:bg-[#0A26C7] hover:text-[#FEFEFE]"
-                  >
-                    <div className="flex items-center justify-between gap-1">
-                      <span className="font-display text-lg font-extrabold text-[var(--sa-accent)] group-hover:text-[#FEFEFE]">
-                        {item.rating.replace('★', '')}
-                      </span>
-                      <ArrowUpRight className="h-3.5 w-3.5 opacity-60 group-hover:opacity-100" />
-                    </div>
-                    <div className="mt-1.5 text-[13px] font-bold">{item.brand}</div>
-                    <div className="font-mono text-[10.5px] text-[var(--sa-fg-soft)] group-hover:text-[#FEFEFE]/80">
-                      {item.detail}
-                    </div>
-                  </a>
+              <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {GOOGLE_PROOF.map((item, idx) => (
+                  <Reveal key={item.brand} delay={idx * 0.04}>
+                    <motion.a
+                      whileHover={{ y: -3 }}
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group block rounded-2xl border border-[#D3DFFA] bg-[#F7F9FF] p-4 transition-colors hover:border-[#0A26C7] hover:bg-[#0A26C7] hover:text-[#FEFEFE]"
+                    >
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="font-display text-lg font-extrabold text-[#0A26C7] group-hover:text-[#FEFEFE]">
+                          {item.rating.replace('★', '')}
+                        </span>
+                        <ArrowUpRight className="h-3.5 w-3.5 text-[#0A26C7] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FEFEFE]" />
+                      </div>
+                      <div className="mt-1.5 text-[13.5px] font-bold text-[#0B1A5B] group-hover:text-[#FEFEFE]">
+                        {item.brand}
+                      </div>
+                      <div className="font-mono text-[10.5px] text-[#3F5296] group-hover:text-[#FEFEFE]/85">
+                        {item.detail}
+                      </div>
+                    </motion.a>
+                  </Reveal>
                 ))}
               </div>
 
-              <div className="mt-8 grid gap-5 md:grid-cols-3">
-                {TESTIMONIALS.map((t) => (
-                  <figure
-                    key={t.name}
-                    className="flex flex-col justify-between rounded-[26px] border border-[var(--sa-border)] bg-[var(--sa-card)] p-6 sm:p-7"
-                  >
-                    <div>
-                      <Quote className="h-7 w-7 text-[var(--sa-accent)] opacity-35" />
-                      <blockquote className="mt-4 text-[14.5px] leading-[1.68] text-[var(--sa-fg)]">
-                        “{t.quote}”
-                      </blockquote>
-                    </div>
-                    <figcaption className="mt-6 flex items-center gap-3 border-t border-[var(--sa-border)] pt-4">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--sa-accent)] font-display text-sm font-extrabold text-[var(--sa-accent-fg)]">
-                        {t.name
-                          .split(' ')
-                          .map((p) => p[0])
-                          .join('')}
-                      </span>
+              <div className="mt-8 grid gap-5 md:grid-cols-2">
+                {TESTIMONIALS.map((t, idx) => (
+                  <Reveal key={t.name} delay={idx * 0.07}>
+                    <figure className="flex h-full flex-col justify-between rounded-[26px] border border-[#D3DFFA] bg-[#F7F9FF] p-6 sm:p-7">
                       <div>
-                        <div className="font-display text-[14.5px] font-bold text-[var(--sa-fg)]">
-                          {t.name}
-                        </div>
-                        <div className="font-mono text-[10.5px] text-[var(--sa-fg-soft)]">
-                          {t.role}
-                        </div>
+                        <Quote className="h-7 w-7 text-[#0A26C7]/30" />
+                        <blockquote className="mt-4 text-[15px] leading-[1.7] text-[#0B1A5B]">
+                          “{t.quote}”
+                        </blockquote>
                       </div>
-                    </figcaption>
-                  </figure>
+                      <figcaption className="mt-6 flex items-center gap-3 border-t border-[#D3DFFA] pt-4">
+                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#0A26C7] to-[#2F5BFF] font-display text-sm font-extrabold text-[#FEFEFE]">
+                          {t.name
+                            .split(' ')
+                            .map((p) => p[0])
+                            .join('')}
+                        </span>
+                        <div>
+                          <div className="font-display text-[15px] font-bold text-[#0B1A5B]">
+                            {t.name}
+                          </div>
+                          <div className="font-mono text-[10.5px] text-[#3F5296]">{t.role}</div>
+                        </div>
+                      </figcaption>
+                    </figure>
+                  </Reveal>
                 ))}
               </div>
             </div>
           </section>
 
-          {/* ─── 06 / PACKAGES & PRICING ─── */}
+          {/* ─── 07 / PACKAGES & PRICING ─── */}
           <section
             id="pricing"
-            className="scroll-mt-24 border-y border-[var(--sa-border)] bg-[var(--sa-bg-alt)] py-20 sm:py-28"
+            className="scroll-mt-28 border-y border-[#D3DFFA] bg-[#F4F7FF] py-20 sm:py-28"
           >
             <div className="mx-auto max-w-6xl px-4 sm:px-6">
-              <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
                 <div>
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--sa-accent)]">
-                    06 / Investment
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#0A26C7]">
+                    07 / Investment
                   </span>
-                  <h2 className="mt-2.5 text-4xl font-extrabold tracking-[-0.04em] text-[var(--sa-fg)] sm:text-5xl">
+                  <h2 className="mt-2.5 text-3xl font-extrabold tracking-[-0.04em] text-[#0B1A5B] sm:text-5xl">
                     Clear, honest{' '}
                     <span
-                      className="font-normal italic tracking-[-0.02em] text-[var(--sa-accent)]"
+                      className="font-normal italic tracking-[-0.02em] text-[#0A26C7]"
                       style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
                     >
                       packages.
                     </span>
                   </h2>
-                  <p className="mt-3 max-w-xl text-[15.5px] text-[var(--sa-fg-soft)]">
-                    40 / 30 / 30 milestone billing, 100% source ownership &amp; 30 days launch support.
+                  <p className="mt-3 max-w-xl text-[15px] text-[#3F5296]">
+                    40 / 30 / 30 milestone billing, 100% source ownership &amp; 30 days direct developer support.
                   </p>
                 </div>
 
-                <div className="inline-flex rounded-full border border-[var(--sa-border-strong)]/40 bg-[var(--sa-card)] p-1">
+                <div className="inline-flex w-fit rounded-full border border-[#C5D4F8] bg-[#FEFEFE] p-1">
                   {(['INR', 'USD'] as const).map((cur) => (
                     <button
                       key={cur}
                       type="button"
                       onClick={() => setCurrency(cur)}
-                      className={`cursor-pointer rounded-full px-4 py-1.5 font-mono text-[12px] font-semibold transition-all ${
+                      className={`cursor-pointer rounded-full px-4 py-1.5 font-mono text-[12px] font-semibold transition-colors duration-150 ${
                         currency === cur
-                          ? 'bg-[var(--sa-accent)] text-[var(--sa-accent-fg)]'
-                          : 'text-[var(--sa-fg)] hover:opacity-75'
+                          ? 'bg-[#0A26C7] text-[#FEFEFE]'
+                          : 'text-[#1B2F7A] hover:text-[#0A26C7]'
                       }`}
                     >
                       {cur === 'INR' ? 'INR ₹' : 'USD $'}
                     </button>
                   ))}
                 </div>
-              </div>
+              </Reveal>
 
-              <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-                {PRICING_TIERS.map((tier) => (
-                  <div
-                    key={tier.id}
-                    data-surface={tier.popular ? 'cobalt' : undefined}
-                    className={`relative flex flex-col justify-between rounded-[26px] border p-6 transition-[transform,border-color,box-shadow] duration-200 ${
-                      tier.popular
-                        ? 'border-[#0A26C7] bg-[#0A26C7] text-[#FEFEFE] shadow-[0_24px_55px_-22px_rgba(10,38,199,0.6)]'
-                        : 'border-[var(--sa-border)] bg-[var(--sa-card)] text-[var(--sa-fg)] hover:border-[var(--sa-accent)]'
-                    }`}
-                  >
-                    {tier.popular && (
-                      <span className="absolute -top-3 left-6 rounded-full border-2 border-[#0A26C7] bg-[#FEFEFE] px-3 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.07em] text-[#0A26C7]">
-                        Most Popular
-                      </span>
-                    )}
-
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <h3 className="font-display text-xl font-bold">{tier.name}</h3>
-                        <span
-                          className={`font-mono text-[10.5px] ${
-                            tier.popular ? 'text-[#FEFEFE]/75' : 'text-[var(--sa-fg-soft)]'
-                          }`}
-                        >
-                          {tier.timeline}
-                        </span>
-                      </div>
-                      <p
-                        className={`mt-1 text-[12.5px] font-medium ${
-                          tier.popular ? 'text-[#FEFEFE]/85' : 'text-[var(--sa-fg-soft)]'
-                        }`}
-                      >
-                        {tier.tagline}
-                      </p>
-
-                      <div className="mt-5 font-display text-[1.45rem] font-extrabold tracking-[-0.03em]">
-                        {currency === 'INR' ? tier.priceInr : tier.priceUsd}
-                      </div>
-                      <p
-                        className={`mt-1.5 text-[12.5px] leading-snug ${
-                          tier.popular ? 'text-[#FEFEFE]/80' : 'text-[var(--sa-fg-soft)]'
-                        }`}
-                      >
-                        {tier.idealFor}
-                      </p>
-
-                      <ul
-                        className={`mt-5 space-y-2.5 border-t pt-5 ${
-                          tier.popular ? 'border-[#FEFEFE]/20' : 'border-[var(--sa-border)]'
-                        }`}
-                      >
-                        {tier.features.map((feat) => (
-                          <li key={feat} className="flex items-start gap-2 text-[13px]">
-                            <Check
-                              className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
-                                tier.popular ? 'text-[#FEFEFE]' : 'text-[var(--sa-accent)]'
-                              }`}
-                              strokeWidth={2.75}
-                            />
-                            <span>{feat}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => openBrief(tier.id)}
-                      className={`mt-7 inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl px-4 py-3 text-[13.5px] font-bold transition-transform hover:-translate-y-0.5 ${
+              <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                {PRICING_TIERS.map((tier, idx) => (
+                  <Reveal key={tier.id} delay={idx * 0.05}>
+                    <div
+                      className={`relative flex h-full flex-col justify-between rounded-[26px] border p-6 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 ${
                         tier.popular
-                          ? 'bg-[#FEFEFE] text-[#0A26C7]'
-                          : 'bg-[var(--sa-accent)] text-[var(--sa-accent-fg)]'
+                          ? 'border-[#0A26C7]/30 bg-gradient-to-br from-[#0A26C7] to-[#2F5BFF] text-[#FEFEFE] shadow-[0_24px_55px_-22px_rgba(10,38,199,0.55)]'
+                          : 'border-[#D3DFFA] bg-[#FEFEFE] text-[#0B1A5B] hover:border-[#0A26C7]/60'
                       }`}
                     >
-                      {tier.ctaLabel}
-                      <ArrowUpRight className="h-4 w-4" />
-                    </button>
-                  </div>
+                      {tier.popular && (
+                        <span className="absolute -top-3 left-6 rounded-full border-2 border-[#0A26C7] bg-[#FEFEFE] px-3 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.07em] text-[#0A26C7]">
+                          Most Popular
+                        </span>
+                      )}
+
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <h3 className="font-display text-xl font-bold">{tier.name}</h3>
+                          <span
+                            className={`font-mono text-[10.5px] ${
+                              tier.popular ? 'text-[#FEFEFE]/80' : 'text-[#3F5296]'
+                            }`}
+                          >
+                            {tier.timeline}
+                          </span>
+                        </div>
+                        <p
+                          className={`mt-1 text-[12.5px] font-medium ${
+                            tier.popular ? 'text-[#FEFEFE]/85' : 'text-[#3F5296]'
+                          }`}
+                        >
+                          {tier.tagline}
+                        </p>
+
+                        <div className="mt-5 font-display text-[1.45rem] font-extrabold tracking-[-0.03em]">
+                          {currency === 'INR' ? tier.priceInr : tier.priceUsd}
+                        </div>
+                        <p
+                          className={`mt-1.5 text-[12.5px] leading-snug ${
+                            tier.popular ? 'text-[#FEFEFE]/80' : 'text-[#3F5296]'
+                          }`}
+                        >
+                          {tier.idealFor}
+                        </p>
+
+                        <ul
+                          className={`mt-5 space-y-2.5 border-t pt-5 ${
+                            tier.popular ? 'border-[#FEFEFE]/25' : 'border-[#E6EDFC]'
+                          }`}
+                        >
+                          {tier.features.map((feat) => (
+                            <li key={feat} className="flex items-start gap-2 text-[13px]">
+                              <Check
+                                className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
+                                  tier.popular ? 'text-[#FEFEFE]' : 'text-[#0A26C7]'
+                                }`}
+                                strokeWidth={2.75}
+                              />
+                              <span>{feat}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <motion.button
+                        type="button"
+                        whileHover={{ y: -1 }}
+                        whileTap={{ scale: 0.97 }}
+                        onClick={() => openBrief(tier.id)}
+                        className={`group mt-7 inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl px-4 py-3 text-[13.5px] font-bold ${
+                          tier.popular
+                            ? 'bg-[#FEFEFE] text-[#0A26C7]'
+                            : 'sa-btn-shine bg-[#0A26C7] text-[#FEFEFE]'
+                        }`}
+                      >
+                        <span>{tier.ctaLabel}</span>
+                        <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </motion.button>
+                    </div>
+                  </Reveal>
                 ))}
               </div>
             </div>
           </section>
 
-          {/* ─── 07 / FOUNDER & FAQ ─── */}
-          <section id="faq" className="scroll-mt-24 bg-[var(--sa-bg)] py-20 sm:py-28">
+          {/* ─── 08 / LEAD DEVELOPER & FAQ ─── */}
+          <section id="faq" className="scroll-mt-28 bg-[#FEFEFE] py-20 sm:py-28">
             <div className="mx-auto max-w-6xl px-4 sm:px-6">
               <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-                <div className="rounded-[28px] border border-[var(--sa-border)] bg-[var(--sa-card)] p-6 sm:p-8 lg:col-span-5">
+                <Reveal className="rounded-[28px] border border-[#D3DFFA] bg-[#F7F9FF] p-6 sm:p-8 lg:col-span-5">
                   <div className="flex items-center gap-4">
                     <StudioBadge size={56} variant="cobalt" />
                     <div>
-                      <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[var(--sa-accent)]">
-                        Behind Studio Aisehi
+                      <span className="inline-flex items-center gap-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#0A26C7]">
+                        <Terminal className="h-3 w-3" />
+                        Lead Developer · Studio Aisehi
                       </span>
-                      <h3 className="font-display text-2xl font-extrabold tracking-[-0.03em] text-[var(--sa-fg)]">
+                      <h3 className="font-display text-2xl font-extrabold tracking-[-0.03em] text-[#0B1A5B]">
                         {STUDIO_INFO.founderName}
                       </h3>
                     </div>
                   </div>
 
-                  <p className="mt-5 text-[14.5px] leading-relaxed text-[var(--sa-fg-soft)]">
-                    WordPress, Shopify &amp; AI Agentic Developer with 4+ years shipping 38+
-                    live websites, SaaS dashboards &amp; conversion systems from Nagpur for
-                    brands worldwide.
+                  <p className="mt-5 text-[14.5px] leading-relaxed text-[#3F5296]">
+                    Full-stack WordPress, Shopify &amp; React developer with 4+ years of
+                    production experience shipping 38+ live business websites, online stores,
+                    and custom dashboards from Nagpur for clients worldwide.
                   </p>
 
                   <div className="mt-5 flex flex-wrap gap-2">
-                    {['English', 'Hindi', 'Marathi', 'Remote Worldwide'].map((chip) => (
-                      <span
-                        key={chip}
-                        className="rounded-full border border-[var(--sa-border)] bg-[var(--sa-card-alt)] px-3 py-1 font-mono text-[11px] font-semibold text-[var(--sa-accent)]"
-                      >
-                        {chip}
-                      </span>
-                    ))}
+                    {['WordPress', 'Shopify', 'React', 'TypeScript', 'Node.js', 'SEO'].map(
+                      (chip) => (
+                        <span
+                          key={chip}
+                          className="rounded-full border border-[#D3DFFA] bg-[#FEFEFE] px-3 py-1 font-mono text-[11px] font-semibold text-[#0A26C7]"
+                        >
+                          {chip}
+                        </span>
+                      )
+                    )}
                   </div>
 
-                  <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-[var(--sa-border)] pt-5">
+                  <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-[#D3DFFA] pt-5">
                     {[
                       { label: '@sachin_xxiv', href: STUDIO_INFO.founderInstagram, Icon: InstagramIcon },
                       { label: 'LinkedIn', href: STUDIO_INFO.linkedin, Icon: LinkedInIcon },
                       { label: 'GitHub', href: STUDIO_INFO.github, Icon: GitHubIcon },
                     ].map(({ label, href, Icon }) => (
-                      <a
+                      <motion.a
                         key={label}
+                        whileHover={{ y: -2 }}
+                        whileTap={{ scale: 0.96 }}
                         href={href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--sa-border)] bg-[var(--sa-bg-alt)] px-3 py-2 text-[12.5px] font-bold text-[var(--sa-fg)] transition-colors hover:border-[#0A26C7] hover:bg-[#0A26C7] hover:text-[#FEFEFE]"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#C5D4F8] bg-[#FEFEFE] px-3 py-2 text-[12.5px] font-bold text-[#0B1A5B] transition-colors hover:border-[#0A26C7] hover:bg-[#0A26C7] hover:text-[#FEFEFE]"
                       >
                         <Icon className="h-3.5 w-3.5" />
                         {label}
-                      </a>
+                      </motion.a>
                     ))}
                   </div>
-                </div>
+                </Reveal>
 
-                <div className="lg:col-span-7">
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--sa-accent)]">
-                    07 / FAQ
+                <Reveal delay={0.07} className="lg:col-span-7">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#0A26C7]">
+                    08 / FAQ
                   </span>
-                  <h2 className="mt-2.5 text-3xl font-extrabold tracking-[-0.04em] text-[var(--sa-fg)] sm:text-4xl">
+                  <h2 className="mt-2.5 text-3xl font-extrabold tracking-[-0.04em] text-[#0B1A5B] sm:text-4xl">
                     Quick answers before we start.
                   </h2>
 
-                  <div className="mt-7 divide-y divide-[var(--sa-border)] overflow-hidden rounded-[26px] border border-[var(--sa-border)] bg-[var(--sa-card)]">
+                  <div className="mt-7 divide-y divide-[#D3DFFA] overflow-hidden rounded-[26px] border border-[#D3DFFA] bg-[#F7F9FF]">
                     {FAQS.map((faq, idx) => {
                       const isOpen = openFaqIdx === idx;
                       return (
@@ -677,14 +713,14 @@ export function App() {
                           <button
                             type="button"
                             onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                            className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4.5 text-left transition-colors hover:bg-[var(--sa-bg-alt)] sm:px-6 sm:py-5"
+                            className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4.5 text-left transition-colors hover:bg-[#EDF2FF] sm:px-6 sm:py-5"
                             aria-expanded={isOpen}
                           >
-                            <span className="font-display text-[16px] font-bold text-[var(--sa-fg)]">
+                            <span className="font-display text-[16px] font-bold text-[#0B1A5B]">
                               {faq.question}
                             </span>
                             <ChevronDown
-                              className={`h-4.5 w-4.5 shrink-0 text-[var(--sa-accent)] transition-transform duration-200 ${
+                              className={`h-4.5 w-4.5 shrink-0 text-[#0A26C7] transition-transform duration-200 ${
                                 isOpen ? 'rotate-180' : ''
                               }`}
                             />
@@ -698,7 +734,7 @@ export function App() {
                                 transition={{ duration: 0.22 }}
                                 className="overflow-hidden"
                               >
-                                <p className="px-5 pb-5 text-[14.5px] leading-relaxed text-[var(--sa-fg-soft)] sm:px-6">
+                                <p className="px-5 pb-5 text-[14.5px] leading-relaxed text-[#3F5296] sm:px-6">
                                   {faq.answer}
                                 </p>
                               </motion.div>
@@ -708,73 +744,75 @@ export function App() {
                       );
                     })}
                   </div>
-                </div>
+                </Reveal>
               </div>
             </div>
           </section>
 
-          {/* ─── MONUMENTAL EXACT LOGO COBALT CTA ─── */}
-          <section className="bg-[var(--sa-bg)] px-4 pb-20 sm:px-6 sm:pb-28">
-            <div
-              data-surface="cobalt"
-              className="relative mx-auto max-w-6xl overflow-hidden rounded-[34px] border-2 border-[#FEFEFE]/20 bg-[#0A26C7] px-6 py-14 text-[#FEFEFE] shadow-[0_34px_90px_-30px_rgba(3,12,71,0.55)] sm:px-12 sm:py-20"
-            >
-              <div className="sa-dots-white pointer-events-none absolute inset-0 opacity-60" />
+          {/* ─── COOL BLUE & WHITE FINAL CTA BAND ─── */}
+          <section className="bg-[#FEFEFE] px-4 pb-20 sm:px-6 sm:pb-24">
+            <Reveal>
+              <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[34px] bg-gradient-to-br from-[#0A26C7] via-[#1B3EE3] to-[#2F5BFF] px-6 py-14 text-[#FEFEFE] shadow-[0_30px_80px_-28px_rgba(10,38,199,0.55)] sm:px-12 sm:py-20">
+                <div className="sa-dots-white pointer-events-none absolute inset-0 opacity-50" />
 
-              <div className="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-                <div className="max-w-2xl">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-[#FEFEFE]/35 px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.09em]">
-                    <Sparkles className="h-3 w-3" />
-                    Ready to launch?
-                  </span>
-                  <h2 className="mt-4 text-4xl font-extrabold leading-[1.02] tracking-[-0.04em] sm:text-5xl lg:text-[3.4rem]">
-                    DM &ldquo;WEBSITE&rdquo; — or architect your brief in{' '}
-                    <span
-                      className="font-normal italic tracking-[-0.02em]"
-                      style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
-                    >
-                      60 seconds.
+                <div className="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+                  <div className="max-w-2xl">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-[#FEFEFE]/35 bg-[#FEFEFE]/10 px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.09em]">
+                      <Sparkles className="h-3 w-3" />
+                      Ready to launch?
                     </span>
-                  </h2>
-                  <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-[#FEFEFE]/85">
-                    Share your brand, Instagram handle, and goals. Direct reply with scope,
-                    timeline, and honest pricing.
-                  </p>
-                </div>
+                    <h2 className="mt-4 text-3xl font-extrabold leading-[1.03] tracking-[-0.04em] sm:text-5xl lg:text-[3.3rem]">
+                      DM &ldquo;WEBSITE&rdquo; — talk directly with a{' '}
+                      <span
+                        className="font-normal italic tracking-[-0.02em]"
+                        style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
+                      >
+                        developer.
+                      </span>
+                    </h2>
+                    <p className="mt-4 max-w-xl text-[15.5px] leading-relaxed text-[#FEFEFE]/85 sm:text-[16px]">
+                      Share your brand, Instagram handle, and goals. Get honest scope, clear
+                      timeline, and production code built to last.
+                    </p>
+                  </div>
 
-                <div className="flex w-full flex-col gap-3 sm:w-auto sm:min-w-[260px]">
-                  <button
-                    type="button"
-                    onClick={() => openBrief('growth')}
-                    data-cursor="LAUNCH"
-                    className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#FEFEFE] px-6 py-4 text-[15px] font-bold text-[#0A26C7] transition-transform hover:-translate-y-0.5"
-                  >
-                    Build Project Brief
-                    <ArrowUpRight className="h-4.5 w-4.5" />
-                  </button>
-                  <a
-                    href={`https://wa.me/${STUDIO_INFO.whatsappNumber}?text=${encodeURIComponent(
-                      'Hi Studio Aisehi! I saw your website and want to discuss a WEBSITE project.'
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#FEFEFE]/45 bg-[#061882]/50 px-6 py-3.5 text-[14.5px] font-semibold text-[#FEFEFE] backdrop-blur-sm transition-colors hover:bg-[#FEFEFE]/15"
-                  >
-                    <MessageCircle className="h-4.5 w-4.5" />
-                    WhatsApp Us
-                  </a>
-                  <a
-                    href={STUDIO_INFO.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 text-[13px] font-medium text-[#FEFEFE]/85 hover:text-[#FEFEFE] hover:underline"
-                  >
-                    <InstagramIcon className="h-3.5 w-3.5" />
-                    Message @studioaisehi on Instagram
-                  </a>
+                  <div className="flex w-full flex-col gap-3 sm:w-auto sm:min-w-[260px]">
+                    <motion.button
+                      type="button"
+                      whileHover={{ y: -2 }}
+                      whileTap={{ scale: 0.97 }}
+                      onClick={() => openBrief('growth')}
+                      className="group inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#FEFEFE] px-6 py-4 text-[15px] font-bold text-[#0A26C7] shadow-md"
+                    >
+                      <span>Build Project Brief</span>
+                      <ArrowUpRight className="h-4.5 w-4.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </motion.button>
+                    <motion.a
+                      whileHover={{ y: -2 }}
+                      whileTap={{ scale: 0.97 }}
+                      href={`https://wa.me/${STUDIO_INFO.whatsappNumber}?text=${encodeURIComponent(
+                        'Hi Studio Aisehi! I saw your website and want to discuss a WEBSITE project.'
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#FEFEFE]/45 bg-[#FEFEFE]/12 px-6 py-3.5 text-[14.5px] font-semibold text-[#FEFEFE] backdrop-blur-sm transition-colors hover:bg-[#FEFEFE]/20"
+                    >
+                      <MessageCircle className="h-4.5 w-4.5" />
+                      WhatsApp Us
+                    </motion.a>
+                    <a
+                      href={STUDIO_INFO.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 text-[13px] font-medium text-[#FEFEFE]/90 hover:text-[#FEFEFE] hover:underline"
+                    >
+                      <InstagramIcon className="h-3.5 w-3.5" />
+                      Message @studioaisehi on Instagram
+                    </a>
+                  </div>
                 </div>
               </div>
-            </div>
+            </Reveal>
           </section>
         </main>
 
@@ -786,8 +824,6 @@ export function App() {
           onClose={() => setPaletteOpen(false)}
           onSelectProject={(project) => setActiveProject(project)}
           onStartBrief={(tier) => openBrief(tier)}
-          mode={mode}
-          onToggleMode={() => setMode((prev) => (prev === 'paper' ? 'cobalt' : 'paper'))}
           currency={currency}
           onToggleCurrency={() => setCurrency((prev) => (prev === 'INR' ? 'USD' : 'INR'))}
         />

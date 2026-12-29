@@ -24,7 +24,7 @@ export function LiveClock() {
 
   if (!time) return null;
   return (
-    <span className="font-mono text-[11.5px] tracking-[0.04em] text-[#FEFEFE]/75">
+    <span className="font-mono text-[11.5px] font-medium tracking-[0.04em] text-[#3F5296]">
       {time} IST · Nagpur, IN
     </span>
   );

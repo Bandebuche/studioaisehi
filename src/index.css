@@ -1,20 +1,17 @@
 @import "tailwindcss";
 
 /*
- * STRICT LOGO-ONLY PALETTE — sampled directly from @studioaisehi avatar
- * Primary Brand Blue: #0A26C7 (HSL 231, 90%, 41%)
- * Pure Logo White:    #FEFEFE
- * Every other tone below is strictly a tint or shade of #0A26C7 mixed with #FEFEFE.
+ * COOL LIGHT BLUE & WHITE STUDIO PALETTE (Light-Only)
+ * Anchored in exact @studioaisehi logo cobalt (#0A26C7) + crisp white (#FEFEFE)
  */
 @theme {
   --color-logo: #0A26C7;
-  --color-logo-hover: #1E39E0;
-  --color-logo-deep: #061882;
-  --color-logo-void: #030C47;
-  --color-logo-soft: #DCE2FA;
-  --color-logo-tint: #EEF1FD;
-  --color-logo-mist: #F6F8FE;
-  --color-logo-rule: #C8D1F5;
+  --color-logo-bright: #2F5BFF;
+  --color-logo-sky: #E8F0FF;
+  --color-logo-mist: #F4F7FF;
+  --color-logo-rule: #D3DFFA;
+  --color-logo-ink: #0B1A5B;
+  --color-logo-muted: #3F5296;
   --color-paper: #FEFEFE;
 
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;
@@ -25,34 +22,17 @@
 
 :root {
   --sa-cobalt: #0A26C7;
-  --sa-cobalt-deep: #061882;
-  --sa-cobalt-void: #030C47;
-  --sa-white: #FEFEFE;
-
-  /* Default surface tokens (Paper Polarity for body bands) */
-  --sa-bg: #FEFEFE;
-  --sa-bg-alt: #F4F6FE;
-  --sa-fg: #061882;
-  --sa-fg-soft: #2D40A6;
+  --sa-sky: #2F5BFF;
+  --sa-bg: #F7F9FF;
+  --sa-bg-alt: #EDF2FF;
   --sa-card: #FEFEFE;
-  --sa-card-alt: #EEF1FD;
-  --sa-border: #CBD3F6;
+  --sa-card-alt: #E9F0FF;
+  --sa-fg: #0B1A5B;
+  --sa-fg-soft: #3F5296;
+  --sa-border: #D3DFFA;
   --sa-border-strong: #0A26C7;
   --sa-accent: #0A26C7;
   --sa-accent-fg: #FEFEFE;
-}
-
-[data-mode="cobalt"] {
-  --sa-bg: #0A26C7;
-  --sa-bg-alt: #081FA6;
-  --sa-fg: #FEFEFE;
-  --sa-fg-soft: #D6DEFB;
-  --sa-card: #0820AA;
-  --sa-card-alt: #061882;
-  --sa-border: rgba(254, 254, 254, 0.22);
-  --sa-border-strong: #FEFEFE;
-  --sa-accent: #FEFEFE;
-  --sa-accent-fg: #0A26C7;
 }
 
 @layer base {
@@ -74,42 +54,40 @@
   }
 }
 
-/* Architectural hairline & dot textures using ONLY #0A26C7 and #FEFEFE */
-.sa-grid-white {
+/* Crisp light architectural grid & dot textures */
+.sa-grid-light {
   background-image:
-    linear-gradient(to right, rgba(254, 254, 254, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(254, 254, 254, 0.08) 1px, transparent 1px);
-  background-size: 56px 56px;
+    linear-gradient(to right, rgba(10, 38, 199, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 38, 199, 0.055) 1px, transparent 1px);
+  background-size: 52px 52px;
 }
 
-.sa-grid-cobalt {
-  background-image:
-    linear-gradient(to right, rgba(10, 38, 199, 0.065) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(10, 38, 199, 0.065) 1px, transparent 1px);
-  background-size: 56px 56px;
+.sa-grid-fade {
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 32%, black 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 32%, black 35%, transparent 100%);
+}
+
+.sa-dots-light {
+  background-image: radial-gradient(rgba(10, 38, 199, 0.14) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
 }
 
 .sa-dots-white {
-  background-image: radial-gradient(rgba(254, 254, 254, 0.22) 1.2px, transparent 1.2px);
+  background-image: radial-gradient(rgba(254, 254, 254, 0.25) 1.2px, transparent 1.2px);
   background-size: 24px 24px;
 }
 
-.sa-dots-cobalt {
-  background-image: radial-gradient(rgba(10, 38, 199, 0.16) 1.2px, transparent 1.2px);
-  background-size: 24px 24px;
-}
-
-/* Signature logo duotone treatment for project images at rest -> full color bloom on hover */
+/* Signature cool blue tint at rest -> crisp true brand color on hover */
 .sa-duotone-wrap {
   position: relative;
   overflow: hidden;
-  background-color: #0A26C7;
+  background: linear-gradient(135deg, #0A26C7 0%, #2F5BFF 100%);
 }
 
 .sa-duotone-img {
-  filter: grayscale(100%) contrast(1.08) brightness(1.02);
+  filter: grayscale(100%) contrast(1.04) brightness(1.06);
   mix-blend-mode: luminosity;
-  opacity: 0.9;
+  opacity: 0.92;
   transition: filter 0.45s cubic-bezier(0.22, 1, 0.36, 1),
     mix-blend-mode 0.35s ease,
     opacity 0.45s ease,
@@ -117,14 +95,13 @@
 }
 
 .group:hover .sa-duotone-img,
-.group:focus-visible .sa-duotone-img,
-.sa-duotone-wrap[data-active="true"] .sa-duotone-img {
+.group:focus-visible .sa-duotone-img {
   filter: grayscale(0%) contrast(1) brightness(1);
   mix-blend-mode: normal;
   opacity: 1;
 }
 
-/* Smooth infinite marquee */
+/* Infinite smooth marquee */
 @keyframes sa-marquee {
   0% {
     transform: translate3d(0, 0, 0);
@@ -137,22 +114,84 @@
 .sa-marquee {
   display: flex;
   width: max-content;
-  animation: sa-marquee 32s linear infinite;
+  animation: sa-marquee 34s linear infinite;
 }
 
 .sa-marquee:hover {
   animation-play-state: paused;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .sa-marquee {
-    animation: none;
+/* Subtle button sheen sweep */
+.sa-btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.sa-btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-110%);
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(254, 254, 254, 0.3) 50%,
+    transparent 80%
+  );
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.sa-btn-shine:hover::after {
+  transform: translateX(110%);
+}
+
+/* Gentle icon float / pulse helpers */
+@keyframes sa-float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
   }
 }
 
-/* Subtle custom pointer dot on fine pointer desktop */
-@media (hover: hover) and (pointer: fine) {
-  body.has-sa-cursor {
-    cursor: auto;
+.sa-float-slow {
+  animation: sa-float-slow 5.5s ease-in-out infinite;
+}
+
+@keyframes sa-pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.sa-pulse-ring {
+  animation: sa-pulse-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Clean horizontal scrollbar hide for filter bars on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sa-marquee,
+  .sa-float-slow,
+  .sa-pulse-ring {
+    animation: none;
   }
 }

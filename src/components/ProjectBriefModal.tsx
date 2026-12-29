@@ -23,7 +23,7 @@ const PACKAGE_OPTIONS = [
   { id: 'starter', label: 'Starter', range: '₹10k – ₹18k' },
   { id: 'growth', label: 'Growth', range: '₹20k – ₹35k' },
   { id: 'ecommerce', label: 'E-Commerce', range: '₹28k – ₹55k' },
-  { id: 'ai-app', label: 'AI Web App', range: '₹40k – ₹85k+' },
+  { id: 'custom-app', label: 'Custom App', range: '₹40k – ₹85k+' },
 ];
 
 const FEATURE_OPTIONS = [
@@ -119,7 +119,7 @@ export function ProjectBriefModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 cursor-pointer bg-[#030C47]/70 backdrop-blur-sm"
+            className="fixed inset-0 cursor-pointer bg-[#0B1A5B]/35 backdrop-blur-sm"
           />
 
           <motion.div
@@ -127,7 +127,7 @@ export function ProjectBriefModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.18 }}
-            className="relative z-10 max-h-[94vh] w-full max-w-3xl overflow-y-auto rounded-3xl border-2 border-[#0A26C7] bg-[#FEFEFE] text-[#061882] shadow-2xl"
+            className="relative z-10 max-h-[94vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-[#C5D4F8] bg-[#FEFEFE] text-[#0B1A5B] shadow-[0_32px_90px_-24px_rgba(10,38,199,0.38)]"
           >
             <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#CBD3F6] bg-[#FEFEFE]/95 px-5 py-3 backdrop-blur-md sm:px-6">
               <div>
@@ -282,52 +282,55 @@ export function ProjectBriefModal({
                 />
               </label>
 
-              {/* Strictly Logo-Only Action Bar */}
-              <div
-                data-surface="cobalt"
-                className="rounded-2xl bg-[#0A26C7] p-3.5 text-[#FEFEFE] sm:px-5 sm:py-4"
-              >
+              {/* Light-blue framed cobalt action bar */}
+              <div className="rounded-2xl bg-gradient-to-br from-[#0A26C7] to-[#2F5BFF] p-3.5 text-[#FEFEFE] sm:px-5 sm:py-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.09em] text-[#FEFEFE]/75">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.09em] text-[#FEFEFE]/80">
                       Ready to send · Estimate
                     </div>
                     <div className="mt-0.5 text-lg font-extrabold tracking-[-0.02em]">
                       {activePackage.label} — {activePackage.range}
                     </div>
                   </div>
-                  <span className="rounded-full border border-[#FEFEFE]/30 px-2.5 py-0.5 font-mono text-[10px] text-[#FEFEFE]/85">
-                    Direct founder reply
+                  <span className="rounded-full border border-[#FEFEFE]/35 bg-[#FEFEFE]/10 px-2.5 py-0.5 font-mono text-[10px] text-[#FEFEFE]">
+                    Direct developer reply
                   </span>
                 </div>
 
                 <div className="mt-3 grid gap-2 sm:grid-cols-3">
-                  <a
+                  <motion.a
+                    whileHover={{ y: -1 }}
+                    whileTap={{ scale: 0.97 }}
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#FEFEFE] px-3.5 py-2.5 text-[13px] font-bold text-[#0A26C7] transition-opacity hover:opacity-92"
+                    className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#FEFEFE] px-3.5 py-2.5 text-[13px] font-bold text-[#0A26C7]"
                   >
                     <MessageCircle className="h-4 w-4 shrink-0" />
                     Send WhatsApp
-                  </a>
+                  </motion.a>
 
-                  <button
+                  <motion.button
+                    whileHover={{ y: -1 }}
+                    whileTap={{ scale: 0.97 }}
                     type="button"
                     onClick={handleCopy}
-                    className="inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-[#FEFEFE]/45 bg-[#061882] px-3.5 py-2.5 text-[13px] font-bold text-[#FEFEFE] transition-colors hover:bg-[#030C47]"
+                    className="inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-[#FEFEFE]/55 bg-[#FEFEFE]/15 px-3.5 py-2.5 text-[13px] font-bold text-[#FEFEFE] hover:bg-[#FEFEFE]/25"
                   >
                     {copied ? <Check className="h-4 w-4 shrink-0" /> : <Copy className="h-4 w-4 shrink-0" />}
                     {copied ? 'Copied!' : 'Copy IG Brief'}
-                  </button>
+                  </motion.button>
 
-                  <a
+                  <motion.a
+                    whileHover={{ y: -1 }}
+                    whileTap={{ scale: 0.97 }}
                     href={mailtoUrl}
-                    className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-[#FEFEFE]/35 px-3.5 py-2.5 text-[13px] font-bold text-[#FEFEFE] transition-colors hover:bg-[#FEFEFE]/14"
+                    className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-[#FEFEFE]/40 px-3.5 py-2.5 text-[13px] font-bold text-[#FEFEFE] hover:bg-[#FEFEFE]/15"
                   >
                     <Mail className="h-4 w-4 shrink-0" />
                     Send Email
-                  </a>
+                  </motion.a>
                 </div>
 
                 {copied && (
