@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+# Search & AI discovery
 Sitemap: https://studioaisehi.us.ci/sitemap.xml

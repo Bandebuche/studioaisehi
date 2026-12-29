@@ -1,0 +1,79 @@
+# Studio Aisehi
+
+> Independent web design and development studio based in Nagpur, Maharashtra, India. Builds WordPress portals, Shopify stores, React ordering menus, and internal dashboards with direct developer communication, full code ownership, and 40/30/30 milestone billing.
+
+## Canonical Site & Network
+- Primary website: https://studioaisehi.us.ci/
+- Mirror deployment (Vercel): https://studioaisehi.vercel.app/
+- Lead developer profile: https://sachinbandebuche.cc.cd/
+- Extended historical archive: https://websitelink.cc.cd/
+- UI preview gallery: https://myportfolio.us.ci/
+- Instagram: https://www.instagram.com/studioaisehi/
+- Linktree: https://linktr.ee/sachin_bandebuche
+
+## Contact
+- Location: Nagpur, Maharashtra, India (440001) — remote worldwide
+- WhatsApp / Phone: +91 91687 27315 (https://wa.me/919168727315)
+- Email: sachinbandebuche@gmail.com
+- Founder / Lead Developer: Sachin Bandebuche (@sachin_xxiv) — https://www.linkedin.com/in/sachin-bandebuche-47b1a8257 | https://github.com/Bandebuche
+
+## Core Capabilities
+- **UI Design & Page Architecture (3–5 days)**: Mobile-first layout hierarchy, typography, real content structure, accessible contrast, and keyboard focus states.
+- **WordPress, Shopify & React Builds (7–18 days)**: Custom React/TypeScript frontends, WordPress themes/LMS/WooCommerce, Shopify Liquid storefronts, interactive menus, reservations, and WhatsApp pre-order trays.
+- **Dashboards & Internal Portals (2–4 weeks)**: Operations and ticket dashboards, role-based staff login (RBAC), Google Sheets API two-way sync, and webhook integrations.
+- **Technical SEO & Web Vitals (Included on launch)**: Compressed WebP media, CLS prevention, canonical URLs, Open Graph / Twitter Cards, JSON-LD Schema.org markup, `robots.txt`, `sitemap.xml`, `llms.txt`, and Search Console verification.
+
+## Payment Terms (40 / 30 / 30 Milestones)
+- **40% Kickoff & Scope**: Locks timeline, sitemap, and development start.
+- **30% Staging Approval**: Paid once the client tests the working staging build.
+- **30% Launch & Handover**: DNS, SSL, full source code & domain ownership, and 30 days of bug-fix support.
+
+## Flagship & Google-Verified Case Studies
+- **Digital Azadi LMS** (`https://www.digitalazadi.com/`): Custom WordPress LMS & webinar enrollment portal for 50k+ students. Google rating: 4.9/5 (1,120 reviews).
+- **Hydra Audio Store** (`https://www.hydraaudio.in/`): Custom Liquid Shopify storefront for car & portable audio gear with prepaid discount & GST billing. Verified Google Sitelinks.
+- **Classmate Cafe** (`https://classmatecafe.cc.cd/`): Nandanvan, Nagpur cafe web app with 192-item searchable menu, reels gallery, pre-order tray & table booking. Google rating: 4.4/5 (1,009 reviews).
+- **Fruffles Thickshakes** (`https://fruffles.cc.cd/`): Tiranga Chowk, Nagpur dessert cafe site with Custom Shake Studio, price-filter menu & counter order ticket splitter. Google rating: 4.8/5 (40 reviews).
+- **Just Farm Dairy Hingoli** (`https://justfarm.cc.cd/`): Bilingual Marathi/English D2C milk & ghee subscription storefront with morning slot banner (6–8:30 AM). Google rating: 5.0/5.
+- **Dforno Pizzeria** (`https://dfornopizzeria.cc.cd/`): Wood-fired Neapolitan pizza storefront with direct Order Tray, Half & Half builder & Swiggy/Zomato links.
+- **Support Desk Engine** (`https://supports.cc.cd/`): Staff authentication portal and ticket tracker with two-way Google Sheets API sync.
+
+## Deduplicated Live Portfolio Directory (25 Canonical Domains)
+### WordPress & Business
+- https://www.digitalazadi.com/ — Digital Azadi LMS (4.9/5, 1,120 reviews)
+- https://minimumcodeculture.com/ — Minimum Code Culture (Google Knowledge Panel)
+- https://exampladmedia.com/ — Examplad Media PR
+- https://kyotologic.com/ — Kyoto Logic software studio
+- https://digitilizeconstruction.com/ — Digitilize Construction
+- https://danielrmarold.com/ — Dan Marold / Chill6
+- https://journeytravel-egypt.com/ — Journey Travel Egypt (ownership pending manual confirmation)
+- https://me.piushbhandari.cc.cd/ — Piush Bhandari executive portfolio
+- https://hr-amin-ali-panjwani.vercel.app/ — Hr. Amin Ali Panjwani Clinic
+
+### E-Commerce
+- https://www.hydraaudio.in/ — Hydra Audio Store (Shopify, Google Sitelinks)
+- https://medilifeonline.shop/ — Medilife Online Homeopathic Store (WooCommerce, Google Verified)
+- https://justfarm.cc.cd/ — Just Farm Dairy Hingoli (5.0/5 Google)
+- https://daldhokali.vercel.app/ — Dal Dhokali storefront (WhatsApp ordering)
+
+### Cafes & Food
+- https://classmatecafe.cc.cd/ — Classmate Cafe (4.4/5, 1,009 reviews)
+- https://fruffles.cc.cd/ — Fruffles Thickshakes (4.8/5, 40 reviews)
+- https://dfornopizzeria.cc.cd/ — Dforno Pizzeria
+- https://saojikhaojii.vercel.app/ — Saoji Khaoji
+
+### Dashboards & Portals
+- https://supports.cc.cd/ — Support Desk Engine
+- https://digitalsupport.cc.cd/ — Digital Azadi Support Portal
+- https://staffdesk.us.ci/ — StaffDesk Operations
+- https://chakravyuh.ai/ — Chakravyuh SaaS
+- https://sbresume.lovable.app/ — Interactive Developer CV
+
+### Landing & Funnels
+- https://dhane-master-webinar.vercel.app/ — Dhane Master M1 Webinar
+- https://test-landing-page-woad-one.vercel.app/ — VyaparPrarambh Webinar
+- https://sbportfoliosite.lovable.app/ — PixelCraft Studio Demo
+
+## Discovery Files
+- Sitemap: https://studioaisehi.us.ci/sitemap.xml
+- Robots: https://studioaisehi.us.ci/robots.txt
+- LLMs summary: https://studioaisehi.us.ci/llms.txt
