@@ -158,28 +158,28 @@ export function App() {
                   </div>
 
                   {/* Quiet inline spec ledger instead of uniform KPI card boxes */}
-                  <div className="mt-8 grid max-w-md grid-cols-3 gap-4 border-t border-[#D3DFFA] pt-5">
+                  <div className="mt-8 grid max-w-md grid-cols-3 gap-2.5 border-t border-[#D3DFFA] pt-5 sm:gap-4">
                     <div>
-                      <div className="font-display text-2xl font-extrabold text-[#0B1A5B]">
+                      <div className="font-display text-lg font-extrabold text-[#0B1A5B] sm:text-2xl">
                         {ARCHIVE_PROJECTS.length}
                       </div>
-                      <div className="font-mono text-[10.5px] text-[#3F5296]">
+                      <div className="font-mono text-[10px] text-[#3F5296] sm:text-[10.5px]">
                         Audited live sites
                       </div>
                     </div>
-                    <div className="border-l border-[#D3DFFA] pl-4">
-                      <div className="font-display text-2xl font-extrabold text-[#0B1A5B]">
+                    <div className="border-l border-[#D3DFFA] pl-2.5 sm:pl-4">
+                      <div className="whitespace-nowrap font-display text-lg font-extrabold text-[#0B1A5B] sm:text-2xl">
                         4+ yrs
                       </div>
-                      <div className="font-mono text-[10.5px] text-[#3F5296]">
+                      <div className="font-mono text-[10px] text-[#3F5296] sm:text-[10.5px]">
                         Production dev
                       </div>
                     </div>
-                    <div className="border-l border-[#D3DFFA] pl-4">
-                      <div className="font-display text-2xl font-extrabold text-[#0B1A5B]">
+                    <div className="border-l border-[#D3DFFA] pl-2.5 sm:pl-4">
+                      <div className="whitespace-nowrap font-display text-lg font-extrabold tracking-[-0.02em] text-[#0B1A5B] sm:text-2xl">
                         40/30/30
                       </div>
-                      <div className="font-mono text-[10.5px] text-[#3F5296]">
+                      <div className="font-mono text-[10px] text-[#3F5296] sm:text-[10.5px]">
                         Milestone billing
                       </div>
                     </div>

@@ -42,8 +42,11 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
               </span>
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-[#3F5296]">
-              Starting with flagship `.com`, `.in`, and Google-verified client sites. Each entry
-              documents the actual brief, what shipped, and why we picked that stack.
+              Starting with flagship{' '}
+              <code className="rounded bg-[#EEF2FE] px-1.5 py-0.5 font-mono text-[13px] font-semibold text-[#0A26C7]">.com</code>,{' '}
+              <code className="rounded bg-[#EEF2FE] px-1.5 py-0.5 font-mono text-[13px] font-semibold text-[#0A26C7]">.in</code>,
+              and Google-verified client sites. Each entry documents the actual brief, what
+              shipped, and why we picked that stack.
             </p>
           </div>
 
@@ -115,7 +118,7 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
                       <button
                         type="button"
                         onClick={() => onSelectProject(project)}
-                        className="relative block cursor-pointer overflow-hidden border-b border-[#DCE5FA] bg-[#EEF2FE] lg:col-span-7 lg:border-b-0 lg:border-r"
+                        className="flex cursor-pointer items-center justify-center border-b border-[#DCE5FA] bg-[#EEF2FE] p-4 sm:p-6 lg:col-span-7 lg:border-b-0 lg:border-r"
                         aria-label={`Read ${project.title} case study`}
                       >
                         <img
@@ -123,7 +126,7 @@ export function WorkShowcase({ onSelectProject }: WorkShowcaseProps) {
                           alt={project.imageAlt}
                           width={1024}
                           height={640}
-                          className="aspect-[16/10] h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                          className="aspect-[16/10] w-full rounded-xl border border-[#C5D4F8] object-cover object-top shadow-sm transition-transform duration-300 group-hover:scale-[1.015]"
                         />
                       </button>
 

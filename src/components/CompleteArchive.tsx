@@ -195,10 +195,10 @@ export function CompleteArchive() {
 
         {/* Transparent developer audit footnote */}
         <p className="mt-4 font-mono text-[11px] leading-relaxed text-[#3F5296]">
-          Audit note: duplicate previews (`classmate-cafe-portal`, `classmate-cafe-nagpur`,
-          `lokesh.digitalazadischool`, `digital-azadi-support.vercel.app`), unreachable host
-          (`task.icanserveu.com`), and pending/auth-gated builds (`udaaous.vercel.app`,
-          `daily-taskudpates.lovable.app`) are held back from this active table.
+          Audit note: duplicate previews (classmate-cafe-portal, classmate-cafe-nagpur,
+          lokesh.digitalazadischool, digital-azadi-support.vercel.app), unreachable host
+          (task.icanserveu.com), and pending/auth-gated builds (udaaous.vercel.app,
+          daily-taskudpates.lovable.app) are held back from this active table.
         </p>
       </div>
     </section>
