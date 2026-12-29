@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Contrast, Menu, Search, X } from 'lucide-react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
-import { StudioWordmark } from './StudioLogo';
+import { StudioBadge } from './StudioLogo';
 
 interface NavbarProps {
   mode: 'paper' | 'cobalt';
@@ -53,10 +53,10 @@ export function Navbar({
         <div className="flex items-center gap-3">
           <a
             href="#top"
-            className="rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-current"
+            className="inline-flex items-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-current"
             aria-label="Studio Aisehi home"
           >
-            <StudioWordmark tone={useLightInk ? 'white' : 'cobalt'} showBadge size="sm" />
+            <StudioBadge size={38} variant={useLightInk ? 'white' : 'cobalt'} />
           </a>
 
           {/* Tiny live SVG scroll progress ring */}
