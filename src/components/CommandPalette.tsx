@@ -112,7 +112,7 @@ export function CommandPalette({
       { id: 'sec-lab', group: 'Navigate', label: 'Interactive Scope Lab', hint: '#lab', icon: 'jump', perform: () => jump('#lab') },
       { id: 'sec-process', group: 'Navigate', label: 'Build Process & Milestones', hint: '#process', icon: 'jump', perform: () => jump('#process') },
       { id: 'sec-proof', group: 'Navigate', label: 'Verified Google Proof', hint: '#proof', icon: 'jump', perform: () => jump('#proof') },
-      { id: 'sec-faq', group: 'Navigate', label: 'Lead Developer & FAQ', hint: '#faq', icon: 'jump', perform: () => jump('#faq') },
+      { id: 'sec-faq', group: 'Navigate', label: 'FAQ', hint: '#faq', icon: 'jump', perform: () => jump('#faq') },
       ...PROJECTS.map((project) => ({
         id: `proj-${project.id}`,
         group: 'Featured Case Studies',

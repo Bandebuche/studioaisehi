@@ -23,12 +23,11 @@ import { Reveal } from './components/MotionPrimitives';
 import { Navbar } from './components/Navbar';
 import { OrbitalProcessDial } from './components/OrbitalProcessDial';
 import { ProjectBriefModal } from './components/ProjectBriefModal';
-import { GitHubIcon, InstagramIcon, LinkedInIcon } from './components/SocialIcons';
+import { InstagramIcon } from './components/SocialIcons';
 import { WorkShowcase } from './components/WorkShowcase';
 import {
   ARCHIVE_PROJECTS,
   FAQS,
-  FOUNDER_EXPERIENCE,
   GOOGLE_PROOF,
   PROJECTS,
   SERVICES,
@@ -381,125 +380,57 @@ export function App() {
             </div>
           </section>
 
-          {/* ─── 07 / LEAD DEVELOPER & FAQ ─── */}
+          {/* ─── 07 / FAQ ─── */}
           <section id="faq" className="scroll-mt-24 bg-[#F6F4EF] py-20 sm:py-24">
-            <div className="mx-auto max-w-6xl px-4 sm:px-6">
-              <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-                <Reveal className="lg:col-span-5">
-                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.09em] text-[#5C5B56]">
-                    07 / Lead Developer &amp; FAQ
-                  </span>
+            <div className="mx-auto max-w-4xl px-4 sm:px-6">
+              <Reveal>
+                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.09em] text-[#5C5B56]">
+                  07 / FAQ
+                </span>
+                <h2 className="font-kinetic-bold mt-2.5 text-3xl leading-[1.08] tracking-[-0.025em] text-[#141413] sm:text-5xl">
+                  Straight answers before kickoff.
+                </h2>
 
-                  <div className="mt-4 rounded-lg border border-[#DCD6CA] bg-[#ECE8DF]/55 p-6">
-                    <div className="flex items-center gap-4">
-                      <img
-                        src={STUDIO_INFO.founderPortrait}
-                        alt="Portrait of Sachin Bandebuche, Lead Developer at Studio Aisehi"
-                        width={420}
-                        height={420}
-                        loading="lazy"
-                        className="preview-editorial-img h-20 w-20 shrink-0 rounded-full border border-[#DCD6CA] object-cover object-top"
-                      />
-                      <div>
-                        <h3 className="font-kinetic-bold text-2xl tracking-[-0.02em] text-[#141413]">
-                          {STUDIO_INFO.founderName}
-                        </h3>
-                        <p className="font-mono text-[11px] text-[#5C5B56]">
-                          Founder &amp; Lead Dev · {STUDIO_INFO.founderHandle}
-                        </p>
-                      </div>
-                    </div>
-
-                    <p className="mt-4 text-[14px] leading-relaxed text-[#5C5B56]">
-                      4+ years building production WordPress, Shopify, and React web projects
-                      from Nagpur. Diploma in Computer Science (Govt. Polytechnic Sakoli); B.Tech
-                      pursuing (RTMNU Nagpur). Speaks English, Hindi &amp; Marathi.
-                    </p>
-
-                    <ul className="mt-5 divide-y divide-[#DCD6CA] border-y border-[#DCD6CA] text-[13px]">
-                      {FOUNDER_EXPERIENCE.map((exp) => (
-                        <li
-                          key={`${exp.company}-${exp.period}`}
-                          className="flex items-baseline justify-between gap-3 py-2.5"
+                <div className="mt-8 divide-y divide-[#DCD6CA] border-y border-[#DCD6CA]">
+                  {FAQS.map((faq, idx) => {
+                    const isOpen = openFaqIdx === idx;
+                    return (
+                      <div key={faq.question}>
+                        <button
+                          type="button"
+                          onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
+                          className="flex w-full cursor-pointer items-center justify-between gap-4 py-4.5 text-left transition-colors hover:text-[#1E40AF]"
+                          aria-expanded={isOpen}
                         >
-                          <div>
-                            <div className="font-semibold text-[#141413]">{exp.role}</div>
-                            <div className="text-[12px] text-[#5C5B56]">{exp.company}</div>
-                          </div>
-                          <span className="shrink-0 font-mono text-[10.5px] text-[#5C5B56]">
-                            {exp.period}
+                          <span className="font-sans text-[16px] font-semibold text-[#141413]">
+                            {faq.question}
                           </span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {[
-                        { label: '@sachin_xxiv', href: STUDIO_INFO.founderInstagram, Icon: InstagramIcon },
-                        { label: 'LinkedIn', href: STUDIO_INFO.linkedin, Icon: LinkedInIcon },
-                        { label: 'GitHub', href: STUDIO_INFO.github, Icon: GitHubIcon },
-                      ].map(({ label, href, Icon }) => (
-                        <a
-                          key={label}
-                          href={href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded border border-[#DCD6CA] bg-[#F6F4EF] px-3 py-1.5 text-[12.5px] font-medium text-[#141413] transition-colors hover:border-[#141413]"
-                        >
-                          <Icon className="h-3.5 w-3.5" />
-                          {label}
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                </Reveal>
-
-                <Reveal delay={0.04} className="lg:col-span-7 lg:pt-8">
-                  <h2 className="font-kinetic-bold text-3xl leading-[1.08] tracking-[-0.025em] text-[#141413] sm:text-4xl">
-                    Straight answers before kickoff.
-                  </h2>
-
-                  <div className="mt-6 divide-y divide-[#DCD6CA] border-y border-[#DCD6CA]">
-                    {FAQS.map((faq, idx) => {
-                      const isOpen = openFaqIdx === idx;
-                      return (
-                        <div key={faq.question}>
-                          <button
-                            type="button"
-                            onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                            className="flex w-full cursor-pointer items-center justify-between gap-4 py-4.5 text-left transition-colors hover:text-[#1E40AF]"
-                            aria-expanded={isOpen}
-                          >
-                            <span className="font-sans text-[16px] font-semibold text-[#141413]">
-                              {faq.question}
-                            </span>
-                            <ChevronDown
-                              className={`h-4 w-4 shrink-0 text-[#5C5B56] transition-transform duration-200 ${
-                                isOpen ? 'rotate-180 text-[#1E40AF]' : ''
-                              }`}
-                            />
-                          </button>
-                          <AnimatePresence initial={false}>
-                            {isOpen && (
-                              <motion.div
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: 'auto', opacity: 1 }}
-                                exit={{ height: 0, opacity: 0 }}
-                                transition={{ duration: 0.2 }}
-                                className="overflow-hidden"
-                              >
-                                <p className="pb-5 text-[14.5px] leading-relaxed text-[#5C5B56]">
-                                  {faq.answer}
-                                </p>
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </Reveal>
-              </div>
+                          <ChevronDown
+                            className={`h-4 w-4 shrink-0 text-[#5C5B56] transition-transform duration-200 ${
+                              isOpen ? 'rotate-180 text-[#1E40AF]' : ''
+                            }`}
+                          />
+                        </button>
+                        <AnimatePresence initial={false}>
+                          {isOpen && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: 'auto', opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.2 }}
+                              className="overflow-hidden"
+                            >
+                              <p className="pb-5 text-[14.5px] leading-relaxed text-[#5C5B56]">
+                                {faq.answer}
+                              </p>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    );
+                  })}
+                </div>
+              </Reveal>
             </div>
           </section>
 

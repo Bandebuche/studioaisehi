@@ -1,7 +1,6 @@
 import type {
   ArchiveCategory,
   ArchiveProject,
-  ExperienceItem,
   FaqItem,
   GoogleProofItem,
   ProcessStep,
@@ -16,7 +15,6 @@ export const STUDIO_INFO = {
   handle: '@studioaisehi',
   founderName: 'Sachin Bandebuche',
   founderHandle: '@sachin_xxiv',
-  founderPortrait: '/images/sachin-bandebuche.webp',
   location: 'Nagpur, Maharashtra, India',
   phoneDisplay: '+91 91687 27315',
   whatsappNumber: '919168727315',
@@ -30,29 +28,6 @@ export const STUDIO_INFO = {
   personalSite: 'https://sachinbandebuche.cc.cd/',
   galleryUrl: 'https://myportfolio.us.ci/',
 };
-
-export const FOUNDER_EXPERIENCE: ExperienceItem[] = [
-  {
-    role: 'Web & SaaS Developer',
-    company: 'Digital Azadi Pvt. Ltd.',
-    period: 'Dec 2025 – Present',
-  },
-  {
-    role: 'WordPress Developer',
-    company: 'Delaware KPO IT, LLC',
-    period: 'May 2025 – Dec 2025',
-  },
-  {
-    role: 'WordPress & Shopify Dev',
-    company: 'Minimum Code Culture',
-    period: 'Jan 2024 – Apr 2025',
-  },
-  {
-    role: 'WordPress Developer',
-    company: 'Picker Online Company',
-    period: 'Dec 2022 – Jan 2024',
-  },
-];
 
 /** Connected studio web hubs under Studio Aisehi */
 export const STUDIO_PLATFORMS: StudioPlatform[] = [

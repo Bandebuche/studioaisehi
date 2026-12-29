@@ -130,7 +130,7 @@ export function ProjectBriefModal({
             transition={{ duration: 0.16 }}
             className="relative z-10 max-h-[94vh] w-full max-w-3xl overflow-y-auto rounded-lg border border-[#DCD6CA] bg-[#F6F4EF] text-[#141413]"
           >
-            <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#DCD6CA] bg-[#F6F4EF]/96 px-5 py-3.5 backdrop-blur-xs sm:px-6">
+            <div className="sticky top-0 z-20 flex items-start justify-between gap-4 border-b border-[#DCD6CA] bg-[#F6F4EF]/96 px-5 py-3.5 backdrop-blur-xs sm:px-6">
               <div>
                 <p className="font-mono text-[10px] font-medium uppercase tracking-[0.09em] text-[#5C5B56]">
                   Studio Aisehi · Project Brief (40 / 30 / 30 Milestones)

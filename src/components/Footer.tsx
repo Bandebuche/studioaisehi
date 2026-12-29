@@ -45,7 +45,7 @@ export function Footer({ onStartProject }: FooterProps) {
                 <li><a href="#archive" className="hover:text-[#1E40AF] hover:underline">Directory</a></li>
                 <li><a href="#services" className="hover:text-[#1E40AF] hover:underline">Capabilities</a></li>
                 <li><a href="#lab" className="hover:text-[#1E40AF] hover:underline">Scope Lab</a></li>
-                <li><a href="#faq" className="hover:text-[#1E40AF] hover:underline">Developer &amp; FAQ</a></li>
+                <li><a href="#faq" className="hover:text-[#1E40AF] hover:underline">FAQ</a></li>
               </ul>
             </div>
 
