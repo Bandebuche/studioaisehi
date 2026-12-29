@@ -13,7 +13,7 @@ const NAV_LINKS = [
   { label: 'All Projects', href: '#archive' },
   { label: 'Services', href: '#services' },
   { label: 'Lab', href: '#lab' },
-  { label: 'Pricing', href: '#pricing' },
+  { label: 'FAQ', href: '#faq' },
 ];
 
 export function Navbar({ onOpenPalette, onStartProject }: NavbarProps) {

@@ -4,7 +4,6 @@ import { ArrowUpRight, Check, Layers, Sparkles } from 'lucide-react';
 import { Reveal } from './MotionPrimitives';
 
 interface InteractiveScopeLabProps {
-  currency: 'INR' | 'USD';
   onLaunchScope: (tierId: string, summaryNote: string) => void;
 }
 
@@ -12,27 +11,24 @@ interface LabModule {
   id: string;
   label: string;
   desc: string;
-  inr: number;
-  usd: number;
   days: number;
 }
 
 const LAB_MODULES: LabModule[] = [
-  { id: 'brand-ui', label: 'Custom UI & Design System', desc: 'Handcrafted layout, typography & mobile UX', inr: 12000, usd: 170, days: 4 },
-  { id: 'menu-booking', label: 'Interactive Menu / Booking', desc: 'Searchable catalog & reservation form', inr: 7000, usd: 100, days: 3 },
-  { id: 'whatsapp', label: 'WhatsApp Ordering Flow', desc: 'Live pre-order tray & instant bill message', inr: 5000, usd: 70, days: 2 },
-  { id: 'ecommerce', label: 'Store & UPI / Razorpay', desc: 'Shopify/WooCommerce cart + shipping sync', inr: 14000, usd: 195, days: 5 },
-  { id: 'seo', label: 'Technical SEO & Schema', desc: 'Speed <1s, Google Maps & Search Console', inr: 4500, usd: 65, days: 2 },
-  { id: 'custom-portal', label: 'Custom Dashboard & Portals', desc: 'Admin tools, Sheets API sync & workflow apps', inr: 18000, usd: 250, days: 6 },
+  { id: 'brand-ui', label: 'Custom UI & Design System', desc: 'Handcrafted layout, typography & mobile UX', days: 4 },
+  { id: 'menu-booking', label: 'Interactive Menu / Booking', desc: 'Searchable catalog & reservation form', days: 3 },
+  { id: 'whatsapp', label: 'WhatsApp Ordering Flow', desc: 'Live pre-order tray & instant bill message', days: 2 },
+  { id: 'ecommerce', label: 'Store & UPI / Razorpay', desc: 'Shopify/WooCommerce cart + shipping sync', days: 5 },
+  { id: 'seo', label: 'Technical SEO & Schema', desc: 'Speed <1s, Google Maps & Search Console', days: 2 },
+  { id: 'custom-portal', label: 'Custom Dashboard & Portals', desc: 'Admin tools, Sheets API sync & workflow apps', days: 6 },
 ];
 
 /**
  * Light-mode Studio Scope Lab:
  * 1) IG Bio Only vs Studio Aisehi website comparison
- * 2) Live scope configurator computing timeline & range
+ * 2) Live scope configurator computing recommended package & delivery timeline
  */
 export function InteractiveScopeLab({
-  currency,
   onLaunchScope,
 }: InteractiveScopeLabProps) {
   const [viewMode, setViewMode] = useState<'after' | 'before'>('after');
@@ -55,33 +51,34 @@ export function InteractiveScopeLab({
 
   const calc = useMemo(() => {
     const active = LAB_MODULES.filter((m) => selectedIds.includes(m.id));
-    const minInr = active.reduce((sum, m) => sum + m.inr, 0);
-    const maxInr = Math.round((minInr * 1.25) / 1000) * 1000;
-    const minUsd = active.reduce((sum, m) => sum + m.usd, 0);
-    const maxUsd = Math.round((minUsd * 1.25) / 10) * 10;
     const days = Math.max(5, active.reduce((sum, m) => sum + m.days, 0));
 
     let tierId = 'starter';
-    if (selectedIds.includes('custom-portal')) tierId = 'custom-app';
-    else if (selectedIds.includes('ecommerce')) tierId = 'ecommerce';
-    else if (minInr >= 19000) tierId = 'growth';
+    let tierLabel = 'Starter Build';
+    if (selectedIds.includes('custom-portal')) {
+      tierId = 'custom-app';
+      tierLabel = 'Custom App';
+    } else if (selectedIds.includes('ecommerce')) {
+      tierId = 'ecommerce';
+      tierLabel = 'E-Commerce Store';
+    } else if (active.length >= 3) {
+      tierId = 'growth';
+      tierLabel = 'Growth Website';
+    }
 
     return {
       active,
-      priceLabel:
-        currency === 'INR'
-          ? `₹${minInr.toLocaleString('en-IN')} – ₹${maxInr.toLocaleString('en-IN')}`
-          : `$${minUsd} – $${maxUsd}`,
+      tierLabel,
       daysLabel: `${days}–${days + 3} Days`,
       tierId,
     };
-  }, [selectedIds, currency]);
+  }, [selectedIds]);
 
   const handleLaunch = () => {
     const names = calc.active.map((m) => m.label).join(', ');
     onLaunchScope(
       calc.tierId,
-      `Scope Lab Selection (${calc.priceLabel}, ${calc.daysLabel}): ${names}`
+      `Scope Lab Selection (${calc.tierLabel}, ${calc.daysLabel}): ${names}`
     );
   };
 
@@ -231,11 +228,7 @@ export function InteractiveScopeLab({
                     </span>
                   </div>
                   <div className="mt-4 flex items-center justify-between border-t border-[#D3DFFA] pt-2.5 font-mono text-[11px] font-semibold text-[#0A26C7]">
-                    <span>
-                      {currency === 'INR'
-                        ? `+₹${mod.inr.toLocaleString('en-IN')}`
-                        : `+$${mod.usd}`}
-                    </span>
+                    <span>{active ? 'Included' : 'Optional'}</span>
                     <span className="text-[#3F5296]">+{mod.days}d</span>
                   </div>
                 </motion.button>
@@ -257,7 +250,7 @@ export function InteractiveScopeLab({
               </div>
 
               <div className="mt-5 font-display text-3xl font-extrabold tracking-[-0.03em]">
-                {calc.priceLabel}
+                {calc.tierLabel}
               </div>
               <div className="mt-1 font-mono text-[12px] text-[#FEFEFE]/80">
                 Estimated launch: {calc.daysLabel}

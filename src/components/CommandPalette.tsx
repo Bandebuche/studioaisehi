@@ -21,8 +21,6 @@ interface CommandPaletteProps {
   onClose: () => void;
   onSelectProject: (project: ProjectItem) => void;
   onStartBrief: (tier?: string) => void;
-  currency: 'INR' | 'USD';
-  onToggleCurrency: () => void;
 }
 
 interface PaletteAction {
@@ -30,7 +28,7 @@ interface PaletteAction {
   group: string;
   label: string;
   hint: string;
-  icon: 'jump' | 'project' | 'currency' | 'brief' | 'copy' | 'whatsapp' | 'mail' | 'globe';
+  icon: 'jump' | 'project' | 'brief' | 'copy' | 'whatsapp' | 'mail' | 'globe';
   perform: () => void;
 }
 
@@ -39,8 +37,6 @@ export function CommandPalette({
   onClose,
   onSelectProject,
   onStartBrief,
-  currency,
-  onToggleCurrency,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const [activeIdx, setActiveIdx] = useState(0);
@@ -69,17 +65,6 @@ export function CommandPalette({
         perform: () => {
           onClose();
           onStartBrief('growth');
-        },
-      },
-      {
-        id: 'currency',
-        group: 'Quick Actions',
-        label: `Switch Pricing Currency → ${currency === 'INR' ? 'USD ($)' : 'INR (₹)'}`,
-        hint: 'Toggle',
-        icon: 'currency',
-        perform: () => {
-          onToggleCurrency();
-          onClose();
         },
       },
       {
@@ -126,7 +111,7 @@ export function CommandPalette({
       { id: 'sec-services', group: 'Navigate', label: 'Capabilities', hint: '#services', icon: 'jump', perform: () => jump('#services') },
       { id: 'sec-lab', group: 'Navigate', label: 'Interactive Scope Lab', hint: '#lab', icon: 'jump', perform: () => jump('#lab') },
       { id: 'sec-process', group: 'Navigate', label: 'Development Process Dial', hint: '#process', icon: 'jump', perform: () => jump('#process') },
-      { id: 'sec-pricing', group: 'Navigate', label: 'Packages & Pricing', hint: '#pricing', icon: 'jump', perform: () => jump('#pricing') },
+      { id: 'sec-faq', group: 'Navigate', label: 'Developer & FAQ', hint: '#faq', icon: 'jump', perform: () => jump('#faq') },
       ...PROJECTS.map((project) => ({
         id: `proj-${project.id}`,
         group: 'Featured Case Studies',
@@ -161,7 +146,7 @@ export function CommandPalette({
         a.hint.toLowerCase().includes(q) ||
         a.group.toLowerCase().includes(q)
     );
-  }, [query, currency, copied, onClose, onSelectProject, onStartBrief, onToggleCurrency]);
+  }, [query, copied, onClose, onSelectProject, onStartBrief]);
 
   useEffect(() => {
     if (!open) return;
@@ -263,7 +248,7 @@ export function CommandPalette({
             <div className="max-h-[54vh] overflow-y-auto p-2">
               {actions.length === 0 ? (
                 <div className="px-4 py-10 text-center text-[14px] text-[#3F5296]">
-                  No match for &ldquo;{query}&rdquo;. Try &ldquo;cafe&rdquo;, &ldquo;shopify&rdquo;, or &ldquo;pricing&rdquo;.
+                  No match for &ldquo;{query}&rdquo;. Try &ldquo;cafe&rdquo;, &ldquo;shopify&rdquo;, or &ldquo;faq&rdquo;.
                 </div>
               ) : (
                 actions.map((action, idx) => {

@@ -20,10 +20,10 @@ const BUSINESS_TYPES = [
 ];
 
 const PACKAGE_OPTIONS = [
-  { id: 'starter', label: 'Starter', range: '₹10k – ₹18k' },
-  { id: 'growth', label: 'Growth', range: '₹20k – ₹35k' },
-  { id: 'ecommerce', label: 'E-Commerce', range: '₹28k – ₹55k' },
-  { id: 'custom-app', label: 'Custom App', range: '₹40k – ₹85k+' },
+  { id: 'starter', label: 'Starter', range: 'Landing / Menu' },
+  { id: 'growth', label: 'Growth', range: 'Brand Website' },
+  { id: 'ecommerce', label: 'E-Commerce', range: 'Online Store' },
+  { id: 'custom-app', label: 'Custom App', range: 'Portal / SaaS' },
 ];
 
 const FEATURE_OPTIONS = [
@@ -287,7 +287,7 @@ export function ProjectBriefModal({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <div className="font-mono text-[10px] uppercase tracking-[0.09em] text-[#FEFEFE]/80">
-                      Ready to send · Estimate
+                      Ready to send · Custom Quote
                     </div>
                     <div className="mt-0.5 text-lg font-extrabold tracking-[-0.02em]">
                       {activePackage.label} — {activePackage.range}

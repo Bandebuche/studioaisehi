@@ -70,19 +70,6 @@ export interface ProcessStep {
   outputs: string[];
 }
 
-export interface PricingTier {
-  id: string;
-  name: string;
-  tagline: string;
-  priceInr: string;
-  priceUsd: string;
-  timeline: string;
-  popular?: boolean;
-  idealFor: string;
-  features: string[];
-  ctaLabel: string;
-}
-
 export interface TestimonialItem {
   name: string;
   role: string;
