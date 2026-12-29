@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+/*
+ * STRICT LOGO-ONLY PALETTE — sampled directly from @studioaisehi avatar
+ * Primary Brand Blue: #0A26C7 (HSL 231, 90%, 41%)
+ * Pure Logo White:    #FEFEFE
+ * Every other tone below is strictly a tint or shade of #0A26C7 mixed with #FEFEFE.
+ */
+@theme {
+  --color-logo: #0A26C7;
+  --color-logo-hover: #1E39E0;
+  --color-logo-deep: #061882;
+  --color-logo-void: #030C47;
+  --color-logo-soft: #DCE2FA;
+  --color-logo-tint: #EEF1FD;
+  --color-logo-mist: #F6F8FE;
+  --color-logo-rule: #C8D1F5;
+  --color-paper: #FEFEFE;
+
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --sa-cobalt: #0A26C7;
+  --sa-cobalt-deep: #061882;
+  --sa-cobalt-void: #030C47;
+  --sa-white: #FEFEFE;
+
+  /* Default surface tokens (Paper Polarity for body bands) */
+  --sa-bg: #FEFEFE;
+  --sa-bg-alt: #F4F6FE;
+  --sa-fg: #061882;
+  --sa-fg-soft: #2D40A6;
+  --sa-card: #FEFEFE;
+  --sa-card-alt: #EEF1FD;
+  --sa-border: #CBD3F6;
+  --sa-border-strong: #0A26C7;
+  --sa-accent: #0A26C7;
+  --sa-accent-fg: #FEFEFE;
+}
+
+[data-mode="cobalt"] {
+  --sa-bg: #0A26C7;
+  --sa-bg-alt: #081FA6;
+  --sa-fg: #FEFEFE;
+  --sa-fg-soft: #D6DEFB;
+  --sa-card: #0820AA;
+  --sa-card-alt: #061882;
+  --sa-border: rgba(254, 254, 254, 0.22);
+  --sa-border-strong: #FEFEFE;
+  --sa-accent: #FEFEFE;
+  --sa-accent-fg: #0A26C7;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--sa-bg);
+    color: var(--sa-fg);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--sa-bg);
+    color: var(--sa-fg);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Architectural hairline & dot textures using ONLY #0A26C7 and #FEFEFE */
+.sa-grid-white {
+  background-image:
+    linear-gradient(to right, rgba(254, 254, 254, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(254, 254, 254, 0.08) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.sa-grid-cobalt {
+  background-image:
+    linear-gradient(to right, rgba(10, 38, 199, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 38, 199, 0.065) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.sa-dots-white {
+  background-image: radial-gradient(rgba(254, 254, 254, 0.22) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+.sa-dots-cobalt {
+  background-image: radial-gradient(rgba(10, 38, 199, 0.16) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+/* Signature logo duotone treatment for project images at rest -> full color bloom on hover */
+.sa-duotone-wrap {
+  position: relative;
+  overflow: hidden;
+  background-color: #0A26C7;
+}
+
+.sa-duotone-img {
+  filter: grayscale(100%) contrast(1.08) brightness(1.02);
+  mix-blend-mode: luminosity;
+  opacity: 0.9;
+  transition: filter 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    mix-blend-mode 0.35s ease,
+    opacity 0.45s ease,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .sa-duotone-img,
+.group:focus-visible .sa-duotone-img,
+.sa-duotone-wrap[data-active="true"] .sa-duotone-img {
+  filter: grayscale(0%) contrast(1) brightness(1);
+  mix-blend-mode: normal;
+  opacity: 1;
+}
+
+/* Smooth infinite marquee */
+@keyframes sa-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.sa-marquee {
+  display: flex;
+  width: max-content;
+  animation: sa-marquee 32s linear infinite;
+}
+
+.sa-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sa-marquee {
+    animation: none;
+  }
+}
+
+/* Subtle custom pointer dot on fine pointer desktop */
+@media (hover: hover) and (pointer: fine) {
+  body.has-sa-cursor {
+    cursor: auto;
+  }
+}
